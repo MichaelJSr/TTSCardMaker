@@ -581,6 +581,7 @@
 "b998322bfead0fa704a77c827b9fe7f5e7d9d2b0": {"bars": null, "card": "The Orb of Confusion", "hand": null, "name": null, "notes": [], "png": "ff66044b", "reads": {"atk": [], "def": [{"best": 4, "could": [4]}], "hp": [{"best": 3, "could": [3]}], "spd": []}, "style": "few", "unredrawable": {}},
 "b9d0dddf90fe133a4c23e433aaffe64bcda2892d": {"bars": null, "card": "Spiralhorn Shield", "hand": null, "name": null, "notes": [], "png": "e9b1efcf", "reads": {}, "style": "", "unredrawable": {}},
 "b9e429e8e50e6ee31891111924179d5b73b962c7": {"bars": null, "card": "Error Room", "hand": null, "name": null, "notes": [], "png": "87c2ef49", "reads": {}, "style": "", "unredrawable": {}},
+"ba4f9a00c124bf6a1479d3dcee61bff7e181ad0a": {"bars": null, "card": "Ice Staff", "hand": null, "name": null, "notes": [], "png": "4595e254", "reads": {}, "style": "", "unredrawable": {}},
 "bad29c6d820d91b8f6ffb7cc5709347167bf4c54": {"bars": null, "card": "The Puppet", "hand": null, "name": null, "notes": [], "png": "f8fb07ab", "reads": {"atk": [{"best": 6, "could": [6]}], "def": [{"best": 2, "could": [2]}], "hp": [{"best": 8, "could": [8]}], "spd": [{"best": 5, "could": [5]}]}, "style": "new", "unredrawable": {}},
 "bb441cb5df8e89cf156b17673f6293c4494a856c": {"bars": null, "card": "Plague", "hand": null, "name": null, "notes": [], "png": "3b15338f", "reads": {}, "style": "", "unredrawable": {}},
 "bb69bb3b27f0ef18bc8af4cf850b69db9446c59d": {"bars": null, "card": "Evil Cookie", "hand": null, "name": null, "notes": [], "png": "7d3324a6", "reads": {}, "style": "", "unredrawable": {}},
