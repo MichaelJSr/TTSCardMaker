@@ -19260,16 +19260,16 @@
   ]
  },
  "Items/Equip/2 Stars/Ice_Staff.psd": {
-  "blob": "8e89e4a8771653795460fd9a235c2ee3e9cab761",
+  "blob": "c3fcdeab6efde03732b2e3f6e4ff75e724015cd9",
   "links": [
    {
-    "drawn": "d0d6d1f7a7e85e8a5db1c233ed5261a6a6c89f6d",
+    "drawn": null,
     "name": "Dst Star.png",
     "path": "Types/Stars/Dst Star.png",
     "size": 112511
    },
    {
-    "drawn": "647f1c08c69db7a8b3f77ab1b43b09f7b6eb9000",
+    "drawn": null,
     "name": "Equip.png",
     "path": "Types/Equip.png",
     "size": 83059
