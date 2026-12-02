@@ -8606,40 +8606,40 @@
   ]
  },
  "Creatures/Kirby/3 Stars/Dark_Matter_Swordsman.psd": {
-  "blob": "889a9188b8fadfbe50c05e69fdb455a6c838ac85",
+  "blob": "8072611fd368dbda831a2cef30283760a766dd11",
   "links": [
    {
-    "drawn": "4d29feddd114d18dca17858efa0042955ec9f065",
+    "drawn": null,
     "name": "Dark_Matter_Swordsman - image.psb",
     "path": "MDW/Linked/Dark_Matter_Swordsman - image.psb",
     "size": 6220370
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9842d409283e819405890ffd7f7e3bc7775145fd",
+    "drawn": null,
     "name": "darkmatter.png",
     "path": "Types/darkmatter.png",
     "size": 220675
    },
    {
-    "drawn": "0900dd1f51647a4f88c3181e44ae2ea7e938266e",
+    "drawn": null,
     "name": "unknown.png",
     "path": "Types/unknown.png",
     "size": 132191
@@ -8758,34 +8758,34 @@
   ]
  },
  "Creatures/Kirby/3 Stars/Fatty_Whale.psd": {
-  "blob": "f1df40ae3c3dd5fb25a490fcc573c59d2f9cafb9",
+  "blob": "d79f46a7e85819651b9eebb27c1c0ca8a3d318c6",
   "links": [
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "99d8299f475b915a691170c03c5a2c0fe0110589",
+    "drawn": null,
     "name": "water.png",
     "path": "Types/water.png",
     "size": 121376
    },
    {
-    "drawn": "25679413e008ecd225af8cc6a9769810b48ae7e7",
+    "drawn": null,
     "name": "rock.png",
     "path": "Types/rock.png",
     "size": 197965
@@ -8793,28 +8793,28 @@
   ]
  },
  "Creatures/Kirby/3 Stars/Final_Dark_Mind_Eye.psd": {
-  "blob": "d9fa4abba4e7ba14282cd1a39d27a2e8d054ec15",
+  "blob": "85604f1c931ace87956dd22b9cfac7825c00b4a9",
   "links": [
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "a7bed579eddd8ee70a2eaec47153db47fd9f5e79",
+    "drawn": null,
     "name": "fire.png",
     "path": "Types/fire.png",
     "size": 568963
@@ -8974,28 +8974,28 @@
   ]
  },
  "Creatures/Kirby/3 Stars/Holo_Defense_API.psd": {
-  "blob": "b5f6da066f7b32fecbd791864f8a35b55138607d",
+  "blob": "817dcf34c09c5f863d865d4d7c36b77d61a47dce",
   "links": [
    {
-    "drawn": "fad5aa3bd8e3afee3ae4cf58b1c0a58d1a71d133",
+    "drawn": null,
     "name": "Holo_Defense_API - 7d85a3fdfbae334a56e20f7aef2b8610d0199f12 (1).png",
     "path": "MDW/Linked/Holo_Defense_API - 7d85a3fdfbae334a56e20f7aef2b8610d0199f12 (1).png",
     "size": 3068020
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "dafb015388a0bc6eb5a5e3510d50a7f8a6352244",
+    "drawn": null,
     "name": "light.png",
     "path": "Types/light.png",
     "size": 474151
    },
    {
-    "drawn": "daefe5017731fce2dd331be9fc6988efbe3ed4ea",
+    "drawn": null,
     "name": "machine.png",
     "path": "Types/machine.png",
     "size": 303679
@@ -10029,16 +10029,16 @@
   ]
  },
  "Creatures/Kirby/5 Stars/Butterfly.psd": {
-  "blob": "002a24356c72126d3bbcfa7ffc3404bd2602d7dc",
+  "blob": "3c267ba4daeb41a3eac80ef993dd4c92d77a664c",
   "links": [
    {
-    "drawn": "8f8f39717df01c6be18898c9d5bb095c4b2812b9",
+    "drawn": null,
     "name": "undead.png",
     "path": "Types/undead.png",
     "size": 195840
    },
    {
-    "drawn": "a7bed579eddd8ee70a2eaec47153db47fd9f5e79",
+    "drawn": null,
     "name": "fire.png",
     "path": "Types/fire.png",
     "size": 568963
@@ -10046,22 +10046,22 @@
   ]
  },
  "Creatures/Kirby/5 Stars/Crowned_Magolor.psd": {
-  "blob": "df3043542f5eace4fc5d632d1bd31024251c4c00",
+  "blob": "bd54986ca42033bb0ec1382e30f64fe6509f0fcb",
   "links": [
    {
-    "drawn": "60aba6e0159907c4f51e2b15c4e6a5d3ba87c9c8",
+    "drawn": null,
     "name": "Crowned_Magolor - __kirby_and_magolor_kirby_drawn_by_janis_hainegom__sample-efb7ff5eeeefdf970a93ac07831a97f1.jpg",
     "path": "MDW/Linked/Crowned_Magolor - __kirby_and_magolor_kirby_drawn_by_janis_hainegom__sample-efb7ff5eeeefdf970a93ac07831a97f1.jpg",
     "size": 279435
    },
    {
-    "drawn": "95b7be685ca983aec20883cb0ad9d5e99955cf68",
+    "drawn": null,
     "name": "Crowned_Magolor - Dimensional_rift_C_Bsn_8VwAIzPgw.jpg_large_transparent.webp",
     "path": "MDW/Linked/Crowned_Magolor - Dimensional_rift_C_Bsn_8VwAIzPgw.jpg_large_transparent.webp",
     "size": 27048
    },
    {
-    "drawn": "dafb015388a0bc6eb5a5e3510d50a7f8a6352244",
+    "drawn": null,
     "name": "light.png",
     "path": "Types/light.png",
     "size": 474151
