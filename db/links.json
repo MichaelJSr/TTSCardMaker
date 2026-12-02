@@ -631,46 +631,46 @@
   ]
  },
  "Auxiliary/Items/Humphrey's_Belly.psd": {
-  "blob": "67f32af6566022cd9e5620b54a429d534d03f870",
+  "blob": "b00759c00d84e7a8fd951fc24f6da5b126741930",
   "links": [
    {
-    "drawn": "cf9bcf086f5c0c6a38403bd1e1255eaaa6d3fcdb",
+    "drawn": null,
     "name": "Humphrey's_Belly - Humphrey_bg.png",
     "path": "MDW/Linked/Humphrey's_Belly - Humphrey_bg.png",
     "size": 61750
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "e8ecd9d6802b48c18236a79b70eddb5e446de455",
+    "drawn": null,
     "name": "field.png",
     "path": "Types/field.png",
     "size": 20013
    },
    {
-    "drawn": "7bfc2fb6b51bc97d1799e4d09f78a66eaf647efe",
+    "drawn": null,
     "name": "Humphrey's_Belly - Humphrey_field_pic.png",
     "path": "MDW/Linked/Humphrey's_Belly - Humphrey_field_pic.png",
     "size": 46693
@@ -886,40 +886,40 @@
   ]
  },
  "Auxiliary/Items/Machine_Gun.psd": {
-  "blob": "97a778dfc898153d273f71fe4db23c4988fc3f52",
+  "blob": "929fe26e9107ff2f3ee8afee0bbb21a9f882d979",
   "links": [
    {
-    "drawn": "9fcdf8ae6b083091fad483ce78e6e24e731991d5",
+    "drawn": null,
     "name": "Machine_Gun - d8qsfox6.png",
     "path": "MDW/Linked/Machine_Gun - d8qsfox6.png",
     "size": 6850
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "302f9088be4a7fae80cbcd976c56cf01d3ef2bd5",
+    "drawn": null,
     "name": "Fragile Equip.png",
     "path": "Types/Fragile Equip.png",
     "size": 23023
@@ -1189,34 +1189,34 @@
   ]
  },
  "Auxiliary/Items/Red_Knife.psd": {
-  "blob": "712a9797f2df46845543ab1c0b297e206a83c15a",
+  "blob": "766fa2600825c53ec12f5f00c5e7005d910a0826",
   "links": [
    {
-    "drawn": "143b78f2cf80938397ac9bc9988f3844788e20c4",
+    "drawn": null,
     "name": "Dull_Knife - Shiny knife bg.png",
     "path": "MDW/Linked/Dull_Knife - Shiny knife bg.png",
     "size": 55325
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "647f1c08c69db7a8b3f77ab1b43b09f7b6eb9000",
+    "drawn": null,
     "name": "Equip.png",
     "path": "Types/Equip.png",
     "size": 83059
@@ -1241,22 +1241,22 @@
   ]
  },
  "Auxiliary/Items/Regret.psd": {
-  "blob": "dc587dd090eb207ec44a680de1b52f8aaf85a26f",
+  "blob": "0aab9f48957a9149c75b91a7f36f7f24d2870a9b",
   "links": [
    {
-    "drawn": "463994ba914e85c9fac466e5f52f1520d2279888",
+    "drawn": null,
     "name": "Regret - Regret_bg.jpg",
     "path": "MDW/Linked/Regret - Regret_bg.jpg",
     "size": 171469
    },
    {
-    "drawn": "702f3b83c2cf4e53bf8878e95025734703611ea7",
+    "drawn": null,
     "name": "Starstorm.png",
     "path": "Types/Stars/Starstorm.png",
     "size": 324
    },
    {
-    "drawn": "7777b7b0d7dc2a12753d2e0e36498650fbfc145f",
+    "drawn": null,
     "name": "Infliction.png",
     "path": "Types/Infliction.png",
     "size": 78460
@@ -1305,16 +1305,16 @@
   ]
  },
  "Auxiliary/Items/Salt.psd": {
-  "blob": "001de4b87328f6072e5c724302eab15fb5489259",
+  "blob": "c1f8237cceb61db88618b56752dcad6ad6b0b49a",
   "links": [
    {
-    "drawn": "25a2fc3de2ec082d54d5b1ec1dedba07da96306a",
+    "drawn": null,
     "name": "Food.png",
     "path": "Types/Food.png",
     "size": 139337
    },
    {
-    "drawn": "7777b7b0d7dc2a12753d2e0e36498650fbfc145f",
+    "drawn": null,
     "name": "Infliction.png",
     "path": "Types/Infliction.png",
     "size": 78460
@@ -1345,40 +1345,40 @@
   ]
  },
  "Auxiliary/Items/Snake.psd": {
-  "blob": "0d706a2ad593da358a208f783ba54be094f31a48",
+  "blob": "a6b85a051fb801f56a5ffbf340676915ab00cab6",
   "links": [
    {
-    "drawn": "4b75e7f841090da751c621d07030ee5ebc7828bb",
+    "drawn": null,
     "name": "Snake - xv9xr0ij.png",
     "path": "MDW/Linked/Snake - xv9xr0ij.png",
     "size": 6663
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "302f9088be4a7fae80cbcd976c56cf01d3ef2bd5",
+    "drawn": null,
     "name": "Fragile Equip.png",
     "path": "Types/Fragile Equip.png",
     "size": 23023
@@ -1409,40 +1409,40 @@
   ]
  },
  "Auxiliary/Items/Spur.psd": {
-  "blob": "890afc8681a1f0e183c5ccfed96758a8202cc847",
+  "blob": "2f808ab6a83cdbdd0a5367a9bd7b5a8a2fcc6871",
   "links": [
    {
-    "drawn": "7ca22bfa256dce5531131a23ab7b90dcaba1c36a",
+    "drawn": null,
     "name": "Spur - id3w2icp.png",
     "path": "MDW/Linked/Spur - id3w2icp.png",
     "size": 6519
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "302f9088be4a7fae80cbcd976c56cf01d3ef2bd5",
+    "drawn": null,
     "name": "Fragile Equip.png",
     "path": "Types/Fragile Equip.png",
     "size": 23023
@@ -1572,16 +1572,16 @@
   ]
  },
  "Auxiliary/Items/Water_Totem.psd": {
-  "blob": "0cf795399d9cae95e8d730d18d14faa610257403",
+  "blob": "f3afbc47887ae5c95adcd98c5e06c7cc0302f891",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "0c472adf6c2a168dfd54ea21ef9c3a4f944b666e",
+    "drawn": null,
     "name": "active.png",
     "path": "Types/active.png",
     "size": 50758
@@ -1589,40 +1589,40 @@
   ]
  },
  "Auxiliary/Minions/Abigail.psd": {
-  "blob": "3e15f81ae28283b5f170e856342aed9b5e00fa9b",
+  "blob": "fe453441ca748586cea9dcb1c41b515ee6a8ef24",
   "links": [
    {
-    "drawn": "553dc3310dc8a99315877dc4c33d96d35a73fe15",
+    "drawn": null,
     "name": "Abigail - sample_7aa3397d5bc08e98f1dc08e8df2e9841.jpg",
     "path": "MDW/Linked/Abigail - sample_7aa3397d5bc08e98f1dc08e8df2e9841.jpg",
     "size": 191809
    },
    {
-    "drawn": "7a1b10bd8e5bc2752967672fa37350e0f2b96ba6",
+    "drawn": null,
     "name": "Abigail - d79fyqk-2db313a9-5e8c-4c0b-a5ac-96481fd64977.jpg",
     "path": "MDW/Linked/Abigail - d79fyqk-2db313a9-5e8c-4c0b-a5ac-96481fd64977.jpg",
     "size": 190464
    },
    {
-    "drawn": "d0d6d1f7a7e85e8a5db1c233ed5261a6a6c89f6d",
+    "drawn": null,
     "name": "Dst Star.png",
     "path": "Types/Stars/Dst Star.png",
     "size": 112511
    },
    {
-    "drawn": "d0d6d1f7a7e85e8a5db1c233ed5261a6a6c89f6d",
+    "drawn": null,
     "name": "Dst Star.png",
     "path": "Types/Stars/Dst Star.png",
     "size": 112511
    },
    {
-    "drawn": "8f8f39717df01c6be18898c9d5bb095c4b2812b9",
+    "drawn": null,
     "name": "undead.png",
     "path": "Types/undead.png",
     "size": 195840
    },
    {
-    "drawn": "b79573053a0600ec75bea7c45542c6636828d5eb",
+    "drawn": null,
     "name": "Defensive_Minion.png",
     "path": "Types/Defensive_Minion.png",
     "size": 25788
@@ -1729,28 +1729,28 @@
   ]
  },
  "Auxiliary/Minions/Artemis_Missiles.psd": {
-  "blob": "a85fd3202dc0f173569804d223abfd24844672ae",
+  "blob": "5777c1005eae51f1076d925615f6e085a6d4426a",
   "links": [
    {
-    "drawn": "84237e4b22982a9dd8306fa2ce86961d7a282f41",
+    "drawn": null,
     "name": "Artemis_Missiles - The_Kestrel_Ability_BG.jpg",
     "path": "MDW/Linked/Artemis_Missiles - The_Kestrel_Ability_BG.jpg",
     "size": 64560
    },
    {
-    "drawn": "51f4ca65e2d2667f2668a0261e9c75b285c4ac32",
+    "drawn": null,
     "name": "Artemis_Missiles - ftltitlescreen.webp",
     "path": "MDW/Linked/Artemis_Missiles - ftltitlescreen.webp",
     "size": 187362
    },
    {
-    "drawn": "fd3deab39085697e0d4f28828f47115b47372054",
+    "drawn": null,
     "name": "Artemis_Missiles - Artemis,_Pegasus_Missiles.webp",
     "path": "MDW/Linked/Artemis_Missiles - Artemis,_Pegasus_Missiles.webp",
     "size": 276
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
@@ -1874,40 +1874,40 @@
   ]
  },
  "Auxiliary/Minions/Burst_Laser_II.psd": {
-  "blob": "582595b5eff3758c325ebe641fd3cf612263dd8c",
+  "blob": "2352397e76b72885264e1dbefc2fcc4ecc8ee857",
   "links": [
    {
-    "drawn": "84237e4b22982a9dd8306fa2ce86961d7a282f41",
+    "drawn": null,
     "name": "Artemis_Missiles - The_Kestrel_Ability_BG.jpg",
     "path": "MDW/Linked/Artemis_Missiles - The_Kestrel_Ability_BG.jpg",
     "size": 64560
    },
    {
-    "drawn": "51f4ca65e2d2667f2668a0261e9c75b285c4ac32",
+    "drawn": null,
     "name": "Artemis_Missiles - ftltitlescreen.webp",
     "path": "MDW/Linked/Artemis_Missiles - ftltitlescreen.webp",
     "size": 187362
    },
    {
-    "drawn": "d5bb629b62d4af428d5b23e5dafff9ec30c4ac5a",
+    "drawn": null,
     "name": "Burst_Laser_II - Burst_Laser_II.webp",
     "path": "MDW/Linked/Burst_Laser_II - Burst_Laser_II.webp",
     "size": 320
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "7f7a05324e921eebc21961d8b55005a17a4a7620",
+    "drawn": null,
     "name": "Offensive_Minion.png",
     "path": "Types/Offensive_Minion.png",
     "size": 4451016
    },
    {
-    "drawn": "daefe5017731fce2dd331be9fc6988efbe3ed4ea",
+    "drawn": null,
     "name": "machine.png",
     "path": "Types/machine.png",
     "size": 303679
@@ -2223,52 +2223,52 @@
   ]
  },
  "Auxiliary/Minions/Dark_Tentacle.psd": {
-  "blob": "7e46def26bd263672d80ddd3e2f7e7da98e9d0c9",
+  "blob": "9331841a9f186b1d607c4f01f4baf97871ffcb10",
   "links": [
    {
-    "drawn": "1e1470e8b6f4db287c7db7988a33d51f25b5f775",
+    "drawn": null,
     "name": "Dark_Tentacle - ABBI_bg.png",
     "path": "MDW/Linked/Dark_Tentacle - ABBI_bg.png",
     "size": 27229
    },
    {
-    "drawn": "e81fa760134c022f978b5e38273fa40448e2f4a3",
+    "drawn": null,
     "name": "Dark_Tentacle - Dark_Tentacle_pic.png",
     "path": "MDW/Linked/Dark_Tentacle - Dark_Tentacle_pic.png",
     "size": 78143
    },
    {
-    "drawn": "44f3c4636f32afe7fdb19f93da95df4d147e067c",
+    "drawn": null,
     "name": "Dark_Tentacle - BLACK_SPACE.png",
     "path": "MDW/Linked/Dark_Tentacle - BLACK_SPACE.png",
     "size": 39209
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "7f7a05324e921eebc21961d8b55005a17a4a7620",
+    "drawn": null,
     "name": "Offensive_Minion.png",
     "path": "Types/Offensive_Minion.png",
     "size": 4451016
    },
    {
-    "drawn": "3a454e390d2223704a2399316dcd27e0b7f1a0ab",
+    "drawn": null,
     "name": "dark.png",
     "path": "Types/dark.png",
     "size": 25732
@@ -2706,28 +2706,28 @@
   ]
  },
  "Auxiliary/Minions/Heavy_Ion.psd": {
-  "blob": "19aaf6b108b9e05fdb3460e8f5f15bb707ce56a7",
+  "blob": "1cabcc14c65f7bf7e1ec74dfebbc870690d375b2",
   "links": [
    {
-    "drawn": "84237e4b22982a9dd8306fa2ce86961d7a282f41",
+    "drawn": null,
     "name": "Artemis_Missiles - The_Kestrel_Ability_BG.jpg",
     "path": "MDW/Linked/Artemis_Missiles - The_Kestrel_Ability_BG.jpg",
     "size": 64560
    },
    {
-    "drawn": "51f4ca65e2d2667f2668a0261e9c75b285c4ac32",
+    "drawn": null,
     "name": "Artemis_Missiles - ftltitlescreen.webp",
     "path": "MDW/Linked/Artemis_Missiles - ftltitlescreen.webp",
     "size": 187362
    },
    {
-    "drawn": "65dd8ec69d1b4ca8832d062c02e67b4fa142d576",
+    "drawn": null,
     "name": "Heavy_Ion - Heavy_Ion.webp",
     "path": "MDW/Linked/Heavy_Ion - Heavy_Ion.webp",
     "size": 594
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
@@ -2776,28 +2776,28 @@
   ]
  },
  "Auxiliary/Minions/Ice_Dragon.psd": {
-  "blob": "99515b8c9b9b9c173c3c4c541150a4facbe88982",
+  "blob": "0c1cf7b0e193b229aa15618b1e05e59069bda40c",
   "links": [
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "755a458e1afd8c0059d30f9b9ee3c72717a2ad88",
+    "drawn": null,
     "name": "ice.png",
     "path": "Types/ice.png",
     "size": 753294
    },
    {
-    "drawn": "b79573053a0600ec75bea7c45542c6636828d5eb",
+    "drawn": null,
     "name": "Defensive_Minion.png",
     "path": "Types/Defensive_Minion.png",
     "size": 25788
@@ -2887,7 +2887,7 @@
   ]
  },
  "Auxiliary/Minions/Jack-in-the-Box_Zombie.psd": {
-  "blob": "da3d8d3bff4bbc543da925a3c21c67530b009cb7",
+  "blob": "220b21e8642536129bee183a1f868a94b4c6e9fd",
   "links": [
    {
     "drawn": null,
@@ -3262,46 +3262,46 @@
   ]
  },
  "Auxiliary/Minions/Mini_Auto_Croissant.psd": {
-  "blob": "d19ff8f05c81e614fb8acb4591df80a977ad396a",
+  "blob": "0934f1ea794841b808bac3005428b9670bd6dfdd",
   "links": [
    {
-    "drawn": "c106c639ecf7cf72f678b4e693fff736b7865c91",
+    "drawn": null,
     "name": "Mini_Auto_Croissant - Invasion of the Croissants.png",
     "path": "MDW/Linked/Mini_Auto_Croissant - Invasion of the Croissants.png",
     "size": 1163447
    },
    {
-    "drawn": "86790dc9808ffc24b964b5c14a78a08a98ce89a1",
+    "drawn": null,
     "name": "Mini_Auto_Croissant - Hollow Robots.png",
     "path": "MDW/Linked/Mini_Auto_Croissant - Hollow Robots.png",
     "size": 1512458
    },
    {
-    "drawn": "fe86cc88909355d589417102f9058871b8e10fea",
+    "drawn": null,
     "name": "Mini_Auto_Croissant - autocroissant.png",
     "path": "MDW/Linked/Mini_Auto_Croissant - autocroissant.png",
     "size": 214910
    },
    {
-    "drawn": "34f5a6f58d252c99b888f374970d7d3afd2b9e59",
+    "drawn": null,
     "name": "Magnum_Opus - Croissant-PNG-Clipart.png",
     "path": "MDW/Linked/Magnum_Opus - Croissant-PNG-Clipart.png",
     "size": 904697
    },
    {
-    "drawn": "34f5a6f58d252c99b888f374970d7d3afd2b9e59",
+    "drawn": null,
     "name": "Magnum_Opus - Croissant-PNG-Clipart.png",
     "path": "MDW/Linked/Magnum_Opus - Croissant-PNG-Clipart.png",
     "size": 904697
    },
    {
-    "drawn": "daefe5017731fce2dd331be9fc6988efbe3ed4ea",
+    "drawn": null,
     "name": "machine.png",
     "path": "Types/machine.png",
     "size": 303679
    },
    {
-    "drawn": "7f7a05324e921eebc21961d8b55005a17a4a7620",
+    "drawn": null,
     "name": "Offensive_Minion.png",
     "path": "Types/Offensive_Minion.png",
     "size": 4451016
@@ -3361,40 +3361,40 @@
   ]
  },
  "Auxiliary/Minions/Mini_Drill.psd": {
-  "blob": "0e954d7d757e760985a671f364e1872d5fc4f2a5",
+  "blob": "7747eeb9fb6fdb845e75e1f345056031f42def39",
   "links": [
    {
-    "drawn": "1cc7b58c84a683c365e2cb315898ae7479f58c74",
+    "drawn": null,
     "name": "Mini_Drill - Layer 4.psb",
     "path": "MDW/Linked/Mini_Drill - Layer 4.psb",
     "size": 3657238
    },
    {
-    "drawn": "33d80c364295ff50934db492a7ef389bbb5833f1",
+    "drawn": null,
     "name": "Mini_Drill - Layer 5.psb",
     "path": "MDW/Linked/Mini_Drill - Layer 5.psb",
     "size": 2582480
    },
    {
-    "drawn": "db4c4cfd7fdc8cac2e601fd137a475daf2433f84",
+    "drawn": null,
     "name": "Mini_Drill - Layer 3.psb",
     "path": "MDW/Linked/Mini_Drill - Layer 3.psb",
     "size": 1048576
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "daefe5017731fce2dd331be9fc6988efbe3ed4ea",
+    "drawn": null,
     "name": "machine.png",
     "path": "Types/machine.png",
     "size": 303679
    },
    {
-    "drawn": "b79573053a0600ec75bea7c45542c6636828d5eb",
+    "drawn": null,
     "name": "Defensive_Minion.png",
     "path": "Types/Defensive_Minion.png",
     "size": 25788
@@ -3531,40 +3531,40 @@
   ]
  },
  "Auxiliary/Minions/Pike_Beam.psd": {
-  "blob": "7f0f8596fa44a9b8d63ddea3fa7240d8eae7d7cf",
+  "blob": "1940c23546f3d9793f01224fc7e8f9f350cf12b8",
   "links": [
    {
-    "drawn": "84237e4b22982a9dd8306fa2ce86961d7a282f41",
+    "drawn": null,
     "name": "Artemis_Missiles - The_Kestrel_Ability_BG.jpg",
     "path": "MDW/Linked/Artemis_Missiles - The_Kestrel_Ability_BG.jpg",
     "size": 64560
    },
    {
-    "drawn": "51f4ca65e2d2667f2668a0261e9c75b285c4ac32",
+    "drawn": null,
     "name": "Artemis_Missiles - ftltitlescreen.webp",
     "path": "MDW/Linked/Artemis_Missiles - ftltitlescreen.webp",
     "size": 187362
    },
    {
-    "drawn": "f8dd8efec4cf3fa0f01048db2d65b802c0e35f0a",
+    "drawn": null,
     "name": "Pike_Beam - Pike_Beam.webp",
     "path": "MDW/Linked/Pike_Beam - Pike_Beam.webp",
     "size": 1258
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "7f7a05324e921eebc21961d8b55005a17a4a7620",
+    "drawn": null,
     "name": "Offensive_Minion.png",
     "path": "Types/Offensive_Minion.png",
     "size": 4451016
    },
    {
-    "drawn": "daefe5017731fce2dd331be9fc6988efbe3ed4ea",
+    "drawn": null,
     "name": "machine.png",
     "path": "Types/machine.png",
     "size": 303679
@@ -4040,22 +4040,22 @@
   ]
  },
  "Auxiliary/Minions/Polevaulter_Zombie.psd": {
-  "blob": "8f12e4b6468384804bdb30a4d0ae0dac9b372225",
+  "blob": "2d364b5603fbd6b049485862b6898a5def6a18f8",
   "links": [
    {
-    "drawn": "23d109968e9bd030377693191b73b47a27c68320",
+    "drawn": null,
     "name": "Jack-In-The-Box_Zombie - Layer 1 copy.psb",
     "path": "MDW/Linked/Jack-In-The-Box_Zombie - Layer 1 copy.psb",
     "size": 3960930
    },
    {
-    "drawn": "8f8f39717df01c6be18898c9d5bb095c4b2812b9",
+    "drawn": null,
     "name": "undead.png",
     "path": "Types/undead.png",
     "size": 195840
    },
    {
-    "drawn": "7f7a05324e921eebc21961d8b55005a17a4a7620",
+    "drawn": null,
     "name": "Offensive_Minion.png",
     "path": "Types/Offensive_Minion.png",
     "size": 4451016
@@ -4406,46 +4406,46 @@
   ]
  },
  "Auxiliary/Minions/Spawn_of_the_Forbidden_One.psd": {
-  "blob": "dd022c69607ea41566c8c92b579878a82120aa70",
+  "blob": "b67f4f8d0fa59dafa81a04faf0825b3bff9aff3d",
   "links": [
    {
-    "drawn": "21b6e7aa1b091993fb15b073019f1281eda16914",
+    "drawn": null,
     "name": "Spawn_of_the_Forbidden_One - BOYKISSER_YCH_for_Chestnut_King.png",
     "path": "MDW/Linked/Spawn_of_the_Forbidden_One - BOYKISSER_YCH_for_Chestnut_King.png",
     "size": 258947
    },
    {
-    "drawn": "8ce7613d2c945b94095a3a56c5f517c6de505d4b",
+    "drawn": null,
     "name": "Spawn_of_the_Forbidden_One - cardback copy.png",
     "path": "MDW/Linked/Spawn_of_the_Forbidden_One - cardback copy.png",
     "size": 797829
    },
    {
-    "drawn": "7f7a05324e921eebc21961d8b55005a17a4a7620",
+    "drawn": null,
     "name": "Offensive_Minion.png",
     "path": "Types/Offensive_Minion.png",
     "size": 4451016
    },
    {
-    "drawn": "8e4e3eaf677aacc2c322487a1c6a007f5736d34d",
+    "drawn": null,
     "name": "Spawn_of_the_Forbidden_One - 1.jpg",
     "path": "MDW/Linked/Spawn_of_the_Forbidden_One - 1.jpg",
     "size": 37591
    },
    {
-    "drawn": "8e4e3eaf677aacc2c322487a1c6a007f5736d34d",
+    "drawn": null,
     "name": "Spawn_of_the_Forbidden_One - 1.jpg",
     "path": "MDW/Linked/Spawn_of_the_Forbidden_One - 1.jpg",
     "size": 37591
    },
    {
-    "drawn": "8e4e3eaf677aacc2c322487a1c6a007f5736d34d",
+    "drawn": null,
     "name": "Spawn_of_the_Forbidden_One - 1.jpg",
     "path": "MDW/Linked/Spawn_of_the_Forbidden_One - 1.jpg",
     "size": 37591
    },
    {
-    "drawn": "8e4e3eaf677aacc2c322487a1c6a007f5736d34d",
+    "drawn": null,
     "name": "Spawn_of_the_Forbidden_One - 1.jpg",
     "path": "MDW/Linked/Spawn_of_the_Forbidden_One - 1.jpg",
     "size": 37591
@@ -4826,10 +4826,10 @@
   ]
  },
  "Auxiliary/Status Effects/Buffs/Diligent_Watch.psd": {
-  "blob": "e20b1dd00e22f0d0f0a200eac5e06c26d3edc05a",
+  "blob": "e5c5b12290f97589bfe948c4a1ea0af50c678de6",
   "links": [
    {
-    "drawn": "c034a83976c3a94a1ab6c139064e545ca5123cb4",
+    "drawn": null,
     "name": "buff.png",
     "path": "Types/buff.png",
     "size": 5354
@@ -4837,14 +4837,14 @@
   ]
  },
  "Auxiliary/Status Effects/Buffs/Empowered.psd": {
-  "blob": "9838b8f99ec5ff4e1e38f02e03002fc45302561b",
+  "blob": "46a81e1bd262114de7e4f84382a7381a7e1cac0e",
   "links": []
  },
  "Auxiliary/Status Effects/Buffs/Enraged.psd": {
-  "blob": "ee003bbf8650a6a7f0c02b5739e684695bbde7b4",
+  "blob": "f4efe74fd6f4b24799c595c14c497e03ec1c32ea",
   "links": [
    {
-    "drawn": "843a0c81dba14d1dbaf0f06f2170113f9ba15332",
+    "drawn": null,
     "name": "buffstack.png",
     "path": "Types/buffstack.png",
     "size": 8494
@@ -4852,10 +4852,10 @@
   ]
  },
  "Auxiliary/Status Effects/Buffs/Hardened.psd": {
-  "blob": "b7eccf56bf7f2250d7c2619135a08d96848f2fb4",
+  "blob": "37a813983d48d00ac503db005c8acab81633cf51",
   "links": [
    {
-    "drawn": "843a0c81dba14d1dbaf0f06f2170113f9ba15332",
+    "drawn": null,
     "name": "buffstack.png",
     "path": "Types/buffstack.png",
     "size": 8494
@@ -4863,10 +4863,10 @@
   ]
  },
  "Auxiliary/Status Effects/Buffs/Hyper.psd": {
-  "blob": "06e4ba728dddc6bab8d5d387ff4c5481507440f3",
+  "blob": "8fcebfaf4758dda0d1423210a9cc34cfdb8fc0ca",
   "links": [
    {
-    "drawn": "843a0c81dba14d1dbaf0f06f2170113f9ba15332",
+    "drawn": null,
     "name": "buffstack.png",
     "path": "Types/buffstack.png",
     "size": 8494
@@ -4874,10 +4874,10 @@
   ]
  },
  "Auxiliary/Status Effects/Buffs/Inspired.psd": {
-  "blob": "e7849d743cd1693a33aede1fb5da0459913dd500",
+  "blob": "034b31d3e702f679fe512bb5fbfae40a46f4e106",
   "links": [
    {
-    "drawn": "843a0c81dba14d1dbaf0f06f2170113f9ba15332",
+    "drawn": null,
     "name": "buffstack.png",
     "path": "Types/buffstack.png",
     "size": 8494
@@ -4885,7 +4885,7 @@
   ]
  },
  "Auxiliary/Status Effects/Buffs/Marked_For_Life.psd": {
-  "blob": "2514ccb48207e752cd526c3f14e93fd8b63bc02b",
+  "blob": "f761b4c88a4cf72200dfca7d3aea9d77b47e7c69",
   "links": [
    {
     "drawn": null,
@@ -4902,10 +4902,10 @@
   ]
  },
  "Auxiliary/Status Effects/Buffs/Peppy.psd": {
-  "blob": "e0be1750cc209d6bf87af172ce62dbb34a6008dd",
+  "blob": "003651c4846d141728c589c96de58701024bdbbe",
   "links": [
    {
-    "drawn": "843a0c81dba14d1dbaf0f06f2170113f9ba15332",
+    "drawn": null,
     "name": "buffstack.png",
     "path": "Types/buffstack.png",
     "size": 8494
@@ -4913,10 +4913,10 @@
   ]
  },
  "Auxiliary/Status Effects/Buffs/Regen.psd": {
-  "blob": "fe9a0bf5d61cab176f2ecfb5ef2a21846fbc9fdf",
+  "blob": "c4ae55547ce2881d982d309806042ad78f02f7d1",
   "links": [
    {
-    "drawn": "843a0c81dba14d1dbaf0f06f2170113f9ba15332",
+    "drawn": null,
     "name": "buffstack.png",
     "path": "Types/buffstack.png",
     "size": 8494
@@ -4924,16 +4924,16 @@
   ]
  },
  "Auxiliary/Status Effects/Buffs/Reinforced.psd": {
-  "blob": "0556f4de4aacc93cf535ad2644e1f960f2f6654e",
+  "blob": "5b5a64a15f2c39e0bbb309c5c8bdba39d2fbc6a2",
   "links": [
    {
-    "drawn": "09a2251accabc42730c41e42488115dcdf75166c",
+    "drawn": null,
     "name": "Reinforced - Reinforced.jpg",
     "path": "MDW/Linked/Reinforced - Reinforced.jpg",
     "size": 221648
    },
    {
-    "drawn": "843a0c81dba14d1dbaf0f06f2170113f9ba15332",
+    "drawn": null,
     "name": "buffstack.png",
     "path": "Types/buffstack.png",
     "size": 8494
@@ -4941,22 +4941,22 @@
   ]
  },
  "Auxiliary/Status Effects/Buffs/Thickened.psd": {
-  "blob": "7dc0fabed9b0193ac1dd134d57a1aba3e38b2a2f",
+  "blob": "f9cda3f2affb5ef801279e334d9117e8edde13ea",
   "links": [
    {
-    "drawn": "b7583e86f82d7e306b282d55eb10455ee8ae1b9b",
+    "drawn": null,
     "name": "Thickened - Background.psb",
     "path": "MDW/Linked/Thickened - Background.psb",
     "size": 484738
    },
    {
-    "drawn": "42fd6c57a04110a4ebf20e83c43d051555ed6b83",
+    "drawn": null,
     "name": "Thickened - Thicc Krabs.png",
     "path": "MDW/Linked/Thickened - Thicc Krabs.png",
     "size": 405720
    },
    {
-    "drawn": "843a0c81dba14d1dbaf0f06f2170113f9ba15332",
+    "drawn": null,
     "name": "buffstack.png",
     "path": "Types/buffstack.png",
     "size": 8494
@@ -4964,16 +4964,16 @@
   ]
  },
  "Auxiliary/Status Effects/Buffs/Vigor.psd": {
-  "blob": "cc00228e90abf85a25610d469ab601eeb11ef9f1",
+  "blob": "3b5533e9413ecbb12587a4b31d7beea5229d48ae",
   "links": [
    {
-    "drawn": "ad0199dd7d8c54ee300613d22d60433edc9ae8ae",
+    "drawn": null,
     "name": "Vigor - Naked.png",
     "path": "MDW/Linked/Vigor - Naked.png",
     "size": 835758
    },
    {
-    "drawn": "843a0c81dba14d1dbaf0f06f2170113f9ba15332",
+    "drawn": null,
     "name": "buffstack.png",
     "path": "Types/buffstack.png",
     "size": 8494
@@ -4981,16 +4981,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/1 Stars/Blindness.psd": {
-  "blob": "af9e5a4c39f2a7999bdfbe528c6535775766dfed",
+  "blob": "1c83b1a539181b540605cd988c514140a45971a5",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -4998,16 +4998,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/1 Stars/Burdened.psd": {
-  "blob": "fa4dc6e301a2c98eb9f2af68e89c40b0dfccf76d",
+  "blob": "294c3808f144c73a3166bbfd9d6e6b1f75bd9f4e",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5015,16 +5015,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/1 Stars/Burning.psd": {
-  "blob": "4b826b231a1802f498b52dc7e2ae06a4b605ed7c",
+  "blob": "72450682c7db0fc36f5ef479a036e340c5d15e27",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5032,16 +5032,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/1 Stars/Disgusted.psd": {
-  "blob": "b800c3a901574f5b7ee19d4a9cd8d2a06ffbd0eb",
+  "blob": "406264942b906d6997c5390d1cd98d1ba71c392f",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5049,16 +5049,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/1 Stars/Enfeebled.psd": {
-  "blob": "a95a280e402d3ba4a66220358305b5327aa2a33c",
+  "blob": "77b9402f7ee60b0b030331a61eac57cad632df91",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5066,16 +5066,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/1 Stars/Poison.psd": {
-  "blob": "6c338019f7c8617d8ce769ce8f0f817ac474da41",
+  "blob": "85153cd96938a1dd34f4842e318399c6ea9bc591",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5083,16 +5083,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/1 Stars/Sickness.psd": {
-  "blob": "1ac4550921b0c477e950196016ec175db5ad3fcf",
+  "blob": "dde85d0096b18bebe04cf0ff6da0e8c88d929f38",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5100,22 +5100,22 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/1 Stars/Smeckeldorfed.psd": {
-  "blob": "6255194e6c9cbdc02410d13fa0dc73bc0e1835cd",
+  "blob": "98cc818ae319b3d96d5b934847a92ccf0f6453da",
   "links": [
    {
-    "drawn": "45f9ec5da2a465d3cc5db6b319a6bfbba43dbd01",
+    "drawn": null,
     "name": "Smeckeldorfed - Smeckeldorfed.png",
     "path": "MDW/Linked/Smeckeldorfed - Smeckeldorfed.png",
     "size": 546975
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5123,22 +5123,22 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/1 Stars/Smoldering.psd": {
-  "blob": "ec0e0a6063a3d62fc8d0ea14062ff902c3165e3d",
+  "blob": "297ebd9521f931270d408e7118ac3d73c6c3ce8e",
   "links": [
    {
-    "drawn": "8b61fec267337e62e1b5d91547a1073b6386012d",
+    "drawn": null,
     "name": "Smoldering - maxresdefault (2) (1).jpg",
     "path": "MDW/Linked/Smoldering - maxresdefault (2) (1).jpg",
     "size": 5680206
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5146,16 +5146,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/1 Stars/Softened.psd": {
-  "blob": "d4f041b5181dcb7af7422bbf6c743e9240407222",
+  "blob": "bac966b6b61fbaf5d68d7a7f68b0e29b82015f02",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5163,16 +5163,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/1 Stars/Stuffed.psd": {
-  "blob": "c981352e508785462847dfb17b9efbd05574dffc",
+  "blob": "dedbba26eb07eaab16e2487fe494b173eeb8da03",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5180,22 +5180,22 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/1 Stars/Thinned.psd": {
-  "blob": "e7b4deba3bda29479134cae40cf44bd55c4e2184",
+  "blob": "18497685b7f89717cb7a939f5f2bbcae8261c11d",
   "links": [
    {
-    "drawn": "a186026978a8f61c777c2fce7037a8cd7a902a73",
+    "drawn": null,
     "name": "Thinned - Help.png",
     "path": "MDW/Linked/Thinned - Help.png",
     "size": 236208
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5203,16 +5203,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Afraid.psd": {
-  "blob": "512ef0294fdbc9f87e7b9f20524fe1e11870c802",
+  "blob": "aaf9637b790393cad1471e4700231a99d9f068fe",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5220,16 +5220,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Blazing.psd": {
-  "blob": "3eb2f4919d4fc0e14e7e765b85e9518f8dbed897",
+  "blob": "2a565dad0ad57fe04f7cdbfa1b762dd444acf348",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5237,28 +5237,28 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Chained.psd": {
-  "blob": "ef1e6cb46bbabcde9c223eccdbcef4073e77b0c7",
+  "blob": "a13483c361d1ab292b2cb3fc83dbcdf6183664ac",
   "links": [
    {
-    "drawn": "132645e2aaecfb57ca8fa7eaa21627d170f1b86b",
+    "drawn": null,
     "name": "Chained - Chained.jpg",
     "path": "MDW/Linked/Chained - Chained.jpg",
     "size": 108611
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5266,22 +5266,22 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Chilled.psd": {
-  "blob": "4d86b8e51628523ab3c217926b3f6b48bdf1c758",
+  "blob": "6bec5c4f85010f79d93c96bccc5d904f0199746f",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5289,16 +5289,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Confusion.psd": {
-  "blob": "00ec454829da112144abb69ba1d4112ea4fad73e",
+  "blob": "130f338ca269753cf4df92f8167e6d964db1ce4c",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5306,16 +5306,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Edible.psd": {
-  "blob": "354fa386d82e1d6455c42702117a38013ceb94de",
+  "blob": "4c686e6a184765559885c7b57cd674dd0447105c",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5323,28 +5323,28 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Empty.psd": {
-  "blob": "e76ba3976edb590c28a47260dd5444d375036a3d",
+  "blob": "facecff8ef2e742ffc0253954c8604091b7001b9",
   "links": [
    {
-    "drawn": "0e7829d101d28fc2b62d197c6eef5a4df72738a7",
+    "drawn": null,
     "name": "Empty - Empty.jpg",
     "path": "MDW/Linked/Empty - Empty.jpg",
     "size": 61565
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5352,28 +5352,28 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Engorged.psd": {
-  "blob": "f1214ffa3458161c4d04e36995e2416cc5e5c5bd",
+  "blob": "a417bf1952fa4df1b72ac1157202ff0c48c88ca3",
   "links": [
    {
-    "drawn": "132645e2aaecfb57ca8fa7eaa21627d170f1b86b",
+    "drawn": null,
     "name": "Chained - Chained.jpg",
     "path": "MDW/Linked/Chained - Chained.jpg",
     "size": 108611
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5381,28 +5381,28 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Exposed.psd": {
-  "blob": "50e5009a65d1022de0ba78af814f9c2680aab3f0",
+  "blob": "56fb54964fc2abbca0c40cd57ac581b1986f55bd",
   "links": [
    {
-    "drawn": "e410424c2f5de07c766ec7e94fe89d291da3d860",
+    "drawn": null,
     "name": "Exposed - Exposed.png",
     "path": "MDW/Linked/Exposed - Exposed.png",
     "size": 1088589
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5410,16 +5410,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Frostbite.psd": {
-  "blob": "e57c91d69430b250963bac2375692e43430fe8d9",
+  "blob": "e4122711e8016ac543a17fc738114205b3abd1a7",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5427,16 +5427,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Glued.psd": {
-  "blob": "14ba2874230fb5694a1587202b160cf31a48b052",
+  "blob": "61d6956da307133cef0bbb9d6843da128c11f46e",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5444,28 +5444,28 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Loony.psd": {
-  "blob": "fac06976feac3fde884da77608e8ed58ed6e73f6",
+  "blob": "d9f7481aa2833fa31e3537790b328a194ca04bf8",
   "links": [
    {
-    "drawn": "06d08ae95834e6036926a7a107d363d20ffe0446",
+    "drawn": null,
     "name": "Loony - Loony.png",
     "path": "MDW/Linked/Loony - Loony.png",
     "size": 342216
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5473,16 +5473,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Paralyzed.psd": {
-  "blob": "b272de93d5e51f75e15afedb3ad02a852a79f002",
+  "blob": "7f8a7361e581f4d7931922c842a8a5870688ee2e",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5490,16 +5490,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Plague.psd": {
-  "blob": "bb441cb5df8e89cf156b17673f6293c4494a856c",
+  "blob": "e64b822593975da8a5de38b537828b8f928b4249",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5507,22 +5507,22 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Restrained.psd": {
-  "blob": "abc6ae9c3a178a4a671ebcc002cc3ef06d842fec",
+  "blob": "55b9d779eaadc195c96ca1ce0df4c84b144f3bea",
   "links": [
    {
-    "drawn": "e4abaa2f9d33bb4e2ac62cbdb7d4f152e4c885c7",
+    "drawn": null,
     "name": "Restrained - 1000.psb",
     "path": "MDW/Linked/Restrained - 1000.psb",
     "size": 1515790
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5530,16 +5530,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Spirit_Flame.psd": {
-  "blob": "7ba778be84d2d2e531247b1d662cb94dc55af514",
+  "blob": "de633239caf96d73d385f08539d6290b70580a1c",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5547,16 +5547,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/3 Stars/Become_Back_Money.psd": {
-  "blob": "f5677aec740a5c57247f9e78d17abc7753e23f25",
+  "blob": "72c44e880214618e71ecbe3d0acaa9e0b7677521",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5564,16 +5564,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/3 Stars/Cheap.psd": {
-  "blob": "8fb54ebf3be687c8bb0d084be1824810f75dc203",
+  "blob": "9cdb03550667dcf86fc7bec6159b5a6bbe52ecd3",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5581,16 +5581,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/3 Stars/Corrupted_Blood.psd": {
-  "blob": "e106c2672f3f5c602cf68411f5b9b61479f31877",
+  "blob": "0ae7362ba9c3cf1b738c10f9eb6724e03f642092",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5598,28 +5598,28 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/3 Stars/Corruption.psd": {
-  "blob": "8e13289a5bd69e58af2a9eb87bc6d5639c4bbe70",
+  "blob": "7097f979c09d001ebeb728f08eb0c5eae0328e72",
   "links": [
    {
-    "drawn": "018bdae6d361970fc0e0c14f2d4ef6b60fedfd2a",
+    "drawn": null,
     "name": "Corruption - MONEY.png",
     "path": "MDW/Linked/Corruption - MONEY.png",
     "size": 1866197
    },
    {
-    "drawn": "b9e45d73142e2a95c46a14522a6c7da9ead4bb7a",
+    "drawn": null,
     "name": "Corruption - Jellyfish.png",
     "path": "MDW/Linked/Corruption - Jellyfish.png",
     "size": 819531
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5627,16 +5627,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/3 Stars/Cursed_Inferno.psd": {
-  "blob": "ad1f182addda7e5a138a9b9c24d614ded68bad33",
+  "blob": "2c6714a29d844f140ee04cad89675a3e546dc790",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5644,16 +5644,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/3 Stars/Disarmed.psd": {
-  "blob": "63e7080d0548ad066161d1e01ee678414af6e2f6",
+  "blob": "0f50cdceafb60d1d4246afc5ca144297f633027c",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5661,16 +5661,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/3 Stars/Frozen.psd": {
-  "blob": "13549cbdbbbcdb637f66b5976a67aff91bdbb24b",
+  "blob": "4167112932667d7fb65850a64e361343c66a7a49",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5678,16 +5678,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/3 Stars/Hexed.psd": {
-  "blob": "2fb3631b77ad8f4171e88e0c65c8e6b105c87562",
+  "blob": "f02ce6793432aa2b317c4ac0d88b1b83c26e96d7",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5695,16 +5695,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/3 Stars/Imprisoned.psd": {
-  "blob": "bf8e3e42ca67ace9f6a48428d4d017b09d84c79d",
+  "blob": "3dd8470fb92598eda58c80df1aafeb3753cc0231",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5712,22 +5712,22 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/3 Stars/Insane.psd": {
-  "blob": "cc0c1998257da13de6ed304dab5b3f9ad3c12e61",
+  "blob": "9b332f75361195b278127f272ad6d08dca6b39c8",
   "links": [
    {
-    "drawn": "1602eb05d97aab83d8695718b83f3729c9855feb",
+    "drawn": null,
     "name": "Insane - Insane.png",
     "path": "MDW/Linked/Insane - Insane.png",
     "size": 1393509
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5735,16 +5735,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/3 Stars/Pessimism.psd": {
-  "blob": "ffaa03d1951d8bb1446e8691602224c210202bca",
+  "blob": "ebb8c7a13c4437a45f56d69c12db5ae218a2b9df",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5752,16 +5752,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/3 Stars/Resentful_Glare.psd": {
-  "blob": "47c69ca4cf31f498f9ca979e4f8caf105bd8a91a",
+  "blob": "cf8d3a445f06a5ded49d54092bf90b26cbf6a973",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5769,22 +5769,22 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/3 Stars/Shell_Shock.psd": {
-  "blob": "319f9504aed0b76aa5d562b6ce6fc3c9eea4a460",
+  "blob": "0c7fd5712111157f740b4edf58202fd8e1191f1b",
   "links": [
    {
-    "drawn": "92b2b2e12260934fcc7faaea83c6a7b9e0f47071",
+    "drawn": null,
     "name": "Shell_Shock - Shell Shocked - Ending Scene 0-12 screenshot (1).png",
     "path": "MDW/Linked/Shell_Shock - Shell Shocked - Ending Scene 0-12 screenshot (1).png",
     "size": 1234204
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5792,16 +5792,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/3 Stars/Suffocation.psd": {
-  "blob": "926e7c26582f99662e0f0ccdb95aa9a501d9825e",
+  "blob": "2f1244db04cc8652c68b8ab825efbcd86ff7c6d7",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5809,16 +5809,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/4 Stars/Condemned.psd": {
-  "blob": "88b8d5267fb0e74f5d13757042a33fa03b9a2ebb",
+  "blob": "b06fe012d8db5996be1e4927ed4632301f687d66",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5826,16 +5826,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/4 Stars/Contracted.psd": {
-  "blob": "8e59728ce4f372dc8eb991a24d29f15f0e3d903e",
+  "blob": "87b8b3e3703bdd646b4b797f110352049fddc243",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5843,22 +5843,22 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/4 Stars/Curse.psd": {
-  "blob": "e28ffbf85089770deacba922886beceded9100ea",
+  "blob": "44c6f46cc24c16221cdf0703de936204f0a91a89",
   "links": [
    {
-    "drawn": "b1ef5028308b18adc3daf8e0328774d44248d244",
+    "drawn": null,
     "name": "Curse - Curse.png",
     "path": "MDW/Linked/Curse - Curse.png",
     "size": 720729
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5866,22 +5866,22 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/4 Stars/Despair.psd": {
-  "blob": "423619689fe9c43c8edc3071a53fe956f83aa3ee",
+  "blob": "99ed82ba93ddecdd02c6a73d583c04b52fc2b67b",
   "links": [
    {
-    "drawn": "6250193ad9c78c7b3c3cf5a89bb3440c38b21736",
+    "drawn": null,
     "name": "Despair - Despair.jpg",
     "path": "MDW/Linked/Despair - Despair.jpg",
     "size": 189981
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5889,22 +5889,22 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/4 Stars/Frozen_In_Time.psd": {
-  "blob": "9a9f3d080a5f6954bd52801b3260b169e515e0d1",
+  "blob": "4c21c6dd78fb3c949a4a0f212d004d84d421d1ab",
   "links": [
    {
-    "drawn": "150efe027d809f7159fafe48d9a0dbbf5313a4c5",
+    "drawn": null,
     "name": "Frozen_In_Time - The_Masterpiece_174.webp",
     "path": "MDW/Linked/Frozen_In_Time - The_Masterpiece_174.webp",
     "size": 105804
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5912,16 +5912,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/4 Stars/Hemorrhaging.psd": {
-  "blob": "1177bb11568265066f065768c9b595163e70f35f",
+  "blob": "eb89e48c9cb31231d72fd856d24b473873ca634e",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "11eee7735674b549186c25fb856a75e90980eabb",
+    "drawn": null,
     "name": "debuffstack.png",
     "path": "Types/debuffstack.png",
     "size": 7489
@@ -5929,22 +5929,22 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/4 Stars/Infected.psd": {
-  "blob": "bbe5b1dc46a86f4582651a79f4fdc7935bb94873",
+  "blob": "ac9d6c1a1d745d6295a3a029f162c6cdf220dbff",
   "links": [
    {
-    "drawn": "62443ccf2766da7e07a91ed874aec318ae9280d6",
+    "drawn": null,
     "name": "Infected - Layer 22.psb",
     "path": "MDW/Linked/Infected - Layer 22.psb",
     "size": 1924438
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5952,7 +5952,7 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/4 Stars/Marked_For_Death.psd": {
-  "blob": "d5681b6c9ecd8e3cbc932947f5ca57126f16a849",
+  "blob": "335a7cdee9fed55e80ef521ae3fa7684cb0c41b5",
   "links": [
    {
     "drawn": null,
@@ -5975,22 +5975,22 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/4 Stars/Recursion.psd": {
-  "blob": "f75b011511bfa700829c82dfd91df4f0cf2fb766",
+  "blob": "a56f92641b6d607f1773c60ffcd6227bfafb04af",
   "links": [
    {
-    "drawn": "d5f2ef47393bedd8da4edc3e9b99f7e9cff16410",
+    "drawn": null,
     "name": "Recursion - Recursion.png",
     "path": "MDW/Linked/Recursion - Recursion.png",
     "size": 1307000
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
@@ -5998,16 +5998,16 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/4 Stars/Withering.psd": {
-  "blob": "710e3f8a32bf378dc04998e16f23380eab62f240",
+  "blob": "65427d897e6e9e4960b3e8498ec729cf515e1bb3",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "b18b1f484228b7e9a9db82a2513df6845c287a2b",
+    "drawn": null,
     "name": "debuff.png",
     "path": "Types/debuff.png",
     "size": 5869
