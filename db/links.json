@@ -16723,28 +16723,28 @@
   ]
  },
  "Field/1 Stars/Forgotten_Crossroads.psd": {
-  "blob": "05cceae2974a76fe69110daa1b142612ff359182",
+  "blob": "eaa84c1336cda0a1c4418b9977e8dab723e6571a",
   "links": [
    {
-    "drawn": "65dfffdb65d7d25a26bd6ef56625621267b9b316",
+    "drawn": null,
     "name": "Forgotten_Crossroads - saphire-oceane-roh-forgottencrossroadsas.jpg",
     "path": "MDW/Linked/Forgotten_Crossroads - saphire-oceane-roh-forgottencrossroadsas.jpg",
     "size": 869123
    },
    {
-    "drawn": "56a9d98f586565bf927650a6fb3b0fe66b0d6554",
+    "drawn": null,
     "name": "Frostmourne - Daco_35508.png",
     "path": "MDW/Linked/Frostmourne - Daco_35508.png",
     "size": 307074
    },
    {
-    "drawn": "79d016ea795b75b8d6bc82368dc96558083457c8",
+    "drawn": null,
     "name": "Hk star.png",
     "path": "Types/Stars/Hk star.png",
     "size": 332571
    },
    {
-    "drawn": "e8ecd9d6802b48c18236a79b70eddb5e446de455",
+    "drawn": null,
     "name": "field.png",
     "path": "Types/field.png",
     "size": 20013
@@ -16752,7 +16752,7 @@
   ]
  },
  "Field/1 Stars/Keelhaul_Key.psd": {
-  "blob": "00cfa00d02da73ebcf9de8ae7adcd142a7ed8a07",
+  "blob": "25e8bb74fc22ec07e98a83800ac2752978a25710",
   "links": [
    {
     "drawn": null,
@@ -17010,22 +17010,22 @@
   ]
  },
  "Field/2 Stars/Fog_Canyon.psd": {
-  "blob": "879cd6f2acee7a53f7d260c17823531855cb031f",
+  "blob": "fb22344a620d687d34bbfe71eef4b51502b282e2",
   "links": [
    {
-    "drawn": "0b28f6d2c87e26b19d2d11d5bc44555a727126c6",
+    "drawn": null,
     "name": "Fog_Canyon - saphire-oceane-roh-fogcanyonas.jpg",
     "path": "MDW/Linked/Fog_Canyon - saphire-oceane-roh-fogcanyonas.jpg",
     "size": 1687640
    },
    {
-    "drawn": "79d016ea795b75b8d6bc82368dc96558083457c8",
+    "drawn": null,
     "name": "Hk star.png",
     "path": "Types/Stars/Hk star.png",
     "size": 332571
    },
    {
-    "drawn": "e8ecd9d6802b48c18236a79b70eddb5e446de455",
+    "drawn": null,
     "name": "field.png",
     "path": "Types/field.png",
     "size": 20013
@@ -17189,28 +17189,28 @@
   ]
  },
  "Field/2 Stars/The_Core.psd": {
-  "blob": "9df3eb8d3d6128e71caab8aa95239ec899d1c48d",
+  "blob": "5aac1d6d8ece3a5e559a5e01c097f3fb541cca02",
   "links": [
    {
-    "drawn": "f2400df9f080c2b7e7801fbff5fb291823fc82f1",
+    "drawn": null,
     "name": "The_Core - maxresdefault (6).jpg",
     "path": "MDW/Linked/The_Core - maxresdefault (6).jpg",
     "size": 164383
    },
    {
-    "drawn": "a9fef11a84b017eae27a2af3779c8dca61e79840",
+    "drawn": null,
     "name": "Forsaken_City - variants (1).png",
     "path": "MDW/Linked/Forsaken_City - variants (1).png",
     "size": 264235
    },
    {
-    "drawn": "1e6d360ed787163a4e543fae41452d18ec1b310c",
+    "drawn": null,
     "name": "Forsaken_City - starfish14 copy.png",
     "path": "MDW/Linked/Forsaken_City - starfish14 copy.png",
     "size": 266
    },
    {
-    "drawn": "e8ecd9d6802b48c18236a79b70eddb5e446de455",
+    "drawn": null,
     "name": "field.png",
     "path": "Types/field.png",
     "size": 20013
@@ -17450,16 +17450,16 @@
   ]
  },
  "Field/3 Stars/Glitz_Pit.psd": {
-  "blob": "5b9df5978d128dc27e6b8cb02509c984cb8611d4",
+  "blob": "e822f5ef360a94279499d922291454a64706cd8c",
   "links": [
    {
-    "drawn": "c51a965abbf8c0c5de3ca2e57f915507396f1c77",
+    "drawn": null,
     "name": "Diamond_Star.png",
     "path": "Types/Stars/Diamond_Star.png",
     "size": 2255
    },
    {
-    "drawn": "e8ecd9d6802b48c18236a79b70eddb5e446de455",
+    "drawn": null,
     "name": "field.png",
     "path": "Types/field.png",
     "size": 20013
@@ -17691,16 +17691,16 @@
   ]
  },
  "Field/4 Stars/Hot_Spring.psd": {
-  "blob": "e0aee78e4ba4f5abf32f2502ad5a721f27bf82fc",
+  "blob": "db036d1519c736d6a8971eac39e9677ba0bcbdeb",
   "links": [
    {
-    "drawn": "79d016ea795b75b8d6bc82368dc96558083457c8",
+    "drawn": null,
     "name": "Hk star.png",
     "path": "Types/Stars/Hk star.png",
     "size": 332571
    },
    {
-    "drawn": "e8ecd9d6802b48c18236a79b70eddb5e446de455",
+    "drawn": null,
     "name": "field.png",
     "path": "Types/field.png",
     "size": 20013
@@ -17882,22 +17882,22 @@
   ]
  },
  "Items/Active/2 Stars/Clock.psd": {
-  "blob": "ebc7f30672decfde1341c1fc0c77d2196cd7a4f0",
+  "blob": "42c779e7ee09eb85dc49432220a55e02d6222081",
   "links": [
    {
-    "drawn": "dd43dc7213eb6fe626b4a551aaef089a3067929f",
+    "drawn": null,
     "name": "Clock - 171177.jpg",
     "path": "MDW/Linked/Clock - 171177.jpg",
     "size": 320589
    },
    {
-    "drawn": "845c506a66ac79c396bad2b9c1dfe82ee34199fa",
+    "drawn": null,
     "name": "Nether_Star.png",
     "path": "Types/Stars/Nether_Star.png",
     "size": 10708
    },
    {
-    "drawn": "0c472adf6c2a168dfd54ea21ef9c3a4f944b666e",
+    "drawn": null,
     "name": "active.png",
     "path": "Types/active.png",
     "size": 50758
@@ -18055,46 +18055,46 @@
   ]
  },
  "Items/Active/4 Stars/Blockade.psd": {
-  "blob": "773e4bf344f8c766f9f67035efd15a491abe1f62",
+  "blob": "2f981b2cc6a6e9e4b6ff5428376f2e1d14b548e1",
   "links": [
    {
-    "drawn": "d3465f36ed5b2b95714b144d57166919fcb12221",
+    "drawn": null,
     "name": "Blockade - ece9a6d865624b3325b79a2a64b03806 (1).jpg",
     "path": "MDW/Linked/Blockade - ece9a6d865624b3325b79a2a64b03806 (1).jpg",
     "size": 281401
    },
    {
-    "drawn": "56a9d98f586565bf927650a6fb3b0fe66b0d6554",
+    "drawn": null,
     "name": "Frostmourne - Daco_35508.png",
     "path": "MDW/Linked/Frostmourne - Daco_35508.png",
     "size": 307074
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "0c472adf6c2a168dfd54ea21ef9c3a4f944b666e",
+    "drawn": null,
     "name": "active.png",
     "path": "Types/active.png",
     "size": 50758
@@ -18312,28 +18312,28 @@
   ]
  },
  "Items/Attack/2 Stars/Pie.psd": {
-  "blob": "1d8c8a342c89a5ab72a754d2cdaa74891cf012fd",
+  "blob": "75bb7120c45e6f1928526f8163413618a8576f6c",
   "links": [
    {
-    "drawn": "202662ba374d093a243f706d469f7753cca0ced1",
+    "drawn": null,
     "name": "Pie - Butterscotch_Pie_item_slice.png",
     "path": "MDW/Linked/Pie - Butterscotch_Pie_item_slice.png",
     "size": 454
    },
    {
-    "drawn": "4ff81e3ba710b79c678abc9af0ae970f060836ef",
+    "drawn": null,
     "name": "undertale.png",
     "path": "Types/Stars/undertale.png",
     "size": 28256
    },
    {
-    "drawn": "62c9171b90f432e49f091fee1e6526859d9f3a56",
+    "drawn": null,
     "name": "Attack.png",
     "path": "Types/Attack.png",
     "size": 819546
    },
    {
-    "drawn": "25a2fc3de2ec082d54d5b1ec1dedba07da96306a",
+    "drawn": null,
     "name": "Food.png",
     "path": "Types/Food.png",
     "size": 139337
@@ -18341,22 +18341,22 @@
   ]
  },
  "Items/Attack/2 Stars/Zess_Dynamite.psd": {
-  "blob": "957e3f532ab92b163b02351e53d4c6c35bab6ef3",
+  "blob": "9b07041e94a4fe85b95c38b502bf1fade68fb913",
   "links": [
    {
-    "drawn": "c46e1d6b96763cbdcfa1384387f34d1b722a72f9",
+    "drawn": null,
     "name": "Zess_Dynamite - Zess.png",
     "path": "MDW/Linked/Zess_Dynamite - Zess.png",
     "size": 541813
    },
    {
-    "drawn": "d476f172834e0366cf8fcf97454be9b9e128f417",
+    "drawn": null,
     "name": "Zess_Dynamite - Layer 15.psb",
     "path": "MDW/Linked/Zess_Dynamite - Layer 15.psb",
     "size": 1048576
    },
    {
-    "drawn": "c51a965abbf8c0c5de3ca2e57f915507396f1c77",
+    "drawn": null,
     "name": "Diamond_Star.png",
     "path": "Types/Stars/Diamond_Star.png",
     "size": 2255
@@ -18409,16 +18409,16 @@
   ]
  },
  "Items/Attack/3 Stars/Fireball.psd": {
-  "blob": "4e4730d0455b92bd48b13e1279aef2e45b4b333e",
+  "blob": "615c4f0c13f0b13da3fcae5d16e19847953e710b",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "62c9171b90f432e49f091fee1e6526859d9f3a56",
+    "drawn": null,
     "name": "Attack.png",
     "path": "Types/Attack.png",
     "size": 819546
@@ -18460,10 +18460,10 @@
   ]
  },
  "Items/Attack/3 Stars/Shooting_Star.psd": {
-  "blob": "1e9e780d933312f6506434f8326a6efbfb0a1c26",
+  "blob": "abb175b9979ae39b8a00a180469ef710092e1127",
   "links": [
    {
-    "drawn": "62c9171b90f432e49f091fee1e6526859d9f3a56",
+    "drawn": null,
     "name": "Attack.png",
     "path": "Types/Attack.png",
     "size": 819546
@@ -18471,16 +18471,16 @@
   ]
  },
  "Items/Attack/4 Stars/Dynamite.psd": {
-  "blob": "bffb2dc08af29a20c0804db6562179a33f964a96",
+  "blob": "8dc0d393c9fd3a3241c579fe9ea9ab4ec114097c",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "62c9171b90f432e49f091fee1e6526859d9f3a56",
+    "drawn": null,
     "name": "Attack.png",
     "path": "Types/Attack.png",
     "size": 819546
@@ -18633,22 +18633,22 @@
   ]
  },
  "Items/Counter/3 Stars/Flame_Trap.psd": {
-  "blob": "6a33407caf5d999540b5e65685f8a04cbcc19209",
+  "blob": "d2f0a6276d1150c31971dc7adc05c1b9ca57a2a1",
   "links": [
    {
-    "drawn": "79023ba6ca59e24269e4b1f57f137af830e3e507",
+    "drawn": null,
     "name": "Flame_Trap - Burning_Sphere.webp",
     "path": "MDW/Linked/Flame_Trap - Burning_Sphere.webp",
     "size": 94
    },
    {
-    "drawn": "75d7fb1062f4f81eb510a6cb441f85819eae9617",
+    "drawn": null,
     "name": "Fallen_Star.png",
     "path": "Types/Stars/Fallen_Star.png",
     "size": 2480
    },
    {
-    "drawn": "23bf9264064724f83faf67776362102cbfaaa57f",
+    "drawn": null,
     "name": "Counter.png",
     "path": "Types/Counter.png",
     "size": 58570
@@ -18656,7 +18656,7 @@
   ]
  },
  "Items/Counter/3 Stars/Iron_Spikes.psd": {
-  "blob": "bd9323a57e0e295f0657a75a00de722c839df9bb",
+  "blob": "7252de3cde30fc5101529fc15a7985214c424b1b",
   "links": [
    {
     "drawn": null,
@@ -18697,22 +18697,22 @@
   ]
  },
  "Items/Counter/3 Stars/Spiky_Ball_Trap.psd": {
-  "blob": "4e97903db69da9351c30fcec21611632a8117852",
+  "blob": "0fca5058a765f092eb10e2107399421ad46bd90d",
   "links": [
    {
-    "drawn": "bba574afc7d89f764320133dcc2f2fa407199d9a",
+    "drawn": null,
     "name": "Spiky_Ball_Trap - Spiky_Ball_Trap_(projectile).png",
     "path": "MDW/Linked/Spiky_Ball_Trap - Spiky_Ball_Trap_(projectile).png",
     "size": 230
    },
    {
-    "drawn": "75d7fb1062f4f81eb510a6cb441f85819eae9617",
+    "drawn": null,
     "name": "Fallen_Star.png",
     "path": "Types/Stars/Fallen_Star.png",
     "size": 2480
    },
    {
-    "drawn": "23bf9264064724f83faf67776362102cbfaaa57f",
+    "drawn": null,
     "name": "Counter.png",
     "path": "Types/Counter.png",
     "size": 58570
@@ -18720,7 +18720,7 @@
   ]
  },
  "Items/Counter/3 Stars/You_are_going_DOWN_you_Sputnik!.psd": {
-  "blob": "e6458d0a50efee6360f00d9d0bc9a7dba9da6ae1",
+  "blob": "20060e65c4956ae1610d8e08d2457f5923d72818",
   "links": [
    {
     "drawn": null,
@@ -18743,7 +18743,7 @@
   ]
  },
  "Items/Counter/4 Stars/Return_to_Sender.psd": {
-  "blob": "e3c48392d712426db29256c41ee54e91575099dc",
+  "blob": "b52998b2d5581dca9a5fca5bd5fc66fa7253c229",
   "links": [
    {
     "drawn": null,
@@ -18794,7 +18794,7 @@
   ]
  },
  "Items/Deploy/2 Stars/Pananda_Peel.psd": {
-  "blob": "0d69119588131712168dab12daea881308fb01be",
+  "blob": "dd4c44b787d569182f29f22aa686ce8530becb7e",
   "links": [
    {
     "drawn": null,
@@ -18863,28 +18863,28 @@
   ]
  },
  "Items/Equip/1 Stars/Copper_Sword.psd": {
-  "blob": "69a3a0752c9332aaf9502db44d257fca92eea400",
+  "blob": "e76ba10087976134c84fded79beefddf0d6174a5",
   "links": [
    {
-    "drawn": "00eefc2a7d026bcd7de98b80d5a396da39db2d2f",
+    "drawn": null,
     "name": "Copper_Sword - desktop-wallpaper-terraria-terraria-pc.jpg",
     "path": "MDW/Linked/Copper_Sword - desktop-wallpaper-terraria-terraria-pc.jpg",
     "size": 103533
    },
    {
-    "drawn": "99457c2c492fbb685a350e0210e8e0994cd14668",
+    "drawn": null,
     "name": "Copper_Sword - Layer 3.psb",
     "path": "MDW/Linked/Copper_Sword - Layer 3.psb",
     "size": 1048576
    },
    {
-    "drawn": "75d7fb1062f4f81eb510a6cb441f85819eae9617",
+    "drawn": null,
     "name": "Fallen_Star.png",
     "path": "Types/Stars/Fallen_Star.png",
     "size": 2480
    },
    {
-    "drawn": "647f1c08c69db7a8b3f77ab1b43b09f7b6eb9000",
+    "drawn": null,
     "name": "Equip.png",
     "path": "Types/Equip.png",
     "size": 83059
@@ -18978,22 +18978,22 @@
   ]
  },
  "Items/Equip/1 Stars/Shellphone.psd": {
-  "blob": "a4b4047dee132431758a02dd9d821b4c4b526c4b",
+  "blob": "0fb5868037cfb0dacf9045c4c53723e4777a8e4f",
   "links": [
    {
-    "drawn": "260498ec530bcba2805d309515bde54cb58484c0",
+    "drawn": null,
     "name": "Shellphone - Bikini bottom bamboo pattern (1).jpg",
     "path": "MDW/Linked/Shellphone - Bikini bottom bamboo pattern (1).jpg",
     "size": 162714
    },
    {
-    "drawn": "4842329744e9640e657c0e5909400f10099b0d0e",
+    "drawn": null,
     "name": "Patrick Star.png",
     "path": "Types/Stars/Patrick Star.png",
     "size": 152994
    },
    {
-    "drawn": "647f1c08c69db7a8b3f77ab1b43b09f7b6eb9000",
+    "drawn": null,
     "name": "Equip.png",
     "path": "Types/Equip.png",
     "size": 83059
@@ -19047,10 +19047,10 @@
   ]
  },
  "Items/Equip/2 Stars/Charge.psd": {
-  "blob": "3a10219ea704ac9a3a8a0e1b043dadae66867670",
+  "blob": "eab821ecf6c5aadf67746d68517ec11150d33fd4",
   "links": [
    {
-    "drawn": "c77036b67ad4b698f374ea9f7df97689df163c38",
+    "drawn": null,
     "name": "Sapphire_Starold.png",
     "path": "Types/Stars/Sapphire_Starold.png",
     "size": 3871
@@ -19064,22 +19064,22 @@
   ]
  },
  "Items/Equip/2 Stars/Danger_Badges.psd": {
-  "blob": "1356b22b7186d892ac44c45db3e74c49ebf5805f",
+  "blob": "a3568f94f998761d50e8a0457b82dd9619b63cfe",
   "links": [
    {
-    "drawn": "a0afc3342ab2cb33840797eaa452e565d588b491",
+    "drawn": null,
     "name": "Ms_Mowz - DANGER DANGER.png",
     "path": "MDW/Linked/Ms_Mowz - DANGER DANGER.png",
     "size": 216563
    },
    {
-    "drawn": "4b06eff55921e822dc8cef08c97d441e55940274",
+    "drawn": null,
     "name": "Ruby_Star.png",
     "path": "Types/Stars/Ruby_Star.png",
     "size": 4718
    },
    {
-    "drawn": "647f1c08c69db7a8b3f77ab1b43b09f7b6eb9000",
+    "drawn": null,
     "name": "Equip.png",
     "path": "Types/Equip.png",
     "size": 83059
@@ -19156,22 +19156,22 @@
   ]
  },
  "Items/Equip/2 Stars/Fire_Staff.psd": {
-  "blob": "362c3383634c1a8baa0e07f0e781a307d87353d0",
+  "blob": "8733b01206093cc0c7ea769d5d0f03663c78d230",
   "links": [
    {
-    "drawn": "118d7ebacf4f908c030538095a07434f797eb1e2",
+    "drawn": null,
     "name": "Fire_Staff - ss_022291eafd5a8abea1759d739623d2a15649ea46.1920x1080 (1).jpg",
     "path": "MDW/Linked/Fire_Staff - ss_022291eafd5a8abea1759d739623d2a15649ea46.1920x1080 (1).jpg",
     "size": 169064
    },
    {
-    "drawn": "d0d6d1f7a7e85e8a5db1c233ed5261a6a6c89f6d",
+    "drawn": null,
     "name": "Dst Star.png",
     "path": "Types/Stars/Dst Star.png",
     "size": 112511
    },
    {
-    "drawn": "647f1c08c69db7a8b3f77ab1b43b09f7b6eb9000",
+    "drawn": null,
     "name": "Equip.png",
     "path": "Types/Equip.png",
     "size": 83059
@@ -19283,28 +19283,28 @@
   ]
  },
  "Items/Equip/2 Stars/Iron_Sword.psd": {
-  "blob": "054f02364339b2ceb8e4bb609da4cf3e63a551e8",
+  "blob": "ecac778752277bbdd78c51f60b883f5da205aa15",
   "links": [
    {
-    "drawn": "dd43dc7213eb6fe626b4a551aaef089a3067929f",
+    "drawn": null,
     "name": "Clock - 171177.jpg",
     "path": "MDW/Linked/Clock - 171177.jpg",
     "size": 320589
    },
    {
-    "drawn": "7055313609b5648effb2851c8430081621ba13d5",
+    "drawn": null,
     "name": "Iron_Sword - Iron_Sword_JE2_BE2.webp",
     "path": "MDW/Linked/Iron_Sword - Iron_Sword_JE2_BE2.webp",
     "size": 242
    },
    {
-    "drawn": "845c506a66ac79c396bad2b9c1dfe82ee34199fa",
+    "drawn": null,
     "name": "Nether_Star.png",
     "path": "Types/Stars/Nether_Star.png",
     "size": 10708
    },
    {
-    "drawn": "647f1c08c69db7a8b3f77ab1b43b09f7b6eb9000",
+    "drawn": null,
     "name": "Equip.png",
     "path": "Types/Equip.png",
     "size": 83059
@@ -19312,7 +19312,7 @@
   ]
  },
  "Items/Equip/2 Stars/Man-Serpent's_Shield.psd": {
-  "blob": "a01edb20746c1156089b755de86de740139169ab",
+  "blob": "f8e5aa69d62aa37e9fdd0be6b07d6f4663e9baa7",
   "links": [
    {
     "drawn": null,
@@ -19364,7 +19364,7 @@
   ]
  },
  "Items/Equip/2 Stars/Steady_Body.psd": {
-  "blob": "02c32e87c912e682c4bf43a211731bf33b01f2b1",
+  "blob": "bfc4d0e678a720c8afc7c38ea58855728f5b2ac9",
   "links": [
    {
     "drawn": null,
@@ -19416,7 +19416,7 @@
   ]
  },
  "Items/Equip/2 Stars/Tomorrow_I'll.psd": {
-  "blob": "6d7a16814b431df5305826cf99bd3de5e2fb4ecc",
+  "blob": "8c42544567a627dcd68a0ad415440291905b19a2",
   "links": [
    {
     "drawn": null,
@@ -19473,22 +19473,22 @@
   ]
  },
  "Items/Equip/3 Stars/Dark_Sword.psd": {
-  "blob": "c799ef7abb2d2bb99f5064bbb70fe7e2e93c1e85",
+  "blob": "c95e2629814f6dbaa4e2f05ab12d7ad9e80d305f",
   "links": [
    {
-    "drawn": "0a95e6352290c121e259f19e32ce77c6c7e090ec",
+    "drawn": null,
     "name": "Dark_Sword - Layer 1.psb",
     "path": "MDW/Linked/Dark_Sword - Layer 1.psb",
     "size": 1048576
    },
    {
-    "drawn": "647f1c08c69db7a8b3f77ab1b43b09f7b6eb9000",
+    "drawn": null,
     "name": "Equip.png",
     "path": "Types/Equip.png",
     "size": 83059
    },
    {
-    "drawn": "d0d6d1f7a7e85e8a5db1c233ed5261a6a6c89f6d",
+    "drawn": null,
     "name": "Dst Star.png",
     "path": "Types/Stars/Dst Star.png",
     "size": 112511
@@ -19977,28 +19977,28 @@
   ]
  },
  "Items/Equip/3 Stars/Stalwart_Shell.psd": {
-  "blob": "49383ed2302bcca4c17a261ad276f4a90e620093",
+  "blob": "a74d0e468f498b1fc72452dfe53c7475322637e7",
   "links": [
    {
-    "drawn": "56a9d98f586565bf927650a6fb3b0fe66b0d6554",
+    "drawn": null,
     "name": "Frostmourne - Daco_35508.png",
     "path": "MDW/Linked/Frostmourne - Daco_35508.png",
     "size": 307074
    },
    {
-    "drawn": "2ae64f84dbb2512b8adbbd46647d1b5ed43c173b",
+    "drawn": null,
     "name": "Stalwart_Shell - shell (1).png",
     "path": "MDW/Linked/Stalwart_Shell - shell (1).png",
     "size": 391352
    },
    {
-    "drawn": "79d016ea795b75b8d6bc82368dc96558083457c8",
+    "drawn": null,
     "name": "Hk star.png",
     "path": "Types/Stars/Hk star.png",
     "size": 332571
    },
    {
-    "drawn": "647f1c08c69db7a8b3f77ab1b43b09f7b6eb9000",
+    "drawn": null,
     "name": "Equip.png",
     "path": "Types/Equip.png",
     "size": 83059
@@ -20023,22 +20023,22 @@
   ]
  },
  "Items/Equip/3 Stars/Titanium_Sword.psd": {
-  "blob": "3b8f4c0b1bc4ab89704c87fc6a1c557ff9d2e52e",
+  "blob": "9bd735e2ee7c1340b2ba827406d2634cadea54c5",
   "links": [
    {
-    "drawn": "00eefc2a7d026bcd7de98b80d5a396da39db2d2f",
+    "drawn": null,
     "name": "Copper_Sword - desktop-wallpaper-terraria-terraria-pc.jpg",
     "path": "MDW/Linked/Copper_Sword - desktop-wallpaper-terraria-terraria-pc.jpg",
     "size": 103533
    },
    {
-    "drawn": "75d7fb1062f4f81eb510a6cb441f85819eae9617",
+    "drawn": null,
     "name": "Fallen_Star.png",
     "path": "Types/Stars/Fallen_Star.png",
     "size": 2480
    },
    {
-    "drawn": "647f1c08c69db7a8b3f77ab1b43b09f7b6eb9000",
+    "drawn": null,
     "name": "Equip.png",
     "path": "Types/Equip.png",
     "size": 83059
@@ -20161,28 +20161,28 @@
   ]
  },
  "Items/Equip/4 Stars/Holy_Blade.psd": {
-  "blob": "50b20407016674419054790ce4dd394aeb39e10d",
+  "blob": "c6f94f26625f3f779006982d66108752228c762b",
   "links": [
    {
-    "drawn": "c1865d6a28bce99013336db86ffa0d5589d69762",
+    "drawn": null,
     "name": "Holy_Blade - tb2-main-background-art.jpg",
     "path": "MDW/Linked/Holy_Blade - tb2-main-background-art.jpg",
     "size": 191501
    },
    {
-    "drawn": "ddbe41a24ec7c04062e1ea7a7daaaf970754656f",
+    "drawn": null,
     "name": "Holy_Blade - Bahl_3F_29.png",
     "path": "MDW/Linked/Holy_Blade - Bahl_3F_29.png",
     "size": 3470010
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "647f1c08c69db7a8b3f77ab1b43b09f7b6eb9000",
+    "drawn": null,
     "name": "Equip.png",
     "path": "Types/Equip.png",
     "size": 83059
@@ -20311,22 +20311,22 @@
   ]
  },
  "Items/Equip/4 Stars/Sacred_Heart.psd": {
-  "blob": "147199c879fc131115afc4c625cca60fc0366a16",
+  "blob": "0dfe7ccb7ad716347cee071f9075edc1a177327c",
   "links": [
    {
-    "drawn": "1611fa24ff34d1847c9377e92ad7ceed7e768de7",
+    "drawn": null,
     "name": "Mom's_Knife - SNmX09b73kXK2cxix7WdS0HzEf4jzIvbNjXJhmId0KQ.webp",
     "path": "MDW/Linked/Mom's_Knife - SNmX09b73kXK2cxix7WdS0HzEf4jzIvbNjXJhmId0KQ.webp",
     "size": 23914
    },
    {
-    "drawn": "377c70255242349f92dce5eb6161fc2e7465e650",
+    "drawn": null,
     "name": "Sacred_Heart - dV3AuU9.png",
     "path": "MDW/Linked/Sacred_Heart - dV3AuU9.png",
     "size": 3841376
    },
    {
-    "drawn": "647f1c08c69db7a8b3f77ab1b43b09f7b6eb9000",
+    "drawn": null,
     "name": "Equip.png",
     "path": "Types/Equip.png",
     "size": 83059
@@ -20481,46 +20481,46 @@
   ]
  },
  "Items/Equip/4 Stars/Time_Riddle.psd": {
-  "blob": "dd916f4efd1911086083a1825971a5f05fa5802b",
+  "blob": "562f3e2a75e1c5ce624bb9cf9df359ecb156fde8",
   "links": [
    {
-    "drawn": "fbaec5fd92d2dca46348f764966333a4cbce5092",
+    "drawn": null,
     "name": "Time_Riddle - Background Ability.jpg",
     "path": "MDW/Linked/Time_Riddle - Background Ability.jpg",
     "size": 321208
    },
    {
-    "drawn": "4cad94aa626cb36c0097901dcd52607baefc4423",
+    "drawn": null,
     "name": "Time_Riddle - Background Riddle.jpg",
     "path": "MDW/Linked/Time_Riddle - Background Riddle.jpg",
     "size": 711995
    },
    {
-    "drawn": "13234434173d2d3d19e1cf09bdb303d17e73d6ab",
+    "drawn": null,
     "name": "Guild Seal.png",
     "path": "Types/Stars/Guild Seal.png",
     "size": 1880154
    },
    {
-    "drawn": "13234434173d2d3d19e1cf09bdb303d17e73d6ab",
+    "drawn": null,
     "name": "Guild Seal.png",
     "path": "Types/Stars/Guild Seal.png",
     "size": 1880154
    },
    {
-    "drawn": "13234434173d2d3d19e1cf09bdb303d17e73d6ab",
+    "drawn": null,
     "name": "Guild Seal.png",
     "path": "Types/Stars/Guild Seal.png",
     "size": 1880154
    },
    {
-    "drawn": "13234434173d2d3d19e1cf09bdb303d17e73d6ab",
+    "drawn": null,
     "name": "Guild Seal.png",
     "path": "Types/Stars/Guild Seal.png",
     "size": 1880154
    },
    {
-    "drawn": "647f1c08c69db7a8b3f77ab1b43b09f7b6eb9000",
+    "drawn": null,
     "name": "Equip.png",
     "path": "Types/Equip.png",
     "size": 83059
@@ -20818,7 +20818,7 @@
   ]
  },
  "Items/Heal/2 Stars/Grapes.psd": {
-  "blob": "0ec86e216ec81a40199a721f7b830a3a2012bac3",
+  "blob": "1351d44f987c78dd4d6a70efeb7df0efb0c1f33b",
   "links": [
    {
     "drawn": null,
@@ -20946,28 +20946,28 @@
   ]
  },
  "Items/Heal/2 Stars/Mushroom.psd": {
-  "blob": "b6a51ed7c480c5a2eaba4a4ccc6e7e42cf4b9421",
+  "blob": "9e2eb9152aa6767f8a78a56c5f94f6dd1450656f",
   "links": [
    {
-    "drawn": "642e5fba1ad0866ef07712654d0314d2c64e6149",
+    "drawn": null,
     "name": "Mushroom - SMP_Dash_Mushroom.png",
     "path": "MDW/Linked/Mushroom - SMP_Dash_Mushroom.png",
     "size": 1254598
    },
    {
-    "drawn": "b93638ba8b480408e84b65baa20cc1d72e2489e8",
+    "drawn": null,
     "name": "Mushroom - Warp_pipe.webp",
     "path": "MDW/Linked/Mushroom - Warp_pipe.webp",
     "size": 27668
    },
    {
-    "drawn": "4b06eff55921e822dc8cef08c97d441e55940274",
+    "drawn": null,
     "name": "Ruby_Star.png",
     "path": "Types/Stars/Ruby_Star.png",
     "size": 4718
    },
    {
-    "drawn": "25a2fc3de2ec082d54d5b1ec1dedba07da96306a",
+    "drawn": null,
     "name": "Food.png",
     "path": "Types/Food.png",
     "size": 139337
@@ -21288,34 +21288,34 @@
   ]
  },
  "Items/Heal/3 Stars/Hadal_Stew.psd": {
-  "blob": "3d73d36641a9f298b9d13f8a6707771a68c1ed21",
+  "blob": "7064590aa65afb5228ddaaca7b34f3ec5d1ca5c8",
   "links": [
    {
-    "drawn": "00eefc2a7d026bcd7de98b80d5a396da39db2d2f",
+    "drawn": null,
     "name": "Copper_Sword - desktop-wallpaper-terraria-terraria-pc.jpg",
     "path": "MDW/Linked/Copper_Sword - desktop-wallpaper-terraria-terraria-pc.jpg",
     "size": 103533
    },
    {
-    "drawn": "0c2828d09a490540a6032c16b158e8a1a7b0dfa6",
+    "drawn": null,
     "name": "Hadal_Stew - Hadal_Stew_Pic.png",
     "path": "MDW/Linked/Hadal_Stew - Hadal_Stew_Pic.png",
     "size": 479
    },
    {
-    "drawn": "75d7fb1062f4f81eb510a6cb441f85819eae9617",
+    "drawn": null,
     "name": "Fallen_Star.png",
     "path": "Types/Stars/Fallen_Star.png",
     "size": 2480
    },
    {
-    "drawn": "25a2fc3de2ec082d54d5b1ec1dedba07da96306a",
+    "drawn": null,
     "name": "Food.png",
     "path": "Types/Food.png",
     "size": 139337
    },
    {
-    "drawn": "7777b7b0d7dc2a12753d2e0e36498650fbfc145f",
+    "drawn": null,
     "name": "Infliction.png",
     "path": "Types/Infliction.png",
     "size": 78460
@@ -21381,34 +21381,34 @@
   ]
  },
  "Items/Heal/3 Stars/Life_Shroom.psd": {
-  "blob": "fcf3a578ef8c0e797f5015f2a73b90f6de79e99e",
+  "blob": "427bc951f104ff78619f58cc2e1fc61e48c0c197",
   "links": [
    {
-    "drawn": "a65b5b8c3a7cf913a33b267fb9e5704cc33c9713",
+    "drawn": null,
     "name": "Life_Shroom - LifeShroomPMTSoO.png",
     "path": "MDW/Linked/Life_Shroom - LifeShroomPMTSoO.png",
     "size": 108600
    },
    {
-    "drawn": "b93638ba8b480408e84b65baa20cc1d72e2489e8",
+    "drawn": null,
     "name": "Mushroom - Warp_pipe.webp",
     "path": "MDW/Linked/Mushroom - Warp_pipe.webp",
     "size": 27668
    },
    {
-    "drawn": "4b06eff55921e822dc8cef08c97d441e55940274",
+    "drawn": null,
     "name": "Ruby_Star.png",
     "path": "Types/Stars/Ruby_Star.png",
     "size": 4718
    },
    {
-    "drawn": "25a2fc3de2ec082d54d5b1ec1dedba07da96306a",
+    "drawn": null,
     "name": "Food.png",
     "path": "Types/Food.png",
     "size": 139337
    },
    {
-    "drawn": "302f9088be4a7fae80cbcd976c56cf01d3ef2bd5",
+    "drawn": null,
     "name": "Fragile Equip.png",
     "path": "Types/Fragile Equip.png",
     "size": 23023
@@ -21456,22 +21456,22 @@
   ]
  },
  "Items/Heal/3 Stars/Super_Shroom.psd": {
-  "blob": "8e1622a978263f8ee97ac16aa6f0442acf48325b",
+  "blob": "e1bd889f3ec16e006f856638faed97944b7df68b",
   "links": [
    {
-    "drawn": "b93638ba8b480408e84b65baa20cc1d72e2489e8",
+    "drawn": null,
     "name": "Mushroom - Warp_pipe.webp",
     "path": "MDW/Linked/Mushroom - Warp_pipe.webp",
     "size": 27668
    },
    {
-    "drawn": "c77036b67ad4b698f374ea9f7df97689df163c38",
+    "drawn": null,
     "name": "Sapphire_Starold.png",
     "path": "Types/Stars/Sapphire_Starold.png",
     "size": 3871
    },
    {
-    "drawn": "25a2fc3de2ec082d54d5b1ec1dedba07da96306a",
+    "drawn": null,
     "name": "Food.png",
     "path": "Types/Food.png",
     "size": 139337
@@ -21630,7 +21630,7 @@
   ]
  },
  "Items/Infliction/3 Stars/Flower_of_Decay.psd": {
-  "blob": "325815d88c750fd8858b911b22f0db009bd93b14",
+  "blob": "191a2508bbd002b3b630ce538a42e75d893fc85e",
   "links": [
    {
     "drawn": null,
@@ -21640,27 +21640,27 @@
    },
    {
     "drawn": null,
+    "name": "star.png",
+    "path": "Types/Stars/star.png",
+    "size": 36858
+   },
+   {
+    "drawn": null,
+    "name": "star.png",
+    "path": "Types/Stars/star.png",
+    "size": 36858
+   },
+   {
+    "drawn": null,
+    "name": "star.png",
+    "path": "Types/Stars/star.png",
+    "size": 36858
+   },
+   {
+    "drawn": null,
     "name": "Infliction.png",
     "path": "Types/Infliction.png",
     "size": 78460
-   },
-   {
-    "drawn": null,
-    "name": "star.png",
-    "path": "Types/Stars/star.png",
-    "size": 36858
-   },
-   {
-    "drawn": null,
-    "name": "star.png",
-    "path": "Types/Stars/star.png",
-    "size": 36858
-   },
-   {
-    "drawn": null,
-    "name": "star.png",
-    "path": "Types/Stars/star.png",
-    "size": 36858
    }
   ]
  },
@@ -21739,28 +21739,28 @@
   ]
  },
  "Items/Infliction/4 Stars/Pandora's_Box.psd": {
-  "blob": "3f5814c641ffc9908e8284ee2c03e5e51eb467d3",
+  "blob": "12f36f12f99b1d260d21e54ad2c13f959f049108",
   "links": [
    {
-    "drawn": "904357cc2f41d50a490ca178dc60d04059cbd889",
+    "drawn": null,
     "name": "Pandora's_Box - 62ef50c1-133f-4bf3-89ea-78e0ac309225.jpg",
     "path": "MDW/Linked/Pandora's_Box - 62ef50c1-133f-4bf3-89ea-78e0ac309225.jpg",
     "size": 463819
    },
    {
-    "drawn": "c8e90b11aea212343767d54adb9b844ae18f4b57",
+    "drawn": null,
     "name": "Pandora's_Box - Flublubble-transformed.psb",
     "path": "MDW/Linked/Pandora's_Box - Flublubble-transformed.psb",
     "size": 1048576
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "7777b7b0d7dc2a12753d2e0e36498650fbfc145f",
+    "drawn": null,
     "name": "Infliction.png",
     "path": "Types/Infliction.png",
     "size": 78460
@@ -21768,16 +21768,16 @@
   ]
  },
  "Items/Infliction/4 Stars/Standstill.psd": {
-  "blob": "875eef0ea5a644ffec5e8d61b95202e04d2f53c0",
+  "blob": "6c384cddc372252a104748eff08868beb04ccd09",
   "links": [
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "7777b7b0d7dc2a12753d2e0e36498650fbfc145f",
+    "drawn": null,
     "name": "Infliction.png",
     "path": "Types/Infliction.png",
     "size": 78460
@@ -21934,7 +21934,7 @@
   ]
  },
  "Items/Support/1 Stars/Dr_Robotnik's_Roboticizer.psd": {
-  "blob": "19915b5e7d14063e6a943655fb2e927fca8c1a81",
+  "blob": "0a2440cd1872efd7304ee4378705dbac34507fe0",
   "links": [
    {
     "drawn": null,
@@ -22032,7 +22032,7 @@
   ]
  },
  "Items/Support/2 Stars/Gasoline.psd": {
-  "blob": "42597265e0f3787c7f91ea9adb3f06e7a5b63724",
+  "blob": "71b47131ffedaf92a43df2b4de50a7515450b025",
   "links": [
    {
     "drawn": null,
@@ -22041,7 +22041,7 @@
     "size": 1110596
    },
    {
-    "drawn": "3cc25b9a4ca5b6c4fa79a513e541d08413736cea",
+    "drawn": null,
     "name": "Gasoline - Layer 3.psb",
     "path": "MDW/Linked/Gasoline - Layer 3.psb",
     "size": 1091192
@@ -22143,34 +22143,34 @@
   ]
  },
  "Items/Support/2 Stars/Reverse_Mushroom.psd": {
-  "blob": "538fcdb3ea4c2420ed24ddce42c6566ca94578d0",
+  "blob": "3be87b6f99cfad60edcaf971c56a6b76de82eec1",
   "links": [
    {
-    "drawn": "b93638ba8b480408e84b65baa20cc1d72e2489e8",
+    "drawn": null,
     "name": "Mushroom - Warp_pipe.webp",
     "path": "MDW/Linked/Mushroom - Warp_pipe.webp",
     "size": 27668
    },
    {
-    "drawn": "56a9d98f586565bf927650a6fb3b0fe66b0d6554",
+    "drawn": null,
     "name": "Frostmourne - Daco_35508.png",
     "path": "MDW/Linked/Frostmourne - Daco_35508.png",
     "size": 307074
    },
    {
-    "drawn": "bdda87910f4788d9535ee54b70256f2cf3cc3097",
+    "drawn": null,
     "name": "support.png",
     "path": "Types/support.png",
     "size": 632862
    },
    {
-    "drawn": "a4c373803a920ed5d04093d88cba8b6f40454c3c",
+    "drawn": null,
     "name": "Emerald_Star.png",
     "path": "Types/Stars/Emerald_Star.png",
     "size": 2162
    },
    {
-    "drawn": "4b06eff55921e822dc8cef08c97d441e55940274",
+    "drawn": null,
     "name": "Ruby_Star.png",
     "path": "Types/Stars/Ruby_Star.png",
     "size": 4718
@@ -22201,16 +22201,16 @@
   ]
  },
  "Items/Support/2 Stars/Spicy_Spray.psd": {
-  "blob": "d27ea3045579639983d9f8dde4279da1a876f379",
+  "blob": "769dfd9c330a447cbb2f74f17b4d8a56834a11eb",
   "links": [
    {
-    "drawn": "fe639fe15ecc2a39ddb2679ee2f2c885aff55617",
+    "drawn": null,
     "name": "Spicy_Spray - Ultra-spicy_spray_P4_icon (2).png",
     "path": "MDW/Linked/Spicy_Spray - Ultra-spicy_spray_P4_icon (2).png",
     "size": 760127
    },
    {
-    "drawn": "bdda87910f4788d9535ee54b70256f2cf3cc3097",
+    "drawn": null,
     "name": "support.png",
     "path": "Types/support.png",
     "size": 632862
@@ -22241,34 +22241,34 @@
   ]
  },
  "Items/Support/2 Stars/Volt_Shroom.psd": {
-  "blob": "fc5b2401a0befc2204d622b80b8dd7c18cdc86c5",
+  "blob": "fe45290907bd390d27c74b5a4785c0c0369c5657",
   "links": [
    {
-    "drawn": "bbda44e74d891e2ae0f6c4792f8fee7b3c063c7b",
+    "drawn": null,
     "name": "Volt_Shroom - Volt_Shroom.png",
     "path": "MDW/Linked/Volt_Shroom - Volt_Shroom.png",
     "size": 117919
    },
    {
-    "drawn": "b93638ba8b480408e84b65baa20cc1d72e2489e8",
+    "drawn": null,
     "name": "Mushroom - Warp_pipe.webp",
     "path": "MDW/Linked/Mushroom - Warp_pipe.webp",
     "size": 27668
    },
    {
-    "drawn": "127ac246e772f9b0113d5c83be4db5aa7f20d0d1",
+    "drawn": null,
     "name": "Gold_Star.png",
     "path": "Types/Stars/Gold_Star.png",
     "size": 2010
    },
    {
-    "drawn": "c77036b67ad4b698f374ea9f7df97689df163c38",
+    "drawn": null,
     "name": "Sapphire_Starold.png",
     "path": "Types/Stars/Sapphire_Starold.png",
     "size": 3871
    },
    {
-    "drawn": "bdda87910f4788d9535ee54b70256f2cf3cc3097",
+    "drawn": null,
     "name": "support.png",
     "path": "Types/support.png",
     "size": 632862
@@ -22339,40 +22339,40 @@
   ]
  },
  "Items/Support/3 Stars/Energy_Ritual.psd": {
-  "blob": "3268c309254a2e45323d89d781c080492dab7b7f",
+  "blob": "d51c51b1f5f555801f2f00543a3d44a0bfe3faf3",
   "links": [
    {
-    "drawn": "69d7c79c1c5472037777568a7c8e0e2ebad7a2d3",
+    "drawn": null,
     "name": "Energy_Ritual - 1660930046_18-celes-club-p-magiya-tekstura-krasivo-38.jpg",
     "path": "MDW/Linked/Energy_Ritual - 1660930046_18-celes-club-p-magiya-tekstura-krasivo-38.jpg",
     "size": 124043
    },
    {
-    "drawn": "a3c341c4dfd2484bdc16626293e1ab6a29476b43",
+    "drawn": null,
     "name": "Energy_Ritual - Energy Ritual.jpg",
     "path": "MDW/Linked/Energy_Ritual - Energy Ritual.jpg",
     "size": 255225
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "bdda87910f4788d9535ee54b70256f2cf3cc3097",
+    "drawn": null,
     "name": "support.png",
     "path": "Types/support.png",
     "size": 632862
@@ -22563,16 +22563,16 @@
   ]
  },
  "Items/Support/4 Stars/Flip.psd": {
-  "blob": "b3037d29c5abfe8047a32221e56839def5612b04",
+  "blob": "4eb0e25bf93cb474e3e848d65b4e11997b059080",
   "links": [
    {
-    "drawn": "74f287c956cdf731cec0e248e08d3ae7c2fb680a",
+    "drawn": null,
     "name": "Clot_Black - F4ozfETWAAAfHxV.jpg",
     "path": "MDW/Linked/Clot_Black - F4ozfETWAAAfHxV.jpg",
     "size": 134581
    },
    {
-    "drawn": "bdda87910f4788d9535ee54b70256f2cf3cc3097",
+    "drawn": null,
     "name": "support.png",
     "path": "Types/support.png",
     "size": 632862
@@ -22603,7 +22603,7 @@
   ]
  },
  "Items/Support/4 Stars/Pile_Of_Swords.psd": {
-  "blob": "6fbc403badda74d6e71f3c9e8fc07797c8ec2321",
+  "blob": "4c4dabdc5e5d982ec280d5ad1aad3deb4ee3eff9",
   "links": [
    {
     "drawn": null,
@@ -27746,40 +27746,40 @@
   ]
  },
  "N.M.E/Crock_Pot.psd": {
-  "blob": "98373be2a59d2f062454f403b31397fec05068d2",
+  "blob": "423bd41fcb302c2fd40358f53029d53dc2f69bc9",
   "links": [
    {
-    "drawn": "e9aeb379102f0d16b431f3cc12057d34a90ee288",
+    "drawn": null,
     "name": "Pandora - 3a199d0d5519403084592633e3d47a81afaae9e3.jpg",
     "path": "MDW/Linked/Pandora - 3a199d0d5519403084592633e3d47a81afaae9e3.jpg",
     "size": 347738
    },
    {
-    "drawn": "27e8acafb164cfa1159d726df61431be94477993",
+    "drawn": null,
     "name": "Crock_Pot - Crock_Pot_Build.webp",
     "path": "MDW/Linked/Crock_Pot - Crock_Pot_Build.webp",
     "size": 35856
    },
    {
-    "drawn": "56a9d98f586565bf927650a6fb3b0fe66b0d6554",
+    "drawn": null,
     "name": "Frostmourne - Daco_35508.png",
     "path": "MDW/Linked/Frostmourne - Daco_35508.png",
     "size": 307074
    },
    {
-    "drawn": "d0d6d1f7a7e85e8a5db1c233ed5261a6a6c89f6d",
+    "drawn": null,
     "name": "Dst Star.png",
     "path": "Types/Stars/Dst Star.png",
     "size": 112511
    },
    {
-    "drawn": "0c472adf6c2a168dfd54ea21ef9c3a4f944b666e",
+    "drawn": null,
     "name": "active.png",
     "path": "Types/active.png",
     "size": 50758
    },
    {
-    "drawn": "4fb6b1d8b6485fabd2b86fa08d37ff1b69a398f7",
+    "drawn": null,
     "name": "NME.png",
     "path": "Types/NME.png",
     "size": 757779
@@ -27804,28 +27804,28 @@
   ]
  },
  "N.M.E/Duel_Flag.psd": {
-  "blob": "79dd2e59e1418b7d6efdbd2fcf44e8ef6c6cf97c",
+  "blob": "ae63b57d2505701a918e360da37929b8010b84e2",
   "links": [
    {
-    "drawn": "230feb8fbe4578919dc5e7b4a10b8983681fcd39",
+    "drawn": null,
     "name": "Duel_Flag - Duel_Flag_pic.png",
     "path": "MDW/Linked/Duel_Flag - Duel_Flag_pic.png",
     "size": 1196056
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "1824bab6e2a8ad4ed9dcf895a1785b6bd97a6064",
+    "drawn": null,
     "name": "Deploy.png",
     "path": "Types/Deploy.png",
     "size": 24318
    },
    {
-    "drawn": "4fb6b1d8b6485fabd2b86fa08d37ff1b69a398f7",
+    "drawn": null,
     "name": "NME.png",
     "path": "Types/NME.png",
     "size": 757779
@@ -28172,22 +28172,22 @@
   ]
  },
  "N.M.E/Rope.psd": {
-  "blob": "dcd1cc847d7f21dab17604ee46fd65633e9207db",
+  "blob": "2a68b4c19c0de2c072bd4621f34c4f16f1159d29",
   "links": [
    {
-    "drawn": "85d77d7d27e05776d8d725f0802dccc9e34f3bea",
+    "drawn": null,
     "name": "Triforce.png",
     "path": "Types/Stars/Triforce.png",
     "size": 1712857
    },
    {
-    "drawn": "85d77d7d27e05776d8d725f0802dccc9e34f3bea",
+    "drawn": null,
     "name": "Triforce.png",
     "path": "Types/Stars/Triforce.png",
     "size": 1712857
    },
    {
-    "drawn": "bdda87910f4788d9535ee54b70256f2cf3cc3097",
+    "drawn": null,
     "name": "support.png",
     "path": "Types/support.png",
     "size": 632862
@@ -28469,16 +28469,16 @@
   ]
  },
  "N.M.E/The_Evil,_Fricked_Up_Cursed_Idol.psd": {
-  "blob": "fc1fa370d54621f9a1a08798b578bcaa1a239af1",
+  "blob": "2d593964d354e283998c1b210f816ea1847652e0",
   "links": [
    {
-    "drawn": "85c9a0abb9248fd1b3bf3bcae1ffab393d0dadf4",
+    "drawn": null,
     "name": "The_Evil,_Fricked_Up_Cursed_Idol - Pentagram.webp",
     "path": "MDW/Linked/The_Evil,_Fricked_Up_Cursed_Idol - Pentagram.webp",
     "size": 106466
    },
    {
-    "drawn": "bdda87910f4788d9535ee54b70256f2cf3cc3097",
+    "drawn": null,
     "name": "support.png",
     "path": "Types/support.png",
     "size": 632862
