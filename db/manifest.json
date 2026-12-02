@@ -4,8 +4,8 @@
   "details_version": 15,
   "parser_version": 7
  },
- "built_at": "2026-12-02T06:15:21Z",
- "card_commit": "b0cc4dcd7bf0210aa1ddb35f194012896b486b36",
+ "built_at": "2026-12-02T06:58:08Z",
+ "card_commit": "b051c9cc0e70a32b62884a00caf3381a72613ec4",
  "card_repo": "MichaelJSr/TTSCardMaker",
  "files": {
   "old_stats.json": "24cf0ddaffe98ef40f5e43be6c39e430ab56e69d62ebe6bd83a61be4f9e1e4e0",
@@ -36,6 +36,6 @@
  },
  "problems": [],
  "restored_from": null,
- "run": "https://github.com/MichaelJSr/TTSCardMaker/actions/runs/46823173005",
+ "run": "https://github.com/MichaelJSr/TTSCardMaker/actions/runs/46828782568",
  "schema": 1
 }
