@@ -31968,7 +31968,7 @@
   }
  },
  "pacman.psd": {
-  "blob": "ef3be15ac512baf2d12aa0d61d62c2fe68217a89",
+  "blob": "5637a5e017e666fdd4950a1a4f8bab3c6fe17f9f",
   "links": [
    {
     "drawn": null,
@@ -31977,13 +31977,13 @@
     "size": 165470
    },
    {
-    "drawn": "bcac2e70875dda31a3c88bc15f39e83029e3e037",
+    "drawn": null,
     "name": "pacman - Remove tool edits.psb",
     "path": "MDW/Linked/pacman - Remove tool edits.psb",
     "size": 24443068
    },
    {
-    "drawn": "aade8f2968883ca4de4e702999bd243e87101ef8",
+    "drawn": null,
     "name": "pacman - Layer 1.psb",
     "path": "MDW/Linked/pacman - Layer 1.psb",
     "size": 1048576
