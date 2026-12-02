@@ -8536,31 +8536,37 @@
   ]
  },
  "Creatures/Kirby/3 Stars/Computer_Virus.psd": {
-  "blob": "b2ab08aadd82d92feca598474a51e55a33aef0b8",
+  "blob": "46e927d7126983d82b4fe9973a94444749bab7ef",
   "links": [
    {
-    "drawn": "0251889893e01b5d0fd5934111a92b06242a7015",
-    "name": "Computer_Virus - Layer 81.psb",
-    "path": "MDW/Linked/Computer_Virus - Layer 81.psb",
-    "size": 1976946
-   },
-   {
-    "drawn": "05254bc14b40f1264eb0f2d58544f69ffc79b2e3",
+    "drawn": null,
     "name": "Computer_Virus - Layer 78.psb",
     "path": "MDW/Linked/Computer_Virus - Layer 78.psb",
     "size": 1048576
    },
    {
-    "drawn": "06847b29e95f23a472fd2089327fb6b01e59be0a",
+    "drawn": null,
     "name": "Computer_Virus - Layer 80.psb",
     "path": "MDW/Linked/Computer_Virus - Layer 80.psb",
     "size": 2293926
    },
    {
-    "drawn": "f1ea34301705e7bebfe92218d2ab576e1d8d895a",
+    "drawn": null,
+    "name": "Computer_Virus - Layer 81.psb",
+    "path": "MDW/Linked/Computer_Virus - Layer 81.psb",
+    "size": 1976946
+   },
+   {
+    "drawn": null,
     "name": "Computer_Virus - pixel-star.png",
     "path": "MDW/Linked/Computer_Virus - pixel-star.png",
     "size": 2225
+   },
+   {
+    "drawn": null,
+    "name": "unknownCVirus.png",
+    "path": "MDW/Linked/unknownCVirus.png",
+    "size": 1810
    }
   ]
  },
@@ -31568,6 +31574,9 @@
   "MDW/Linked/paint warrior.psb": {
    "5adb7fe760db11e900c0ecb55a0f0d78c619db07": 1153744
   },
+  "MDW/Linked/unknownCVirus.png": {
+   "79ce7f351dfb99f0eb2ae58696d30c9a2cd6d8bb": 1810
+  },
   "Types/Attack.png": {
    "62c9171b90f432e49f091fee1e6526859d9f3a56": 819546
   },
@@ -32462,6 +32471,7 @@
   "7979060620e45fb0c9d5a329949fa93246b260a8": "3859e1446cf5ed18f6ca779e24905cb8597a3b88",
   "79846cdbe4365538fe2b880dec520e414b83e903": "bad0956c3c7ae5441a83183c2ff60449c568fb76",
   "79a166dca06eac2a9c0ce5fb57ce4d3a83746d57": "6fa300a1018e1560a21c94f4ec992851714f7f7d",
+  "79ce7f351dfb99f0eb2ae58696d30c9a2cd6d8bb": "9a0a4a60f3c5a22450bdf26b04e6a99f842b0cd5",
   "79edb67e5da9f60ff2afa6a9f50cabda5d07cf5e": "357e4a0e709db8dfc73c005f79128e1a8baec6b7",
   "7a1b10bd8e5bc2752967672fa37350e0f2b96ba6": "0cf14bef3af8aa0304d13d36481fb0d071b069b0",
   "7a28eb1885e2e3d26357bbe7fe5d32dd51210584": "8e8d8bd61c2bc0a1bffc01648129803b787c8a31",
