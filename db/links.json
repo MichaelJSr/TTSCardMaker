@@ -6265,22 +6265,22 @@
   ]
  },
  "Creatures/DST/2 Stars/Wilson.psd": {
-  "blob": "dd1e75329b066a2fb5e1cab1bbf087f039974e88",
+  "blob": "ca91b2b3d344b5ca37cd8ce7ae9f1801f485178f",
   "links": [
    {
-    "drawn": "6038349409dcb39c168fa90faff89e7cbff180e3",
+    "drawn": null,
     "name": "Wilson - Wilson Back.png",
     "path": "MDW/Linked/Wilson - Wilson Back.png",
     "size": 5207377
    },
    {
-    "drawn": "2b0f1599df9ca45eee155a4842432089095ad470",
+    "drawn": null,
     "name": "Wilson - Wilson.jpg",
     "path": "MDW/Linked/Wilson - Wilson.jpg",
     "size": 745887
    },
    {
-    "drawn": "d0d6d1f7a7e85e8a5db1c233ed5261a6a6c89f6d",
+    "drawn": null,
     "name": "Dst Star.png",
     "path": "Types/Stars/Dst Star.png",
     "size": 112511
@@ -6433,28 +6433,28 @@
   ]
  },
  "Creatures/DST/3 Stars/Wigfrid.psd": {
-  "blob": "949ce982eb15918eb95e44800b589c96823d16e0",
+  "blob": "49b76dc1b2a6f60b332ba588dcc85dd4e0e3b380",
   "links": [
    {
-    "drawn": "41c3d06631dbb2832b3f56145b5c3ac4648487db",
+    "drawn": null,
     "name": "Wigfrid - Wigfrid.png",
     "path": "MDW/Linked/Wigfrid - Wigfrid.png",
     "size": 514804
    },
    {
-    "drawn": "3ed5091edf13b23af0498922ec6194a7d1dcc2d6",
+    "drawn": null,
     "name": "Wigfrid - Wigfrid_DST.png",
     "path": "MDW/Linked/Wigfrid - Wigfrid_DST.png",
     "size": 528230
    },
    {
-    "drawn": "4850c5905c25ec1014dc6451d8600bb5fa2181e4",
+    "drawn": null,
     "name": "Battle_Spear - battle (1).png",
     "path": "MDW/Linked/Battle_Spear - battle (1).png",
     "size": 261549
    },
    {
-    "drawn": "d0d6d1f7a7e85e8a5db1c233ed5261a6a6c89f6d",
+    "drawn": null,
     "name": "Dst Star.png",
     "path": "Types/Stars/Dst Star.png",
     "size": 112511
@@ -6497,34 +6497,34 @@
   ]
  },
  "Creatures/DST/5 Stars/Ancient_Fuelweaver.psd": {
-  "blob": "4f10236fbbecd9e55aa3d3015079cbf74f5cff9d",
+  "blob": "0688544aa831eb5b67d12bdffa69a4babbf01436",
   "links": [
    {
-    "drawn": "5c0af47e21a311420724c21016c5be6a37540f26",
+    "drawn": null,
     "name": "Ancient_Fuelweaver - Layer 7.png",
     "path": "MDW/Linked/Ancient_Fuelweaver - Layer 7.png",
     "size": 1842065
    },
    {
-    "drawn": "c0eb596a0edce19657b6feef954435cd6de7ce0d",
+    "drawn": null,
     "name": "Ancient_Fuelweaver - 085b3bd054255be4d51dcb600083e7e534dc9537r1-1024-640v2_hq.jpg",
     "path": "MDW/Linked/Ancient_Fuelweaver - 085b3bd054255be4d51dcb600083e7e534dc9537r1-1024-640v2_hq.jpg",
     "size": 82170
    },
    {
-    "drawn": "d0d6d1f7a7e85e8a5db1c233ed5261a6a6c89f6d",
+    "drawn": null,
     "name": "Dst Star.png",
     "path": "Types/Stars/Dst Star.png",
     "size": 112511
    },
    {
-    "drawn": "3a454e390d2223704a2399316dcd27e0b7f1a0ab",
+    "drawn": null,
     "name": "dark.png",
     "path": "Types/dark.png",
     "size": 25732
    },
    {
-    "drawn": "8f8f39717df01c6be18898c9d5bb095c4b2812b9",
+    "drawn": null,
     "name": "undead.png",
     "path": "Types/undead.png",
     "size": 195840
@@ -6571,10 +6571,10 @@
   ]
  },
  "Creatures/Everhood/4 Stars/Rasta_Beast.psd": {
-  "blob": "0647999aecd05397873722660750ef5d9ebb1bb4",
+  "blob": "049ba060bb6c889dee2a8d40f4c971280b9ea72d",
   "links": [
    {
-    "drawn": "a7bed579eddd8ee70a2eaec47153db47fd9f5e79",
+    "drawn": null,
     "name": "fire.png",
     "path": "Types/fire.png",
     "size": 568963
@@ -6605,10 +6605,10 @@
   ]
  },
  "Creatures/Everhood/5 Stars/Frog.psd": {
-  "blob": "93c385b61bfd868aabfde9ae5903aadcc5802e07",
+  "blob": "7eb79202cd04b128579c450115f9f0f095256f22",
   "links": [
    {
-    "drawn": "dafb015388a0bc6eb5a5e3510d50a7f8a6352244",
+    "drawn": null,
     "name": "light.png",
     "path": "Types/light.png",
     "size": 474151
@@ -6721,40 +6721,40 @@
   ]
  },
  "Creatures/FTL/4 Stars/The_Kestrel.psd": {
-  "blob": "8078239791ab6c7895d36ab1926dc06a16df4c30",
+  "blob": "b5914baeb4da1d1843ddf849cab50b079bc41af0",
   "links": [
    {
-    "drawn": "84237e4b22982a9dd8306fa2ce86961d7a282f41",
+    "drawn": null,
     "name": "Artemis_Missiles - The_Kestrel_Ability_BG.jpg",
     "path": "MDW/Linked/Artemis_Missiles - The_Kestrel_Ability_BG.jpg",
     "size": 64560
    },
    {
-    "drawn": "27e828a4b0084d24fe092bb1807253c468cca9b2",
+    "drawn": null,
     "name": "Scrap.png",
     "path": "Types/Stars/Scrap.png",
     "size": 27348
    },
    {
-    "drawn": "27e828a4b0084d24fe092bb1807253c468cca9b2",
+    "drawn": null,
     "name": "Scrap.png",
     "path": "Types/Stars/Scrap.png",
     "size": 27348
    },
    {
-    "drawn": "27e828a4b0084d24fe092bb1807253c468cca9b2",
+    "drawn": null,
     "name": "Scrap.png",
     "path": "Types/Stars/Scrap.png",
     "size": 27348
    },
    {
-    "drawn": "27e828a4b0084d24fe092bb1807253c468cca9b2",
+    "drawn": null,
     "name": "Scrap.png",
     "path": "Types/Stars/Scrap.png",
     "size": 27348
    },
    {
-    "drawn": "daefe5017731fce2dd331be9fc6988efbe3ed4ea",
+    "drawn": null,
     "name": "machine.png",
     "path": "Types/machine.png",
     "size": 303679
@@ -6762,70 +6762,70 @@
   ]
  },
  "Creatures/FTL/5 Stars/Royal_Eradicator_Main_Cannon.psd": {
-  "blob": "83bb68dab1af27c2939d8c3915fee65eeb4b5ca7",
+  "blob": "0837e543df26158b0b5cc36a1e40efebb51f23a6",
   "links": [
    {
-    "drawn": "d35461ebccb608a8c19edb195b9d4e1dbd0f5338",
+    "drawn": null,
     "name": "Glaive_Main_Cannon - Laser Beam.png",
     "path": "MDW/Linked/Glaive_Main_Cannon - Laser Beam.png",
     "size": 9664
    },
    {
-    "drawn": "27e828a4b0084d24fe092bb1807253c468cca9b2",
+    "drawn": null,
     "name": "Scrap.png",
     "path": "Types/Stars/Scrap.png",
     "size": 27348
    },
    {
-    "drawn": "27e828a4b0084d24fe092bb1807253c468cca9b2",
+    "drawn": null,
     "name": "Scrap.png",
     "path": "Types/Stars/Scrap.png",
     "size": 27348
    },
    {
-    "drawn": "27e828a4b0084d24fe092bb1807253c468cca9b2",
+    "drawn": null,
     "name": "Scrap.png",
     "path": "Types/Stars/Scrap.png",
     "size": 27348
    },
    {
-    "drawn": "27e828a4b0084d24fe092bb1807253c468cca9b2",
+    "drawn": null,
     "name": "Scrap.png",
     "path": "Types/Stars/Scrap.png",
     "size": 27348
    },
    {
-    "drawn": "27e828a4b0084d24fe092bb1807253c468cca9b2",
+    "drawn": null,
     "name": "Scrap.png",
     "path": "Types/Stars/Scrap.png",
     "size": 27348
    },
    {
-    "drawn": "68a959446a7ec705be882efb8ec0e2a58a7df809",
+    "drawn": null,
     "name": "Royal_Eradicator_Main_Cannon - Laser.png",
     "path": "MDW/Linked/Royal_Eradicator_Main_Cannon - Laser.png",
     "size": 45097
    },
    {
-    "drawn": "68a959446a7ec705be882efb8ec0e2a58a7df809",
+    "drawn": null,
     "name": "Royal_Eradicator_Main_Cannon - Laser.png",
     "path": "MDW/Linked/Royal_Eradicator_Main_Cannon - Laser.png",
     "size": 45097
    },
    {
-    "drawn": "68a959446a7ec705be882efb8ec0e2a58a7df809",
+    "drawn": null,
     "name": "Royal_Eradicator_Main_Cannon - Laser.png",
     "path": "MDW/Linked/Royal_Eradicator_Main_Cannon - Laser.png",
     "size": 45097
    },
    {
-    "drawn": "68a959446a7ec705be882efb8ec0e2a58a7df809",
+    "drawn": null,
     "name": "Royal_Eradicator_Main_Cannon - Laser.png",
     "path": "MDW/Linked/Royal_Eradicator_Main_Cannon - Laser.png",
     "size": 45097
    },
    {
-    "drawn": "68a959446a7ec705be882efb8ec0e2a58a7df809",
+    "drawn": null,
     "name": "Royal_Eradicator_Main_Cannon - Laser.png",
     "path": "MDW/Linked/Royal_Eradicator_Main_Cannon - Laser.png",
     "size": 45097
@@ -7402,34 +7402,34 @@
   ]
  },
  "Creatures/Hollow Knight/2 Stars/Crystal_Guardian.psd": {
-  "blob": "9647dd491568f18a501e2a8a63030877e177a007",
+  "blob": "5a50b9ed382f865c02c1bc193953d9e2adb85c0b",
   "links": [
    {
-    "drawn": "1f3fc23336d814af5d8d17cebaf031c612fe5c8f",
+    "drawn": null,
     "name": "Crystal_Guardian - c3130ec097f6d539ef37ea506e562f7d.jpg",
     "path": "MDW/Linked/Crystal_Guardian - c3130ec097f6d539ef37ea506e562f7d.jpg",
     "size": 52951
    },
    {
-    "drawn": "624af3240b52984613b5d8a33491e8f2c55cf5cc",
+    "drawn": null,
     "name": "Crystal_Guardian - Hornet-(HK)-Hollow-Knight-Игры-Mantis-Lords-7949170.jpg",
     "path": "MDW/Linked/Crystal_Guardian - Hornet-(HK)-Hollow-Knight-Игры-Mantis-Lords-7949170.jpg",
     "size": 266826
    },
    {
-    "drawn": "8f8f39717df01c6be18898c9d5bb095c4b2812b9",
+    "drawn": null,
     "name": "undead.png",
     "path": "Types/undead.png",
     "size": 195840
    },
    {
-    "drawn": "dafb015388a0bc6eb5a5e3510d50a7f8a6352244",
+    "drawn": null,
     "name": "light.png",
     "path": "Types/light.png",
     "size": 474151
    },
    {
-    "drawn": "25679413e008ecd225af8cc6a9769810b48ae7e7",
+    "drawn": null,
     "name": "rock.png",
     "path": "Types/rock.png",
     "size": 197965
@@ -7506,10 +7506,10 @@
   ]
  },
  "Creatures/Hollow Knight/3 Stars/Mantis_Lords.psd": {
-  "blob": "a5abb59d9b67fd06f707ba10f3b6aa9d5375be92",
+  "blob": "7634a135f0262dce3eb495790dcad707442d1c40",
   "links": [
    {
-    "drawn": "3b0b1825d07f4691ce8ec1d21afb38699a16062b",
+    "drawn": null,
     "name": "Wind.png",
     "path": "Types/Wind.png",
     "size": 430775
@@ -7517,22 +7517,22 @@
   ]
  },
  "Creatures/Hollow Knight/3 Stars/Markoth.psd": {
-  "blob": "77344d8a0e0ccbeabd098f38af238de73a0281a9",
+  "blob": "f6b44659dd52b5d4cff47421ccf9fe08211d6ccb",
   "links": [
    {
-    "drawn": "c701b574f6e3406e08567f9b125296b60e624a3c",
+    "drawn": null,
     "name": "Markoth - [image] - 5945920.jpg",
     "path": "MDW/Linked/Markoth - [image] - 5945920.jpg",
     "size": 245041
    },
    {
-    "drawn": "d46cadc55326d8babecf318dd13de1564ce282fc",
+    "drawn": null,
     "name": "Markoth - Layer 1.psb",
     "path": "MDW/Linked/Markoth - Layer 1.psb",
     "size": 18707160
    },
    {
-    "drawn": "79d016ea795b75b8d6bc82368dc96558083457c8",
+    "drawn": null,
     "name": "Hk star.png",
     "path": "Types/Stars/Hk star.png",
     "size": 332571
@@ -7544,22 +7544,22 @@
   "links": []
  },
  "Creatures/Hollow Knight/3 Stars/The_Collector.psd": {
-  "blob": "876c82077d25afbfe1f9d4080b9f3908f4f6c588",
+  "blob": "069c16d238557b47edf0c848efba9d478b65c346",
   "links": [
    {
-    "drawn": "248552412db4a35af991702c03378e5137bb7c09",
+    "drawn": null,
     "name": "The_Collector - dw5ss71nnci61.png",
     "path": "MDW/Linked/The_Collector - dw5ss71nnci61.png",
     "size": 6609786
    },
    {
-    "drawn": "79d016ea795b75b8d6bc82368dc96558083457c8",
+    "drawn": null,
     "name": "Hk star.png",
     "path": "Types/Stars/Hk star.png",
     "size": 332571
    },
    {
-    "drawn": "3a454e390d2223704a2399316dcd27e0b7f1a0ab",
+    "drawn": null,
     "name": "dark.png",
     "path": "Types/dark.png",
     "size": 25732
@@ -7777,10 +7777,10 @@
   ]
  },
  "Creatures/Hollow Knight/4 Stars/Traitor_Lord.psd": {
-  "blob": "fb0534de30679e66b2a102d35eb2b1b81ae41694",
+  "blob": "6be4159dc864f1fabd65cf7082ea5f7f5863317a",
   "links": [
    {
-    "drawn": "d050e8b846cc6de6375d686a0d09d4a8f1a9bb4b",
+    "drawn": null,
     "name": "Traitor_Lord - fa1a3c08c78ff3b239d42f7681fca9a1-(1)-transformed.jpg",
     "path": "MDW/Linked/Traitor_Lord - fa1a3c08c78ff3b239d42f7681fca9a1-(1)-transformed.jpg",
     "size": 115263
@@ -7788,7 +7788,7 @@
   ]
  },
  "Creatures/Hollow Knight/4 Stars/White_Defender.psd": {
-  "blob": "8df648be84118440e637edd287fdcb914ccbbe73",
+  "blob": "c1e5fac348755200da85c005adca759d8d0cd848",
   "links": [
    {
     "drawn": null,
@@ -7846,46 +7846,46 @@
   ]
  },
  "Creatures/Hollow Knight/5 Stars/Pure_Vessel.psd": {
-  "blob": "e6fca86a0e9855665cfe0e5d6447c5338aa85312",
+  "blob": "fefcf51df98e38e2c53ba97c38fc916260eac07b",
   "links": [
    {
-    "drawn": "79d016ea795b75b8d6bc82368dc96558083457c8",
+    "drawn": null,
     "name": "Hk star.png",
     "path": "Types/Stars/Hk star.png",
     "size": 332571
    },
    {
-    "drawn": "79d016ea795b75b8d6bc82368dc96558083457c8",
+    "drawn": null,
     "name": "Hk star.png",
     "path": "Types/Stars/Hk star.png",
     "size": 332571
    },
    {
-    "drawn": "79d016ea795b75b8d6bc82368dc96558083457c8",
+    "drawn": null,
     "name": "Hk star.png",
     "path": "Types/Stars/Hk star.png",
     "size": 332571
    },
    {
-    "drawn": "79d016ea795b75b8d6bc82368dc96558083457c8",
+    "drawn": null,
     "name": "Hk star.png",
     "path": "Types/Stars/Hk star.png",
     "size": 332571
    },
    {
-    "drawn": "79d016ea795b75b8d6bc82368dc96558083457c8",
+    "drawn": null,
     "name": "Hk star.png",
     "path": "Types/Stars/Hk star.png",
     "size": 332571
    },
    {
-    "drawn": "3a454e390d2223704a2399316dcd27e0b7f1a0ab",
+    "drawn": null,
     "name": "dark.png",
     "path": "Types/dark.png",
     "size": 25732
    },
    {
-    "drawn": "dafb015388a0bc6eb5a5e3510d50a7f8a6352244",
+    "drawn": null,
     "name": "light.png",
     "path": "Types/light.png",
     "size": 474151
@@ -7893,16 +7893,16 @@
   ]
  },
  "Creatures/Hollow Knight/5 Stars/The_Radiance.psd": {
-  "blob": "d45e7828e8df67172b11b9a1eff91847d1a8e155",
+  "blob": "5c3afb9188407165b676b6d0c47521860bc2b057",
   "links": [
    {
-    "drawn": "79d016ea795b75b8d6bc82368dc96558083457c8",
+    "drawn": null,
     "name": "Hk star.png",
     "path": "Types/Stars/Hk star.png",
     "size": 332571
    },
    {
-    "drawn": "dafb015388a0bc6eb5a5e3510d50a7f8a6352244",
+    "drawn": null,
     "name": "light.png",
     "path": "Types/light.png",
     "size": 474151
@@ -7933,40 +7933,40 @@
   ]
  },
  "Creatures/In Sound Mind/2 Stars/Helpful_Mannequin.psd": {
-  "blob": "25f426bcc01158326e1b1b3af3899155505eea0f",
+  "blob": "8807d4d6efaf9c0fe222a5c8839305a9a37fa548",
   "links": [
    {
-    "drawn": "022accd4039d07efa559c658bd47583e2a68d23c",
+    "drawn": null,
     "name": "Helpful_Mannequin - download.jpg",
     "path": "MDW/Linked/Helpful_Mannequin - download.jpg",
     "size": 1814
    },
    {
-    "drawn": "4f7ee453d99b0f393c2ce5c1d9d7fba677b6ed91",
+    "drawn": null,
     "name": "Helpful_Mannequin - wallpapersden.com_in-sound-mind-hd-dave_1920x1080.jpg",
     "path": "MDW/Linked/Helpful_Mannequin - wallpapersden.com_in-sound-mind-hd-dave_1920x1080.jpg",
     "size": 384160
    },
    {
-    "drawn": "cfc8907e24311a686f884c27d79c53f406657756",
+    "drawn": null,
     "name": "Helpful_Mannequin - Metronome-icon.png",
     "path": "MDW/Linked/Helpful_Mannequin - Metronome-icon.png",
     "size": 28163
    },
    {
-    "drawn": "56a9d98f586565bf927650a6fb3b0fe66b0d6554",
+    "drawn": null,
     "name": "Frostmourne - Daco_35508.png",
     "path": "MDW/Linked/Frostmourne - Daco_35508.png",
     "size": 307074
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "d35aec1e7c492a880db0dff17a5bdee33b1df3e7",
+    "drawn": null,
     "name": "Helpful_Mannequin - dark.psb",
     "path": "MDW/Linked/Helpful_Mannequin - dark.psb",
     "size": 1048576
@@ -8096,7 +8096,7 @@
   ]
  },
  "Creatures/Isaac/2 Stars/Tainted_Eden.psd": {
-  "blob": "c91ae2cb842a936f369f599f28dcbe5167219f16",
+  "blob": "516ad2328a251490aef942e6d61540184d8540ef",
   "links": [
    {
     "drawn": null,
@@ -9155,28 +9155,28 @@
   ]
  },
  "Creatures/Kirby/3 Stars/Mega_Titan.psd": {
-  "blob": "c4778840677bda8c40103590f1c31b0ab49eafa8",
+  "blob": "6d54bc3e0c6979e2de57552cdb81ea650b6e7b4a",
   "links": [
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "daefe5017731fce2dd331be9fc6988efbe3ed4ea",
+    "drawn": null,
     "name": "machine.png",
     "path": "Types/machine.png",
     "size": 303679
@@ -9552,28 +9552,28 @@
   ]
  },
  "Creatures/Kirby/4 Stars/Dark_Daroach.psd": {
-  "blob": "6c75c62eb0c1988f97be708efe1e7ccce320a53b",
+  "blob": "4f521f77a1a7e6041bc540bc3f2648bb022e10cb",
   "links": [
    {
-    "drawn": "5ef9cdbda06794d6af5d7efea0a65f2f2c6237cf",
+    "drawn": null,
     "name": "Dark_Daroach - Layer 1 copy.psb",
     "path": "MDW/Linked/Dark_Daroach - Layer 1 copy.psb",
     "size": 2229604
    },
    {
-    "drawn": "755a458e1afd8c0059d30f9b9ee3c72717a2ad88",
+    "drawn": null,
     "name": "ice.png",
     "path": "Types/ice.png",
     "size": 753294
    },
    {
-    "drawn": "9842d409283e819405890ffd7f7e3bc7775145fd",
+    "drawn": null,
     "name": "darkmatter.png",
     "path": "Types/darkmatter.png",
     "size": 220675
    },
    {
-    "drawn": "a7bed579eddd8ee70a2eaec47153db47fd9f5e79",
+    "drawn": null,
     "name": "fire.png",
     "path": "Types/fire.png",
     "size": 568963
@@ -9634,46 +9634,46 @@
   ]
  },
  "Creatures/Kirby/4 Stars/Dark_Nebula.psd": {
-  "blob": "b0e4327f4b3523bcf9c0568c8e9b3ae80dce54a3",
+  "blob": "97b71de88ecb92ba860e1b794df76e8bbf764d4c",
   "links": [
    {
-    "drawn": "22daecbf760f9aab4b473df21baa3d640e941336",
+    "drawn": null,
     "name": "Dark_Nebula - a50899d8071f4a2453cfe2481af821d6535669e1_hq.jpg",
     "path": "MDW/Linked/Dark_Nebula - a50899d8071f4a2453cfe2481af821d6535669e1_hq.jpg",
     "size": 38241
    },
    {
-    "drawn": "1b86c8fc9e111d93943a621ef727f7c04afe6332",
+    "drawn": null,
     "name": "Dark_Nebula - l6xyhckufz261 (1).png",
     "path": "MDW/Linked/Dark_Nebula - l6xyhckufz261 (1).png",
     "size": 1842435
    },
    {
-    "drawn": "7bce3270adea13c48ca9f9233617f60d91925363",
+    "drawn": null,
     "name": "Nebula Star.png",
     "path": "Types/Stars/Nebula Star.png",
     "size": 253389
    },
    {
-    "drawn": "9842d409283e819405890ffd7f7e3bc7775145fd",
+    "drawn": null,
     "name": "darkmatter.png",
     "path": "Types/darkmatter.png",
     "size": 220675
    },
    {
-    "drawn": "00007617b6c9850309e6c3a145e338efa55eded3",
+    "drawn": null,
     "name": "electric.png",
     "path": "Types/electric.png",
     "size": 106279
    },
    {
-    "drawn": "a7bed579eddd8ee70a2eaec47153db47fd9f5e79",
+    "drawn": null,
     "name": "fire.png",
     "path": "Types/fire.png",
     "size": 568963
    },
    {
-    "drawn": "755a458e1afd8c0059d30f9b9ee3c72717a2ad88",
+    "drawn": null,
     "name": "ice.png",
     "path": "Types/ice.png",
     "size": 753294
@@ -10006,22 +10006,22 @@
   ]
  },
  "Creatures/Kirby/4 Stars/Zero.psd": {
-  "blob": "086ce33772f7cbff2546353aeff706ea9d2866d9",
+  "blob": "feba55b81db3aae3a20568babdd4eaac687b03fe",
   "links": [
    {
-    "drawn": "b5f2d31b1423d3cc960336431ffdaf7e54ebf569",
+    "drawn": null,
     "name": "Zero - 3mgarad49y4a1.jpg",
     "path": "MDW/Linked/Zero - 3mgarad49y4a1.jpg",
     "size": 48243
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9842d409283e819405890ffd7f7e3bc7775145fd",
+    "drawn": null,
     "name": "darkmatter.png",
     "path": "Types/darkmatter.png",
     "size": 220675
@@ -10145,22 +10145,22 @@
   ]
  },
  "Creatures/Kirby/5 Stars/HR-D3.psd": {
-  "blob": "8d856a0cf495b51fee1620c05b939d1830e84d0d",
+  "blob": "df6c79abf3260fde1f194a48dae0e4d747476d12",
   "links": [
    {
-    "drawn": "47d9ed6b06aa99e8ed499060332208a68cad208f",
+    "drawn": null,
     "name": "HR-D3 - 88fccaea0c1b5f9107a65db857d87dab copy.psb",
     "path": "MDW/Linked/HR-D3 - 88fccaea0c1b5f9107a65db857d87dab copy.psb",
     "size": 4981190
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "daefe5017731fce2dd331be9fc6988efbe3ed4ea",
+    "drawn": null,
     "name": "machine.png",
     "path": "Types/machine.png",
     "size": 303679
@@ -10191,22 +10191,22 @@
   ]
  },
  "Creatures/Kirby/5 Stars/Marx.psd": {
-  "blob": "75d766ef605b5a968f2acad9a1e7f018de27cce4",
+  "blob": "d27e02ddb9a64fe74cf929b20e81711860437be3",
   "links": [
    {
-    "drawn": "83ba51c6b428ffba9af94b7702f1f395a4d5299b",
+    "drawn": null,
     "name": "Marx - _true_form___marx_speedpaint__kirby__by_rio_is_ok_dd57lkn-fullview.jpg",
     "path": "MDW/Linked/Marx - _true_form___marx_speedpaint__kirby__by_rio_is_ok_dd57lkn-fullview.jpg",
     "size": 152781
    },
    {
-    "drawn": "7bce3270adea13c48ca9f9233617f60d91925363",
+    "drawn": null,
     "name": "Nebula Star.png",
     "path": "Types/Stars/Nebula Star.png",
     "size": 253389
    },
    {
-    "drawn": "dafb015388a0bc6eb5a5e3510d50a7f8a6352244",
+    "drawn": null,
     "name": "light.png",
     "path": "Types/light.png",
     "size": 474151
@@ -10237,52 +10237,52 @@
   ]
  },
  "Creatures/Kirby/5 Stars/Necrodeus.psd": {
-  "blob": "6d2ef87a7e7c4f3a48f7a6c124937deeda8f8007",
+  "blob": "cd81ee9322742c846d198b57149ebf1be5342755",
   "links": [
    {
-    "drawn": "e73021c2b59d36928edcd2e47037f48a8f5b5020",
+    "drawn": null,
     "name": "Necrodeus - Layer 9.psb",
     "path": "MDW/Linked/Necrodeus - Layer 9.psb",
     "size": 7054778
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "8f8f39717df01c6be18898c9d5bb095c4b2812b9",
+    "drawn": null,
     "name": "undead.png",
     "path": "Types/undead.png",
     "size": 195840
    },
    {
-    "drawn": "3a454e390d2223704a2399316dcd27e0b7f1a0ab",
+    "drawn": null,
     "name": "dark.png",
     "path": "Types/dark.png",
     "size": 25732
@@ -10348,16 +10348,16 @@
   ]
  },
  "Creatures/Kirby/5 Stars/Yin_Yarn.psd": {
-  "blob": "523b1fb12612fff8dd5ac7061f42e6cce84706cc",
+  "blob": "4cba941fce2da4469217764866de950dff061b56",
   "links": [
    {
-    "drawn": "53f86bd0eb7bb8b18fce32fff3a4513f278c24d8",
+    "drawn": null,
     "name": "Yin_Yarn - Layer 1.psb",
     "path": "MDW/Linked/Yin_Yarn - Layer 1.psb",
     "size": 8544412
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
@@ -10365,28 +10365,28 @@
   ]
  },
  "Creatures/Kirby/5 Stars/Zero_Override.psd": {
-  "blob": "9239f09148d0a24d37a549e300045e5182184423",
+  "blob": "0d37762ad9049c590ba628822a9e3a896e46bfcd",
   "links": [
    {
-    "drawn": "eaaa122045020ed053b44113accdbe21d36e5b10",
+    "drawn": null,
     "name": "Zero_Override - sample_590905145f6b2f57c14d56febf86da01.jpg",
     "path": "MDW/Linked/Zero_Override - sample_590905145f6b2f57c14d56febf86da01.jpg",
     "size": 212388
    },
    {
-    "drawn": "da1ec1bc0d55ad7a5dbeba95b435a3709fdfe3f6",
+    "drawn": null,
     "name": "Zero_Override - override_series___zero__final_form_included__by_slayer_of_eternity-d5jss68 (1).jpg",
     "path": "MDW/Linked/Zero_Override - override_series___zero__final_form_included__by_slayer_of_eternity-d5jss68 (1).jpg",
     "size": 241306
    },
    {
-    "drawn": "29e51a39dca296bf86c0c46b712cc069d4eda673",
+    "drawn": null,
     "name": "Zero_Override - pngwing.com.png",
     "path": "MDW/Linked/Zero_Override - pngwing.com.png",
     "size": 278722
    },
    {
-    "drawn": "9842d409283e819405890ffd7f7e3bc7775145fd",
+    "drawn": null,
     "name": "darkmatter.png",
     "path": "Types/darkmatter.png",
     "size": 220675
@@ -10394,22 +10394,22 @@
   ]
  },
  "Creatures/Kirby/5 Stars/Zero_Two.psd": {
-  "blob": "2a1165973b3d738bc749bc57777c8cdb9f88905b",
+  "blob": "b1de27687901195178e774ff931eb771a14347dc",
   "links": [
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9842d409283e819405890ffd7f7e3bc7775145fd",
+    "drawn": null,
     "name": "darkmatter.png",
     "path": "Types/darkmatter.png",
     "size": 220675
    },
    {
-    "drawn": "dafb015388a0bc6eb5a5e3510d50a7f8a6352244",
+    "drawn": null,
     "name": "light.png",
     "path": "Types/light.png",
     "size": 474151
@@ -10720,22 +10720,22 @@
   ]
  },
  "Creatures/Mario/2 Stars/Hooktail.psd": {
-  "blob": "766eb3344e507aff6c37601df3a48f92d0a084af",
+  "blob": "10ba6a3fb7a2f71d38ba06bafee968bb1246de95",
   "links": [
    {
-    "drawn": "dbfff361a754425904028d9b13c38de72467fe15",
+    "drawn": null,
     "name": "Hooktail - 1687104486.ctxb_20230618_104433_1_.jpg",
     "path": "MDW/Linked/Hooktail - 1687104486.ctxb_20230618_104433_1_.jpg",
     "size": 304770
    },
    {
-    "drawn": "fcef173debd6998a8ede2c7cd15010807cc0992a",
+    "drawn": null,
     "name": "Diamond_Star_PMTTYDNS_icon.png",
     "path": "Types/Stars/Diamond_Star_PMTTYDNS_icon.png",
     "size": 4054
    },
    {
-    "drawn": "a7bed579eddd8ee70a2eaec47153db47fd9f5e79",
+    "drawn": null,
     "name": "fire.png",
     "path": "Types/fire.png",
     "size": 568963
@@ -11396,7 +11396,7 @@
   ]
  },
  "Creatures/Mario/4 Stars/Grodus.psd": {
-  "blob": "fd49f334d7c3fb9063f2f8a03f9112ec9f0d5699",
+  "blob": "97a352d53a82e2e6a6df498f196433f2c74dfc02",
   "links": [
    {
     "drawn": null,
@@ -11806,40 +11806,40 @@
   ]
  },
  "Creatures/Monkey D Folder/4 Stars/Funky_D_Luffy.psd": {
-  "blob": "0e41f6317b7c7d2e8df36dc2ec408119a15e6450",
+  "blob": "ce2e58720a286e22a1a57192cb265af2f53076eb",
   "links": [
    {
-    "drawn": "cf256a84e860af09fef93955b606f4bc3a3720ef",
+    "drawn": null,
     "name": "Funky_D_Luffy - Funky_D_Luffy_pic.png",
     "path": "MDW/Linked/Funky_D_Luffy - Funky_D_Luffy_pic.png",
     "size": 831855
    },
    {
-    "drawn": "6b6d826276da6f1ba9f276ee6f4fdc91019be90b",
+    "drawn": null,
     "name": "Monkey_D_Pression - Monkey_D_Background.png",
     "path": "MDW/Linked/Monkey_D_Pression - Monkey_D_Background.png",
     "size": 1271849
    },
    {
-    "drawn": "502b7b20c5dd504ecd6f9dabc49c611f84824c87",
+    "drawn": null,
     "name": "Monkey_D_Star.png",
     "path": "Types/Stars/Monkey_D_Star.png",
     "size": 166697
    },
    {
-    "drawn": "502b7b20c5dd504ecd6f9dabc49c611f84824c87",
+    "drawn": null,
     "name": "Monkey_D_Star.png",
     "path": "Types/Stars/Monkey_D_Star.png",
     "size": 166697
    },
    {
-    "drawn": "502b7b20c5dd504ecd6f9dabc49c611f84824c87",
+    "drawn": null,
     "name": "Monkey_D_Star.png",
     "path": "Types/Stars/Monkey_D_Star.png",
     "size": 166697
    },
    {
-    "drawn": "502b7b20c5dd504ecd6f9dabc49c611f84824c87",
+    "drawn": null,
     "name": "Monkey_D_Star.png",
     "path": "Types/Stars/Monkey_D_Star.png",
     "size": 166697
@@ -12251,46 +12251,46 @@
   ]
  },
  "Creatures/Omori/3 Stars/Snow_Angel.psd": {
-  "blob": "fd2796578a9f924f0a18fee205a939e9eb9bef4b",
+  "blob": "0d2987f6bda630247415be771af109406c7a6d46",
   "links": [
    {
-    "drawn": "759e015ba81929f046f44a47212e8895f0ab4f50",
+    "drawn": null,
     "name": "Papa_Chip - OMORI_card_bg.jpg",
     "path": "MDW/Linked/Papa_Chip - OMORI_card_bg.jpg",
     "size": 28252
    },
    {
-    "drawn": "cf643eeda78e93cf6e53f554326772d39704573a",
+    "drawn": null,
     "name": "Snow_Angel - Snow_angel_bg.png",
     "path": "MDW/Linked/Snow_Angel - Snow_angel_bg.png",
     "size": 19544
    },
    {
-    "drawn": "a0ba7e466e583caf6b8935160ef92f07f8b2113c",
+    "drawn": null,
     "name": "Snow_Angel - Snow_Angel_pic.png",
     "path": "MDW/Linked/Snow_Angel - Snow_Angel_pic.png",
     "size": 505097
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "755a458e1afd8c0059d30f9b9ee3c72717a2ad88",
+    "drawn": null,
     "name": "ice.png",
     "path": "Types/ice.png",
     "size": 753294
@@ -12456,46 +12456,46 @@
   ]
  },
  "Creatures/Omori/4 Stars/Stranger.psd": {
-  "blob": "3e8bf95f23653b4e7a92510fc79c6d72c67b526f",
+  "blob": "8bb47b470f0503923a86b9c41a85bc878c1e500c",
   "links": [
    {
-    "drawn": "44f3c4636f32afe7fdb19f93da95df4d147e067c",
+    "drawn": null,
     "name": "Dark_Tentacle - BLACK_SPACE.png",
     "path": "MDW/Linked/Dark_Tentacle - BLACK_SPACE.png",
     "size": 39209
    },
    {
-    "drawn": "8b6652180ff715ba344e20ef933b3669a4a8ab1b",
+    "drawn": null,
     "name": "Stranger - Stranger_Background.png",
     "path": "MDW/Linked/Stranger - Stranger_Background.png",
     "size": 74597
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "3a454e390d2223704a2399316dcd27e0b7f1a0ab",
+    "drawn": null,
     "name": "dark.png",
     "path": "Types/dark.png",
     "size": 25732
@@ -12774,52 +12774,52 @@
   ]
  },
  "Creatures/Omori/5 Stars/The_Big_Yellow_Cat.psd": {
-  "blob": "986c950ef85a63855b46f628df661a1c6845d871",
+  "blob": "6422058d654b11209a0cba451a603219db6fe129",
   "links": [
    {
-    "drawn": "5d5c323b4befa0e624de674da25248959a36315b",
+    "drawn": null,
     "name": "Evil_Cookie - 418958-Omori-pixel-art-ultrawide-universe-sky-stars-planet.png",
     "path": "MDW/Linked/Evil_Cookie - 418958-Omori-pixel-art-ultrawide-universe-sky-stars-planet.png",
     "size": 64167
    },
    {
-    "drawn": "c59ee277595d4574081377dc70b1b94f293abb48",
+    "drawn": null,
     "name": "The_Big_Yellow_Cat - big_yellow_cat.gif",
     "path": "MDW/Linked/The_Big_Yellow_Cat - big_yellow_cat.gif",
     "size": 97007
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "a69ecf5f55fa73fdf72dde855aa81a55073a6645",
+    "drawn": null,
     "name": "Omori star.png",
     "path": "Types/Stars/Omori star.png",
     "size": 114793
    },
    {
-    "drawn": "dafb015388a0bc6eb5a5e3510d50a7f8a6352244",
+    "drawn": null,
     "name": "light.png",
     "path": "Types/light.png",
     "size": 474151
@@ -12827,40 +12827,40 @@
   ]
  },
  "Creatures/Other/2 Stars/Auto_Croissant.psd": {
-  "blob": "22ab6a4d6b5f145944ba1f880e420a3bdece50b7",
+  "blob": "91bf320838f5d92a35e0536cabcbdd72862043ee",
   "links": [
    {
-    "drawn": "111d55240bf79e1783ba5637cb24daef39e6a8f8",
+    "drawn": null,
     "name": "Auto_Croissant - Invasion of the Hcult.png",
     "path": "MDW/Linked/Auto_Croissant - Invasion of the Hcult.png",
     "size": 1468074
    },
    {
-    "drawn": "86790dc9808ffc24b964b5c14a78a08a98ce89a1",
+    "drawn": null,
     "name": "Mini_Auto_Croissant - Hollow Robots.png",
     "path": "MDW/Linked/Mini_Auto_Croissant - Hollow Robots.png",
     "size": 1512458
    },
    {
-    "drawn": "34f5a6f58d252c99b888f374970d7d3afd2b9e59",
+    "drawn": null,
     "name": "Magnum_Opus - Croissant-PNG-Clipart.png",
     "path": "MDW/Linked/Magnum_Opus - Croissant-PNG-Clipart.png",
     "size": 904697
    },
    {
-    "drawn": "34f5a6f58d252c99b888f374970d7d3afd2b9e59",
+    "drawn": null,
     "name": "Magnum_Opus - Croissant-PNG-Clipart.png",
     "path": "MDW/Linked/Magnum_Opus - Croissant-PNG-Clipart.png",
     "size": 904697
    },
    {
-    "drawn": "fe86cc88909355d589417102f9058871b8e10fea",
+    "drawn": null,
     "name": "Mini_Auto_Croissant - autocroissant.png",
     "path": "MDW/Linked/Mini_Auto_Croissant - autocroissant.png",
     "size": 214910
    },
    {
-    "drawn": "daefe5017731fce2dd331be9fc6988efbe3ed4ea",
+    "drawn": null,
     "name": "machine.png",
     "path": "Types/machine.png",
     "size": 303679
@@ -12982,214 +12982,214 @@
   ]
  },
  "Creatures/Other/2 Stars/Stotch.psd": {
-  "blob": "8bc689da4c85ea02bbd29cb2755fc3958e3a3a26",
+  "blob": "913e764794377b3364615de15c85a0a0f71cc815",
   "links": [
    {
-    "drawn": "52cdc145a5fb2e29afdb4c0b5724b2da532e6149",
+    "drawn": null,
     "name": "Stotch - red spiral.jpg",
     "path": "MDW/Linked/Stotch - red spiral.jpg",
     "size": 198482
    },
    {
-    "drawn": "69c5eb81fba1f92739cc2a7fa896155eb30e00ae",
+    "drawn": null,
     "name": "Stotch - Stoat shine.png",
     "path": "MDW/Linked/Stotch - Stoat shine.png",
     "size": 781669
    },
    {
-    "drawn": "0bb329fe8a0bc80d5f9488e9291ec2b1f3c5aca2",
+    "drawn": null,
     "name": "Stotch - stoYikes.png",
     "path": "MDW/Linked/Stotch - stoYikes.png",
     "size": 210519
    },
    {
-    "drawn": "feaf7ee2f14e4bd3537a1eceb60004f0d77e0a5a",
+    "drawn": null,
     "name": "Stotch - stoBTHOU.png",
     "path": "MDW/Linked/Stotch - stoBTHOU.png",
     "size": 275102
    },
    {
-    "drawn": "87726b1a57dcf83e97c25daa469fb887b85ae77b",
+    "drawn": null,
     "name": "Stotch - stoatchhandstand.png",
     "path": "MDW/Linked/Stotch - stoatchhandstand.png",
     "size": 47164
    },
    {
-    "drawn": "ce7431322b7a1c9a6cb60ec212615a352bcd5444",
+    "drawn": null,
     "name": "Stotch - stoat.png",
     "path": "MDW/Linked/Stotch - stoat.png",
     "size": 49343
    },
    {
-    "drawn": "6c495e730d883b1840aa7c933f44a337740edcad",
+    "drawn": null,
     "name": "Stotch - Stoat big sit.png",
     "path": "MDW/Linked/Stotch - Stoat big sit.png",
     "size": 1834680
    },
    {
-    "drawn": "8314f9499b658710c84f74e3f42f50c920c74bf5",
+    "drawn": null,
     "name": "Stotch - stoatchdab.png",
     "path": "MDW/Linked/Stotch - stoatchdab.png",
     "size": 252881
    },
    {
-    "drawn": "24a46f9b55bac94fe460efdff14bb0aac356bebd",
+    "drawn": null,
     "name": "Stotch - stoat goob.png",
     "path": "MDW/Linked/Stotch - stoat goob.png",
     "size": 494622
    },
    {
-    "drawn": "fcdc9d139167623b9919623f95d2e05bf72e6a71",
+    "drawn": null,
     "name": "Stotch - Stoat blep.png",
     "path": "MDW/Linked/Stotch - Stoat blep.png",
     "size": 1521885
    },
    {
-    "drawn": "bcbe1373ac091fccaf0ae826b0f6ff3117f11e97",
+    "drawn": null,
     "name": "Stotch - stoat sleep.png",
     "path": "MDW/Linked/Stotch - stoat sleep.png",
     "size": 54285
    },
    {
-    "drawn": "807bf6dd067722ab6ba8cff2d1f47c6193ebe9d8",
+    "drawn": null,
     "name": "Stotch - stotchgremlin.png",
     "path": "MDW/Linked/Stotch - stotchgremlin.png",
     "size": 183633
    },
    {
-    "drawn": "b16332f573a09185d8e020fb1d19d32d7468807e",
+    "drawn": null,
     "name": "Stotch - Stoat body.png",
     "path": "MDW/Linked/Stotch - Stoat body.png",
     "size": 13791
    },
    {
-    "drawn": "ebf35b9b2935eeab9c3066e64d83ee3b335da741",
+    "drawn": null,
     "name": "Stotch - Stoat happy.png",
     "path": "MDW/Linked/Stotch - Stoat happy.png",
     "size": 430060
    },
    {
-    "drawn": "5d1db9aaf5e66ce3a6a8c6d0d1d7a7d76f3f21f4",
+    "drawn": null,
     "name": "Stotch - Stoat love.png",
     "path": "MDW/Linked/Stotch - Stoat love.png",
     "size": 171541
    },
    {
-    "drawn": "b617acdbe0cc23cc1305bc8f427c7dee2b9897cb",
+    "drawn": null,
     "name": "Stotch - stoatstand.png",
     "path": "MDW/Linked/Stotch - stoatstand.png",
     "size": 50358
    },
    {
-    "drawn": "2b94cebb1cb0b7a073c0b405b61835fae3369d87",
+    "drawn": null,
     "name": "Stotch - stoat eepy.png",
     "path": "MDW/Linked/Stotch - stoat eepy.png",
     "size": 611859
    },
    {
-    "drawn": "a900216c34210dfec8023be3e3d8f401d75422c7",
+    "drawn": null,
     "name": "Stotch - stoatangry.png",
     "path": "MDW/Linked/Stotch - stoatangry.png",
     "size": 78171
    },
    {
-    "drawn": "0c17dd9e49cd9cbf484778bb9fb2739ddef337f5",
+    "drawn": null,
     "name": "Stotch - shoes.png",
     "path": "MDW/Linked/Stotch - shoes.png",
     "size": 36280
    },
    {
-    "drawn": "28e52e46ee0615ac02edbd3fdeab983376bb4736",
+    "drawn": null,
     "name": "Stotch - stoathungry.png",
     "path": "MDW/Linked/Stotch - stoathungry.png",
     "size": 79556
    },
    {
-    "drawn": "5b77d3b11da82a15b7fcee0912e591d1df490f3a",
+    "drawn": null,
     "name": "Stotch - stoatlurk.png",
     "path": "MDW/Linked/Stotch - stoatlurk.png",
     "size": 47337
    },
    {
-    "drawn": "fa36b38698df94dbac8575873450a4e93275e595",
+    "drawn": null,
     "name": "Stotch - Stoat small.png",
     "path": "MDW/Linked/Stotch - Stoat small.png",
     "size": 294476
    },
    {
-    "drawn": "37ebb544a9efdffc950c9581e9c83218d3833fcd",
+    "drawn": null,
     "name": "Stotch - Stoat2.png",
     "path": "MDW/Linked/Stotch - Stoat2.png",
     "size": 79211
    },
    {
-    "drawn": "6d5f65f643e0e4a39b4586f85fd5776abfe8bca2",
+    "drawn": null,
     "name": "Stotch - Stoat stupid.png",
     "path": "MDW/Linked/Stotch - Stoat stupid.png",
     "size": 109463
    },
    {
-    "drawn": "c2ce1433a3d3dd4d416bad381a7cb3cbed207734",
+    "drawn": null,
     "name": "Stotch - Stoat frollic.png",
     "path": "MDW/Linked/Stotch - Stoat frollic.png",
     "size": 35474
    },
    {
-    "drawn": "5c4e032a1a584f7253635b11c0ab46091ebf334f",
+    "drawn": null,
     "name": "Stotch - stoatchhop.png",
     "path": "MDW/Linked/Stotch - stoatchhop.png",
     "size": 45486
    },
    {
-    "drawn": "efd0b37a836fe0fe3fc31f6840efd07dd61a0c9a",
+    "drawn": null,
     "name": "Stotch - stoatsit.png",
     "path": "MDW/Linked/Stotch - stoatsit.png",
     "size": 116617
    },
    {
-    "drawn": "7f7d7f2522cce166e4936045ed1bd2651ecc1dcc",
+    "drawn": null,
     "name": "Stotch - stoattube.png",
     "path": "MDW/Linked/Stotch - stoattube.png",
     "size": 51912
    },
    {
-    "drawn": "a7e4db19a955c9acba5f33d7237f0d7c2c876605",
+    "drawn": null,
     "name": "Stotch - stoCry.png",
     "path": "MDW/Linked/Stotch - stoCry.png",
     "size": 209058
    },
    {
-    "drawn": "6a956bebfada4f964db2e56d49833b01b998b950",
+    "drawn": null,
     "name": "Stotch - stoat annoyed.png",
     "path": "MDW/Linked/Stotch - stoat annoyed.png",
     "size": 69181
    },
    {
-    "drawn": "4af1cdf7c2db14b1a25577f09914812b5dead226",
+    "drawn": null,
     "name": "Stotch - stoThanksAndGigem.png",
     "path": "MDW/Linked/Stotch - stoThanksAndGigem.png",
     "size": 220334
    },
    {
-    "drawn": "fc6e4bce7ce8aef864ee91626b36826a7a69a474",
+    "drawn": null,
     "name": "Stotch - Stotch sit.png",
     "path": "MDW/Linked/Stotch - Stotch sit.png",
     "size": 9717
    },
    {
-    "drawn": "d934884928c6b17fce553c121965ab8c82a769ce",
+    "drawn": null,
     "name": "Captain_Spaceboy - 78-784082_black-shadow-png-fade-to-black-png.png",
     "path": "MDW/Linked/Captain_Spaceboy - 78-784082_black-shadow-png-fade-to-black-png.png",
     "size": 4921
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
@@ -13214,22 +13214,22 @@
   ]
  },
  "Creatures/Other/3 Stars/Elmadan.psd": {
-  "blob": "a124603e03e37296834b94eb47e07bd0a313c8fd",
+  "blob": "34a6da438747836b5dcba08476f7c76c41e1e36a",
   "links": [
    {
-    "drawn": "f8bc4eeda6e0abb5d2929cc281875a838ce30999",
+    "drawn": null,
     "name": "Elmadan - ElmadanonNowheretrainSpaceship.webp",
     "path": "MDW/Linked/Elmadan - ElmadanonNowheretrainSpaceship.webp",
     "size": 74664
    },
    {
-    "drawn": "5cdb178fa80cce638434d23cf68fdcb7fce7a113",
+    "drawn": null,
     "name": "Elmadan - ElmadanPosePNG.webp",
     "path": "MDW/Linked/Elmadan - ElmadanPosePNG.webp",
     "size": 38696
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
@@ -13631,34 +13631,34 @@
   ]
  },
  "Creatures/Other/4 Stars/Mr_Krabs.psd": {
-  "blob": "ccdd7d788c4ea633abe4bd59a5c8281f62af2fac",
+  "blob": "0fdee5e24cdd218457fa88d58c8a5276575ff174",
   "links": [
    {
-    "drawn": "4842329744e9640e657c0e5909400f10099b0d0e",
+    "drawn": null,
     "name": "Patrick Star.png",
     "path": "Types/Stars/Patrick Star.png",
     "size": 152994
    },
    {
-    "drawn": "4842329744e9640e657c0e5909400f10099b0d0e",
+    "drawn": null,
     "name": "Patrick Star.png",
     "path": "Types/Stars/Patrick Star.png",
     "size": 152994
    },
    {
-    "drawn": "4842329744e9640e657c0e5909400f10099b0d0e",
+    "drawn": null,
     "name": "Patrick Star.png",
     "path": "Types/Stars/Patrick Star.png",
     "size": 152994
    },
    {
-    "drawn": "4842329744e9640e657c0e5909400f10099b0d0e",
+    "drawn": null,
     "name": "Patrick Star.png",
     "path": "Types/Stars/Patrick Star.png",
     "size": 152994
    },
    {
-    "drawn": "99d8299f475b915a691170c03c5a2c0fe0110589",
+    "drawn": null,
     "name": "water.png",
     "path": "Types/water.png",
     "size": 121376
@@ -13835,40 +13835,40 @@
   ]
  },
  "Creatures/Other/5 Stars/Alex_YIIK.psd": {
-  "blob": "6aac940cdc3c113a123ca394fc41338c6242a1ae",
+  "blob": "b3c658e5e4285ebc92b8908e109d528d9a292645",
   "links": [
    {
-    "drawn": "fdf00d8b0766bad6e942de1d9b0bf2fb55f0ad7a",
+    "drawn": null,
     "name": "Alex_YIIK - YIIK_background.png",
     "path": "MDW/Linked/Alex_YIIK - YIIK_background.png",
     "size": 619297
    },
    {
-    "drawn": "cf0cd2cefc94da09b528c33e98063d966fe657ba",
+    "drawn": null,
     "name": "Alex_YIIK - alex_YIIK_bg.jpg",
     "path": "MDW/Linked/Alex_YIIK - alex_YIIK_bg.jpg",
     "size": 73204
    },
    {
-    "drawn": "f3687f8a7bcd99733f487865e6e49a913104c435",
+    "drawn": null,
     "name": "Alex_YIIK - Alex_Yiik_image.png",
     "path": "MDW/Linked/Alex_YIIK - Alex_Yiik_image.png",
     "size": 746211
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
@@ -13995,16 +13995,16 @@
   ]
  },
  "Creatures/Other/5 Stars/Beholster.psd": {
-  "blob": "8d3a84674ae0d33a8f8abddce8f06bd61078b3b6",
+  "blob": "52515e6eb8356ad61ed1fa7496d23c1250253f08",
   "links": [
    {
-    "drawn": "f24f48214e1e906eeb4d7b941ca19a21f3ff00d7",
+    "drawn": null,
     "name": "Beholster - thumb-1920-1076449.png",
     "path": "MDW/Linked/Beholster - thumb-1920-1076449.png",
     "size": 2521816
    },
    {
-    "drawn": "f3c2ba49d92ad30e508799ec4162c3f16bd1d86e",
+    "drawn": null,
     "name": "Beholster - yIjDEuuWtHgQpnZAfKlOh5cDpWtRHLXN.jpg",
     "path": "MDW/Linked/Beholster - yIjDEuuWtHgQpnZAfKlOh5cDpWtRHLXN.jpg",
     "size": 173055
@@ -14238,28 +14238,28 @@
   ]
  },
  "Creatures/Other/5 Stars/Doctor_Zomboss.psd": {
-  "blob": "b7890fde6b96b02be9fbcbdb5a3b4b5c792131f3",
+  "blob": "a1b832eda8a666faddc8fc562dbc99a708a6bcaf",
   "links": [
    {
-    "drawn": "1cf0291b4c60b026724520476fdd36635d2eea9e",
+    "drawn": null,
     "name": "Doctor_Zomboss - gordon-wang-zombothangar1 (1).jpg",
     "path": "MDW/Linked/Doctor_Zomboss - gordon-wang-zombothangar1 (1).jpg",
     "size": 814389
    },
    {
-    "drawn": "23d109968e9bd030377693191b73b47a27c68320",
+    "drawn": null,
     "name": "Jack-In-The-Box_Zombie - Layer 1 copy.psb",
     "path": "MDW/Linked/Jack-In-The-Box_Zombie - Layer 1 copy.psb",
     "size": 3960930
    },
    {
-    "drawn": "daefe5017731fce2dd331be9fc6988efbe3ed4ea",
+    "drawn": null,
     "name": "machine.png",
     "path": "Types/machine.png",
     "size": 303679
    },
    {
-    "drawn": "8f8f39717df01c6be18898c9d5bb095c4b2812b9",
+    "drawn": null,
     "name": "undead.png",
     "path": "Types/undead.png",
     "size": 195840
@@ -14361,22 +14361,22 @@
   ]
  },
  "Creatures/Other/5 Stars/Kyle.psd": {
-  "blob": "6567aebccec127e4b4c9f0fc3709f256b6eabe4a",
+  "blob": "5bb070d8a1f242cc90b479a102be714e982994f6",
   "links": [
    {
-    "drawn": "d94636d41a938a06e780f018d1d4cac3207f4c9f",
+    "drawn": null,
     "name": "Kyle - WL3xZ.png",
     "path": "MDW/Linked/Kyle - WL3xZ.png",
     "size": 116098
    },
    {
-    "drawn": "ccf48bd88fc467555ebe0abf1947f7bbd284a491",
+    "drawn": null,
     "name": "Kyle - kyle copy.png",
     "path": "MDW/Linked/Kyle - kyle copy.png",
     "size": 70080
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
@@ -14384,10 +14384,10 @@
   ]
  },
  "Creatures/Other/5 Stars/Leshy.psd": {
-  "blob": "da03fb1071eaed2d919966ad5d5d32a61f32ee35",
+  "blob": "713127835a896fb7dd764d1b7597f35cdf040a11",
   "links": [
    {
-    "drawn": "fb4b1185bc74aea92ea18a22ea5249de7d9d7367",
+    "drawn": null,
     "name": "Leshy - Leshy_deathcard.webp",
     "path": "MDW/Linked/Leshy - Leshy_deathcard.webp",
     "size": 4564
@@ -14713,58 +14713,58 @@
   ]
  },
  "Creatures/Other/5 Stars/Z!!!!!.psd": {
-  "blob": "b1cd71d9299cc1cfb46bdd1e06ed86584e46be8d",
+  "blob": "4266849930efca3fd0621bb1a1d6e021269e403e",
   "links": [
    {
-    "drawn": "e81ecb3f92876de1ffe1e4b3dd7c8b5ae441c012",
+    "drawn": null,
     "name": "Z!!!!! - ZOEY!!!_pic.png",
     "path": "MDW/Linked/Z!!!!! - ZOEY!!!_pic.png",
     "size": 1039012
    },
    {
-    "drawn": "05f89516112f1318843b57801373557976bf685e",
+    "drawn": null,
     "name": "Z!!!!! - ZOEY!!!_ability_bg.png",
     "path": "MDW/Linked/Z!!!!! - ZOEY!!!_ability_bg.png",
     "size": 1552776
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "d05ee990099fe33cfe9ea1b1c771328e9ff35d3f",
+    "drawn": null,
     "name": "Girl.png",
     "path": "Types/Girl.png",
     "size": 28865
    },
    {
-    "drawn": "d05ee990099fe33cfe9ea1b1c771328e9ff35d3f",
+    "drawn": null,
     "name": "Girl.png",
     "path": "Types/Girl.png",
     "size": 28865
@@ -14772,40 +14772,40 @@
   ]
  },
  "Creatures/Pandas/2 Stars/Assault_Panda.psd": {
-  "blob": "4a85209af478f04b64f83056f1295316f0f017a5",
+  "blob": "2bfb26eb43bc1a6159d7aabebff3ce57ee5078dd",
   "links": [
    {
-    "drawn": "04e5ff0d24ebdb486a3186bf1f169692c7cd821b",
+    "drawn": null,
     "name": "Assault_Panda - 242514477_3019496108300361_8588497494590230934_n-transformed.jpg",
     "path": "MDW/Linked/Assault_Panda - 242514477_3019496108300361_8588497494590230934_n-transformed.jpg",
     "size": 394293
    },
    {
-    "drawn": "f5704875578a44f172481b5ac4871b1acda67ebd",
+    "drawn": null,
     "name": "Assault_Panda - efdc61230461235631c650c9324-transformed.jpg",
     "path": "MDW/Linked/Assault_Panda - efdc61230461235631c650c9324-transformed.jpg",
     "size": 130338
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "daefe5017731fce2dd331be9fc6988efbe3ed4ea",
+    "drawn": null,
     "name": "machine.png",
     "path": "Types/machine.png",
     "size": 303679
    },
    {
-    "drawn": "502228f334cd9f6bd2d7652eccff5e9164295238",
+    "drawn": null,
     "name": "panda.png",
     "path": "Types/panda.png",
     "size": 1073019
@@ -14993,58 +14993,58 @@
   ]
  },
  "Creatures/Pandas/3 Stars/Defcon_Panda.psd": {
-  "blob": "2ad5f16a81450c7b5d12ffee49bafda254f86cbc",
+  "blob": "b8e4473719227e0256c2f0e2ce7b22b1c6bc6184",
   "links": [
    {
-    "drawn": "04e5ff0d24ebdb486a3186bf1f169692c7cd821b",
+    "drawn": null,
     "name": "Assault_Panda - 242514477_3019496108300361_8588497494590230934_n-transformed.jpg",
     "path": "MDW/Linked/Assault_Panda - 242514477_3019496108300361_8588497494590230934_n-transformed.jpg",
     "size": 394293
    },
    {
-    "drawn": "148632f6bb6c0df8f7831c8d7b404e4c8df5001f",
+    "drawn": null,
     "name": "Defcon_Panda - k8pqo4j-transformed.psb",
     "path": "MDW/Linked/Defcon_Panda - k8pqo4j-transformed.psb",
     "size": 10037740
    },
    {
-    "drawn": "56a9d98f586565bf927650a6fb3b0fe66b0d6554",
+    "drawn": null,
     "name": "Frostmourne - Daco_35508.png",
     "path": "MDW/Linked/Frostmourne - Daco_35508.png",
     "size": 307074
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "502228f334cd9f6bd2d7652eccff5e9164295238",
+    "drawn": null,
     "name": "panda.png",
     "path": "Types/panda.png",
     "size": 1073019
    },
    {
-    "drawn": "dafb015388a0bc6eb5a5e3510d50a7f8a6352244",
+    "drawn": null,
     "name": "light.png",
     "path": "Types/light.png",
     "size": 474151
    },
    {
-    "drawn": "daefe5017731fce2dd331be9fc6988efbe3ed4ea",
+    "drawn": null,
     "name": "machine.png",
     "path": "Types/machine.png",
     "size": 303679
@@ -15210,46 +15210,46 @@
   ]
  },
  "Creatures/Pandas/3 Stars/Panseida.psd": {
-  "blob": "47d677d5252f557dd43ff1ff379a3e985194f08b",
+  "blob": "32a2fe8cb605a661a435a42b2f51bf13a7ab62e0",
   "links": [
    {
-    "drawn": "04e5ff0d24ebdb486a3186bf1f169692c7cd821b",
+    "drawn": null,
     "name": "Assault_Panda - 242514477_3019496108300361_8588497494590230934_n-transformed.jpg",
     "path": "MDW/Linked/Assault_Panda - 242514477_3019496108300361_8588497494590230934_n-transformed.jpg",
     "size": 394293
    },
    {
-    "drawn": "c4d516643693a9b96fddf0792b1811808396a3cf",
+    "drawn": null,
     "name": "Panseida - 81dd5f9a-5f31-4c75-a35a-3573c25b7a9e.jpg",
     "path": "MDW/Linked/Panseida - 81dd5f9a-5f31-4c75-a35a-3573c25b7a9e.jpg",
     "size": 283438
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "25679413e008ecd225af8cc6a9769810b48ae7e7",
+    "drawn": null,
     "name": "rock.png",
     "path": "Types/rock.png",
     "size": 197965
    },
    {
-    "drawn": "502228f334cd9f6bd2d7652eccff5e9164295238",
+    "drawn": null,
     "name": "panda.png",
     "path": "Types/panda.png",
     "size": 1073019
@@ -15444,46 +15444,46 @@
   ]
  },
  "Creatures/Pandas/4 Stars/Po.psd": {
-  "blob": "0f9afde201acf7eef8a9d8e3e6aaf5ef750b429c",
+  "blob": "1b81974d6c86435a943804c559c4041b069cfdb5",
   "links": [
    {
-    "drawn": "c01cb1b5c6c64bb50ad7f035f058346c73d0e7fd",
+    "drawn": null,
     "name": "Tai_Lung - Layer 2.psb",
     "path": "MDW/Linked/Tai_Lung - Layer 2.psb",
     "size": 5069012
    },
    {
-    "drawn": "78e36f75c860b8c7e50f664beb1d40bb68d22f27",
+    "drawn": null,
     "name": "Po - Layer 2.psb",
     "path": "MDW/Linked/Po - Layer 2.psb",
     "size": 2053196
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "502228f334cd9f6bd2d7652eccff5e9164295238",
+    "drawn": null,
     "name": "panda.png",
     "path": "Types/panda.png",
     "size": 1073019
@@ -15894,28 +15894,28 @@
   ]
  },
  "Creatures/Undertale/4 Stars/Jevil.psd": {
-  "blob": "7c9b3413c50d1ed21a5b4e140d9cf59390285e6b",
+  "blob": "c1f9dba2d9ac246f3c85506055c13c1cc75796b1",
   "links": [
    {
-    "drawn": "4e9e1a9ca8b97eb78b192379733d7329edeefb51",
+    "drawn": null,
     "name": "Jevil - 3nctcpgfe1q91.jpg",
     "path": "MDW/Linked/Jevil - 3nctcpgfe1q91.jpg",
     "size": 221734
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
+    "drawn": null,
     "name": "Warpstar.png",
     "path": "Types/Stars/Warpstar.png",
     "size": 648064
    },
    {
-    "drawn": "0900dd1f51647a4f88c3181e44ae2ea7e938266e",
+    "drawn": null,
     "name": "unknown.png",
     "path": "Types/unknown.png",
     "size": 132191
@@ -15999,40 +15999,40 @@
   ]
  },
  "Creatures/Undertale/4 Stars/Undyne.psd": {
-  "blob": "4b1f2daadacb1d3403cd0a11a075ae9c5d26ab00",
+  "blob": "416d20d4cac103582eb0d24c277c0e7f6bc9f223",
   "links": [
    {
-    "drawn": "d2534ac59f4364f2eb11f9942388b0e7ada022a9",
+    "drawn": null,
     "name": "Undyne - elijah-richard-aquino-undyne-transformed.jpg",
     "path": "MDW/Linked/Undyne - elijah-richard-aquino-undyne-transformed.jpg",
     "size": 932983
    },
    {
-    "drawn": "4ff81e3ba710b79c678abc9af0ae970f060836ef",
+    "drawn": null,
     "name": "undertale.png",
     "path": "Types/Stars/undertale.png",
     "size": 28256
    },
    {
-    "drawn": "4ff81e3ba710b79c678abc9af0ae970f060836ef",
+    "drawn": null,
     "name": "undertale.png",
     "path": "Types/Stars/undertale.png",
     "size": 28256
    },
    {
-    "drawn": "4ff81e3ba710b79c678abc9af0ae970f060836ef",
+    "drawn": null,
     "name": "undertale.png",
     "path": "Types/Stars/undertale.png",
     "size": 28256
    },
    {
-    "drawn": "4ff81e3ba710b79c678abc9af0ae970f060836ef",
+    "drawn": null,
     "name": "undertale.png",
     "path": "Types/Stars/undertale.png",
     "size": 28256
    },
    {
-    "drawn": "99d8299f475b915a691170c03c5a2c0fe0110589",
+    "drawn": null,
     "name": "water.png",
     "path": "Types/water.png",
     "size": 121376
@@ -16075,28 +16075,28 @@
   ]
  },
  "Creatures/Undertale/5 Stars/Spamton_Neo.psd": {
-  "blob": "0c7b785b4a0abbacba4ed9efffaadce297248394",
+  "blob": "827a88299d88436f2740b77363496118e4e0bdb0",
   "links": [
    {
-    "drawn": "d1c482d7fd2429c1acf0a53eb1808be247938520",
+    "drawn": null,
     "name": "Spamton_Neo - Starwalker_overworld.webp",
     "path": "MDW/Linked/Spamton_Neo - Starwalker_overworld.webp",
     "size": 182
    },
    {
-    "drawn": "3a454e390d2223704a2399316dcd27e0b7f1a0ab",
+    "drawn": null,
     "name": "dark.png",
     "path": "Types/dark.png",
     "size": 25732
    },
    {
-    "drawn": "daefe5017731fce2dd331be9fc6988efbe3ed4ea",
+    "drawn": null,
     "name": "machine.png",
     "path": "Types/machine.png",
     "size": 303679
    },
    {
-    "drawn": "0900dd1f51647a4f88c3181e44ae2ea7e938266e",
+    "drawn": null,
     "name": "unknown.png",
     "path": "Types/unknown.png",
     "size": 132191
@@ -16455,34 +16455,34 @@
   ]
  },
  "Creatures/World Of Warcraft/4 Stars/Warcraftian_Rogue.psd": {
-  "blob": "3b32f49bf887b5e59d244c38b652738401d46878",
+  "blob": "3c6e42caa293a4c09459c7f9a04bccfca1f02fcd",
   "links": [
    {
-    "drawn": "c4b1968632b96be965e9254b04f16e076da45a1d",
+    "drawn": null,
     "name": "Warcraftian_Rogue - rogue.jpg",
     "path": "MDW/Linked/Warcraftian_Rogue - rogue.jpg",
     "size": 126775
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
@@ -16619,34 +16619,34 @@
   ]
  },
  "Creatures/World Of Warcraft/5 Stars/The_Lich_King.psd": {
-  "blob": "5beb7f775dd9ff23717cd36b44cc2efc7cf41583",
+  "blob": "f88938ff86ce35d0b97e1f3db8bfcf0e2df69473",
   "links": [
    {
-    "drawn": "b5235b3a93adf8d6714d7bd166171b54a0368a33",
+    "drawn": null,
     "name": "Militron_(No_Armor) - Link- The Faces of Evil - Cutscene - Militron's Humiliation 0-5 screenshot.png",
     "path": "MDW/Linked/Militron_(No_Armor) - Link- The Faces of Evil - Cutscene - Militron's Humiliation 0-5 screenshot.png",
     "size": 378236
    },
    {
-    "drawn": "fa56ed93f696ec4c18b6e04609fbac9b6989aaaa",
+    "drawn": null,
     "name": "The_Lich_King - main-qimg-af32093d5e2a72914fb24f07d1ea807a.jpg",
     "path": "MDW/Linked/The_Lich_King - main-qimg-af32093d5e2a72914fb24f07d1ea807a.jpg",
     "size": 94142
    },
    {
-    "drawn": "b5235b3a93adf8d6714d7bd166171b54a0368a33",
+    "drawn": null,
     "name": "Militron_(No_Armor) - Link- The Faces of Evil - Cutscene - Militron's Humiliation 0-5 screenshot.png",
     "path": "MDW/Linked/Militron_(No_Armor) - Link- The Faces of Evil - Cutscene - Militron's Humiliation 0-5 screenshot.png",
     "size": 378236
    },
    {
-    "drawn": "da7b84209213b8b062115af7ea38ecbfd1ed7150",
+    "drawn": null,
     "name": "The_Lich_King - Fanart-0827-large.webp",
     "path": "MDW/Linked/The_Lich_King - Fanart-0827-large.webp",
     "size": 75636
    },
    {
-    "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
+    "drawn": null,
     "name": "star.png",
     "path": "Types/Stars/star.png",
     "size": 36858
