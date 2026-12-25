@@ -48,7 +48,7 @@ data), on a push of site code, daily, and on demand (Actions â†’ Card browser â†
 text or image, links its commit when it is known), and the artwork sources when set. With the card timelines
 (`HISTORY_DIR`: the `history` branch, which site.yml fetches alone, shallow and without its pictures; they load from
 raw.githubusercontent.com at that branch's commit, as the older versions' copies do from the plates branch, never from
-the site; AutoCroissant `commands/discord_preview.py` builds it, `scripts/history_branch.py` commits it), the versions
+the site; built by the tools on AutoCroissant's branch `archive/card-timelines`), the versions
 from before this repo follow, newest first: the old pre-wipe repo's (date, author, commit subject, "old repo"; the first
 repo's "first repo") and Discord's
 (date and channel, never a poster or message); each compares

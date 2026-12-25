@@ -6,6 +6,8 @@
 //   defensive minion  text no card has, a type's name (letters and digits only: N.M.E.): that type's cards (byType)
 //   damage            also finds DMG (defense DEF, speed SPD, health HP, star points SP, primary field PF,
 //                     counter damage CDMG; and back), as the bot; after a number attack ATK too (+1 attack)
+//   on death          also finds its tag (OD); od, or another timing tag or SP, alone: as a word, not in "food" (the bot too)
+//   auto equip        also auto-equip (as the bot)
 //   "draw 2" 'draw 2' whole-word match ('draw 2' also a series or name, as draw 2)
 //   !die              exclude (works on any term here, e.g. !type==creature)
 //   a & b   a | b     both / either  (| binds looser than &, as in the bot; inside "quotes" they are text)
@@ -93,18 +95,22 @@ const kindValues = v => { const k = v.replace(/\./g, "").split(/\s+/).filter(Boo
 const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const SYNONYMS = { damage: "dmg", dmg: "damage", defense: "def", def: "defense", speed: "spd", spd: "speed", health: "hp", hp: "health",
   "star points": "sp", sp: "star points", "primary field": "pf", pf: "primary field", "counter damage": "cdmg", cdmg: "counter damage" };
+const TIMINGS = { "on your turn": "oyt", "at any time": "aat", "beginning of turn": "bot", "end of turn": "endt",
+  "beginning of global turn": "bogt", "end of global turn": "endgt", "on first summon": "ofs", "on summon": "os",
+  "on death": "od", "while on field": "wof" };           // a timing's words also find its tag
+const SHORT = new Map([["sp", "star points"], ...Object.entries(TIMINGS).map(([words, tag]) => [tag, words])]);   // typed alone: a word (os, not "cost")
 const AFTER_NUMBER = { attack: "atk", atk: "attack" };   // only after a number (+1 attack: +1 ATK); attack alone stays a word
-const SYNONYM_WORDS = new RegExp(`\\b(${[...Object.keys(SYNONYMS).sort((a, b) => b.length - a.length),   // longest key first
+const SYNONYM_WORDS = new RegExp(`\\b(${[...Object.keys({ ...SYNONYMS, ...TIMINGS }).sort((a, b) => b.length - a.length),   // longest first
   ...Object.keys(AFTER_NUMBER).map(w => `(?<=[\\d%] )${w}`)].join("|")})\\b`);
 
 const PUNCT = "[.'\u2019]", ABBR_END = "(?:(?<=\\.[a-z])\\.)?";   // after the last letter: only an abbreviation's '.'
 const WORD_END = "(?:['\u2019]|(?<=\\.[a-z])\\.)?";   // before the next word: a ' or ABBR_END, never a sentence's end
-const JOIN = "[.'\u2019-]", HYPHEN = "(?<![.'\u2019])-";   // the rulebook's PUNCT: a '-' too; a lone '-' as a gap, just after a letter
+const JOIN = "[.'\u2019-]", HYPHEN = "(?<![.'\u2019])-";   // PUNCT with loose's hyphen: a '-' too; a lone '-' as a gap, just after a letter
 const LETTER = /\p{L}/u, isLetter = ch => !!ch && LETTER.test(ch);
 /** text as a regex source (the bot's query_card.loose): a word typed without ' ’ or . also finds one printed between
  *  its letters (cant: can't), a ' or an abbreviation's . at its end (nme shop: N.M.E. shop; never 'other. creature');
- *  digits never (05 is not 0.5); a word typed with one is exact. gap: a space run's source (else itself); hyphen (the
- *  rulebook's): - too, and a lone - between two words' letters (multihit, multi hit: multi-hit) */
+ *  digits never (05 is not 0.5); a word typed with one is exact. gap: a space run's source (else itself); hyphen: - too,
+ *  and a lone - between two words' letters (multihit, multi hit: multi-hit) */
 export function loose(t, gap = null, hyphen = false) {
   const words = t.split(/(\s+)/), punct = hyphen ? JOIN : PUNCT, typed = new RegExp(punct);
   return words.map((w, at) => {
@@ -120,11 +126,12 @@ export function loose(t, gap = null, hyphen = false) {
 }
 
 /** A text term's regex as the bot's _text_pattern (query_card.py): loose, each synonym also finding the other (attack
- *  ATK after a number). */
+ *  ATK after a number), a timing's words its tag; a SHORT one alone: as a word, or its words. */
 function textRe(t) {
+  if (SHORT.has(t)) return new RegExp(`(?<![a-z])${t}(?![a-z])|${SHORT.get(t)}`);
   return new RegExp(t.split(SYNONYM_WORDS).map((p, i) => {   // the words at odd places
-    if (i % 2 === 0) return loose(p);
-    const o = SYNONYMS[p] || AFTER_NUMBER[p];
+    if (i % 2 === 0) return loose(p, null, true);
+    const o = SYNONYMS[p] || TIMINGS[p] || AFTER_NUMBER[p];
     return `(?:${p}|${o.length < p.length ? `\\b${o}\\b` : o})`;   // dmg as a word, not in "admg"
   }).join(""));
 }
@@ -256,7 +263,8 @@ export function compile(query, cards = null, fall = true) {
   let re = textRe(lower);
   if (q.length > 2 && q[0] === "'" && q.endsWith("'")) re = new RegExp(`(?:${whole(lower.slice(1, -1))})|(?:${re.source})`);   // also whole words (the bot)
   const sq = squash(lower), probe = sq.length > 3 ? sq : `\n${sq}\n`;   // 3 letters or fewer: a whole name
-  const more = c => !!sq && (squashed(c).names.includes(probe) || squashed(c).ser.has(sq));   // a name without its punctuation, a series
+  const more = c => (!!sq && (squashed(c).names.includes(probe) || squashed(c).ser.has(sq)))   // a name without its punctuation, a series
+    || (SHORT.has(lower) && [c.name, ...(c.aliases || []), ...(c.was || [])].some(n => n.toLowerCase().includes(lower)));   // sp: Battle Spear
   const at = cards && typeNames(q, cards).size ? 1 : 0;   // a type's name: abilities as printed (else its type's cards)
   const plain = c => re.test(hays(c)[at]) || more(c);
   return (cards && fall && !cards.some(plain) && (bySeries(q, cards) || byType(q, cards))) || plain;
