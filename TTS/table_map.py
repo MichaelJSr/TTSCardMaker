@@ -114,6 +114,8 @@ def draw_map(save):
         flipped = abs(((t["rotZ"] + 180) % 360) - 180) > 90
         im = picture((ci.get("ImageSecondaryURL") if flipped and ci.get("ImageSecondaryURL") else ci.get("ImageURL")) or "")
         aspect = im.width / im.height if im else 1.0
+        if not (ci.get("CustomTile") or {}).get("Stretch", True):
+            aspect = 1.0                               # unstretched: a 2 x 2 tile whatever its picture
         w, h = (4.187 * t["scaleX"], 3.347 * t["scaleZ"]) if o["Name"] == "Custom_Token" else (2 * aspect * t["scaleX"], 2 * t["scaleZ"])
         r = math.radians(t["rotY"])
         note(o, [(t["posX"] + lx * math.cos(r) + lz * math.sin(r), t["posZ"] - lx * math.sin(r) + lz * math.cos(r))
