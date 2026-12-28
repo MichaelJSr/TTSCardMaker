@@ -427,7 +427,8 @@ ol.rb-list[data-delim=")"] li::marker { content: counter(list-item) ") "; }
 .rb-table-wrap { overflow-x: auto; margin: .7em 0; }
 .rb-table { margin: 0 auto; border-collapse: collapse; }
 .rb-table th, .rb-table td { padding: .12em .6em; }
-.rb-table.rb-grid { font-family: Century, "Century Schoolbook", Georgia, serif; font-size: 1.2em; background: var(--rb-panel); }
+.rb-table.rb-grid { font-family: Century, "Century Schoolbook", Georgia, serif; font-size: 2.05em; background: var(--rb-panel); }
+@media (max-width: 640px) { .rb:not(.rb-sheet) .rb-table.rb-grid { font-size: 1em; } }   /* all its columns on a phone */
 .rb-table.rb-grid th { background: var(--rb-tab); font-weight: 400; }
 .rb-table.rb-grid td { border-left: .3em solid #000; border-right: .3em solid #000; }
 .rb-table.rb-grid tbody tr:first-child td { padding-top: .5em; } .rb-table.rb-grid tbody tr:last-child td { padding-bottom: .5em; }

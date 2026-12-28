@@ -81,12 +81,12 @@ These abilities are non-optional and assumed to happen automatically.
 ## LIFE AND DEATH
 ::: ability
 1. (OFS) Summon a Koopa.
-2. [(BOGT)/(OS) Declare which slot this creature will be attacking and it will attack all targets in that lane.]{.yellow}
+2. [(P) Declare which slot this creature will be attacking and it will attack all targets in that lane.]{.yellow}
 3. (OD) Deal 5 damage to everything on the PF.
 :::
 
 1. (OFS) “On First Summon” abilities activate when a creature first comes out of the hand onto the field. These abilities cannot be negated or true negated, and are forced to happen. They also inherently count as (1PG) abilities.
-2. (OS) “On Summon” abilities happen whenever a creature is summoned onto the field, and can happen an unlimited number of times. Like in the example, it is typically used to supplement (BOGT) “Beginning Of Global Turn” abilities that put the creature in a certain state, to ensure it can enter that state even if it was not on the field at the beginning of the global turn.
+2. (P) “Perpetual” abilities inherently activate at (OS) and (BOGT), and inherently wear off at (ENDGT) and at (OS), before being immediately reactivated again. Like in the example, they put the creature in a certain state, and ensure it can enter that state even if it was not on the field at the beginning of the global turn. (OS) “On Summon” abilities happen whenever a creature is summoned onto the field, and can happen an unlimited number of times.
 3. (OD) “On Death” abilities activate when a creature dies. This is also forced.
 
 ---

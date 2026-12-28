@@ -10,7 +10,7 @@ Every icon also has a fixed Private Use Area codepoint (stable across rebuilds),
 
 Timing tags become badges: "(1CD)" set in this font draws a pill in the tag's color group (on your turn / at any
 time / forced / per game and triggers). Cooldowns (nCD, a/bCD, nGCD, a/bGCD), uses (nU) and the rulebook's older
-tags (nPT, EnT, FTEnT, nPGT, EnGT) all work; n can be 1-20 or X (the old tags 1-9), and in a/b the first number
+tags (nPT, EnT, FTEnT, nPGT, EnGT) and (P) all work; n can be 1-20 or X (the old tags 1-9), and in a/b the first number
 -9 up to the second. "(Action)" gets a grey badge. Costs become badges too: "(2 points)" a green coin with the number
 on it and "Points" in a pill, "(2 bricks)" a brown brick, "(2 SP)" and "(2 star points)" a yellow star with "SP"
 (the TTS table's counter colours), "(4 souls)" and "(3 counters)" a teal pill; numbers 0-50, halves to 9.5 and X.
@@ -96,6 +96,7 @@ GLOWS = {"glow": (255, 255, 255), "darkglow": (0, 0, 0)}
 PNG_LEVEL = 12                # libdeflate's best
 HALO_BITS = 34                # the halo's fixed point (1/2**34: finer than float32 at its faint edge)
 RECORD = "stoogedings-inputs.json"   # beside the manifest: what the committed font's glyphs were drawn from
+BUILD = 2          # the font's version, 1.002: one up with every font that ships, so makers see which one they have (never its name: the PSDs know it by that)
 RECIPE = {"icons": 1, "badges": 1}   # bump one to redraw all its glyphs
 
 
@@ -417,7 +418,7 @@ def prohibition(cx, cy, r, w):
 BADGE_GROUPS = {   # rulebook "02 Abbreviations": color (top, bottom, border) per time frame
     "turn":    ("#4f86f7", "#2563eb", "#1e3a8a"),   # on your turn: XCD, X/XCD, OYT; old XPT, EXT, FTEXT
     "any":     ("#9f67ff", "#7c3aed", "#4c1d95"),   # at any time: XGCD, X/XGCD, AAT; old XPGT, EXGT
-    "forced":  ("#ef5050", "#dc2626", "#7f1d1d"),   # forced: BOT, ENDT, BOGT, ENDGT
+    "forced":  ("#ef5050", "#dc2626", "#7f1d1d"),   # forced: BOT, ENDT, BOGT, ENDGT, P
     "trigger": ("#e08a1e", "#b45309", "#78350f"),   # per game and triggers: XPG, XU, OFS, OS, OD, WOF
     "neutral": ("#64748b", "#475569", "#1e293b"),   # not a timing tag: Action
 }
@@ -451,6 +452,7 @@ def badge_tags():
             for kind, group in (("CD", "turn"), ("GCD", "any"), ("U", "trigger"), ("PG", "trigger"))]
     for cd, group in (("CD", "turn"), ("GCD", "any")):
         more += [(f"{a}/{b}{cd}", group) for b in COUNTS for a in FIRSTS if "X" in (a, b) or int(a) <= int(b)]
+    more.append(("P", "forced"))   # perpetual (owner 2026-12-28): last, so no other glyph moves
     return tags + [t for t in more if t[0] not in seen and not seen.add(t[0])]
 
 
@@ -1449,7 +1451,7 @@ def build(repo=REPO, config_path=os.path.join(HERE, "stoogedings.json"),
     entries = {
         0: f"Letters: {bree_copyright.rstrip('.')}. Badge letters: {roboto_copyright.rstrip('.')}. "
            "Icons: Impossibility Simulator card art (TTSCardMaker/Types).",
-        1: family, 2: "Regular", 3: f"{ps};1.0", 4: family, 5: "Version 1.000", 6: ps,
+        1: family, 2: "Regular", 3: f"{ps};1.{BUILD:03}", 4: family, 5: f"Version 1.{BUILD:03}", 6: ps,
         10: "Type [fire], [fire:tint], [fire:sticker], [fire:no], [fire:glow] or [fire:darkglow] in this font to get "
             "the icon. Case-insensitive; space, underscore and hyphen are interchangeable. "
             "Timing tags such as (1CD) and costs such as (2 points) become badges.",
@@ -1457,7 +1459,7 @@ def build(repo=REPO, config_path=os.path.join(HERE, "stoogedings.json"),
     for nid, val in entries.items():
         name.setName(val, nid, 3, 1, 0x409)
         name.setName(val, nid, 1, 0, 0)
-    font["head"].fontRevision = 1.0
+    font["head"].fontRevision = 1 + BUILD / 1000
     font["OS/2"].fsType = 0
     font["OS/2"].achVendID = "STGD"
 

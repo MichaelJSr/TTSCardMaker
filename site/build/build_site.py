@@ -689,7 +689,7 @@ def _fold(s):
 def drawn_spans(text):
     """[(start, end)] of what text.js draws as icons and badges in card text (textcolor.js drawnSpans): never painted."""
     return ([m.span() for m in re.finditer(r"\[[^\[\]\n]{1,52}\]", text)] + [m.span() for m in COST_RE.finditer(text)]
-            + [m.span() for m in re.finditer(r"\((-?[0-9A-Za-z/]{2,8})\)", text) if tag_info(m.group(1), {})])
+            + [m.span() for m in re.finditer(r"\((-?[0-9A-Za-z/]{2,8}|[Pp])\)", text) if tag_info(m.group(1), {})])
 
 
 def field_inks(shown, layers, skip=()):
@@ -860,7 +860,7 @@ def tts_words(text, palette, icons, patterns=None, links=None):
     when [text, colour, n] (found by text, as MoonSharp's strings aren't bytes). A cost's words take their counter's
     colour (TTS draws no badge), icons and timing tags none (Global.lua withBadges); a dark colour in tts_seen's shade."""
     text = text or ""
-    drawn = [m.span() for m in TOKEN_RE.finditer(text)] + [m.span() for m in re.finditer(r"\((-?[0-9A-Za-z/]{2,8})\)", text) if tag_info(m.group(1), {})]
+    drawn = [m.span() for m in TOKEN_RE.finditer(text)] + [m.span() for m in re.finditer(r"\((-?[0-9A-Za-z/]{2,8}|[Pp])\)", text) if tag_info(m.group(1), {})]
     paint = [None] * len(text)
     for a, b, colour in unlinked(word_colors(text, palette, patterns, drawn), text, links(text, spans=True) if links else ()):
         paint[a:b] = [tts_seen(colour)] * (b - a)
@@ -4514,7 +4514,7 @@ def cover_copies(images, src=RULEBOOK):
         return [], {}
 
 
-TAG_ROW = re.compile(r"^\|\s*\((-?[0-9A-Za-z/]{2,8})\)\s*\|\s*(.+?)\s*\|\s*$")
+TAG_ROW = re.compile(r"^\|\s*\((-?[0-9A-Za-z/]{2,8}|[Pp])\)\s*\|\s*(.+?)\s*\|\s*$")
 
 
 def printed_chapters(chapters):
@@ -4614,9 +4614,10 @@ TAG_FIXED = {"OYT": ("turn", "On your turn"), "AAT": ("any", "At any time"), "BO
              "ENDT": ("forced", "End of turn (forced)"), "BOGT": ("forced", "Beginning of global turn (forced)"),
              "ENDGT": ("forced", "End of global turn (forced)"), "OFS": ("trigger", "On first summon"),
              "OS": ("trigger", "On summon"), "OD": ("trigger", "On death"), "WOF": ("trigger", "While on field"),
+             "P": ("forced", "Perpetual: activates at (OS) and (BOGT), wears off at (ENDGT) and at (OS) before it activates again (forced)"),
              "Action": ("neutral", "Costs the creature's action")}           # text.js FIXED
 TAG_CANON = {k.upper(): k for k in TAG_FIXED}
-TAG_IN_TEXT = re.compile(r"\((-?[0-9A-Za-z/]{2,8})\)")                     # text.js TAG
+TAG_IN_TEXT = re.compile(r"\((-?[0-9A-Za-z/]{2,8}|[Pp])\)")                     # text.js TAG
 
 
 def _badge_tags():
@@ -4637,7 +4638,7 @@ COST_RE = re.compile(r"(?<![\w.])\(((?:\d{1,2}(?:\.5)?|[Xx]) (?:points?|bricks?|
 
 def has_badges(text):
     """Whether card text draws a badge (text.js: a timing tag or a cost in parentheses): its page preloads BADGE_FONT."""
-    return bool(COST_RE.search(text)) or any(tag_info(t, {}) for t in re.findall(r"\((-?[0-9A-Za-z/]{2,8})\)", text))
+    return bool(COST_RE.search(text)) or any(tag_info(t, {}) for t in re.findall(r"\((-?[0-9A-Za-z/]{2,8}|[Pp])\)", text))
 
 
 def _count(n, one):

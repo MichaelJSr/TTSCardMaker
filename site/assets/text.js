@@ -48,9 +48,10 @@ const FIXED = {
   BOT: ["forced", "Beginning of turn (forced)"], ENDT: ["forced", "End of turn (forced)"],
   BOGT: ["forced", "Beginning of global turn (forced)"], ENDGT: ["forced", "End of global turn (forced)"],
   OFS: ["trigger", "On first summon"], OS: ["trigger", "On summon"], OD: ["trigger", "On death"], WOF: ["trigger", "While on field"],
+  P: ["forced", "Perpetual: activates at (OS) and (BOGT), wears off at (ENDGT) and at (OS) before it activates again (forced)"],
   Action: ["neutral", "Costs the creature's action"],   // not a timing tag
 };
-export const TAG = /\((-?[0-9A-Za-z/]{2,8})\)/;   // candidates, any case; tagInfo decides. Not /g: copy it to iterate
+export const TAG = /\((-?[0-9A-Za-z/]{2,8}|[Pp])\)/;   // candidates, any case; tagInfo decides. Not /g: copy it to iterate
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i));
 /** Every timing tag the stoogedings font draws (build_stoogedings.badge_tags), the cards' own first, then the old
  *  system's: n 1-20 or X (owner 2026-11-03; the old system 1-9), a/b with a from -9 up to b (and the first -1 to 9 with
@@ -301,7 +302,7 @@ export const costHtml = typed => {
 // badge colour legend, one line per colour: the text of rulebook page 02 Abbreviations; colours come from tagInfo's groups
 const COLOUR = { turn: "Blue", any: "Purple", forced: "Red", trigger: "Orange", neutral: "Grey" };
 export const LEGEND = [
-  ["on your turn", ["1CD", "1/2CD", "OYT"]], ["at any time", ["1GCD", "AAT"]], ["forced", ["BOT", "ENDT", "BOGT", "ENDGT"]],
+  ["on your turn", ["1CD", "1/2CD", "OYT"]], ["at any time", ["1GCD", "AAT"]], ["forced", ["BOT", "ENDT", "BOGT", "ENDGT", "P"]],
   ["per game, uses and triggers", ["1PG", "2U", "OFS", "OS", "OD", "WOF"]], ["costs the creature's action", ["Action"]],
 ].map(([what, tags]) => ({ group: tagInfo(tags[0]).group, colour: COLOUR[tagInfo(tags[0]).group], what, tags }));
 const COSTS = [["Green", "points", "2 points", "#00ffae"], ["Brown", "BRICKS", "2 bricks", "#a0522d"], ["Yellow", "SP (star points)", "2 SP", "#ffff00"],
@@ -452,7 +453,7 @@ export function makeRenderer({ cards, icons, variants = {}, terms = null }) {
 let iconOf = null;                                   // the last renderer's icon(): diffs draw tokens with it
 /** One piece of text as HTML: its timing tags as badges and its [tokens] as icons (a diff's words) */
 export function inlineHtml(text) {
-  return String(text ?? "").replace(/\[([^\[\]\n]{1,52})\]|\((-?[0-9A-Za-z/]{2,8})\)|[^[(]+|[[(]/g, (all, token, tag) =>
+  return String(text ?? "").replace(/\[([^\[\]\n]{1,52})\]|\((-?[0-9A-Za-z/]{2,8}|[Pp])\)|[^[(]+|[[(]/g, (all, token, tag) =>
     token !== undefined ? (iconOf?.(token) ?? esc(all)) : tag !== undefined && tagInfo(tag) ? tagHtml(tag) : esc(all));
 }
 

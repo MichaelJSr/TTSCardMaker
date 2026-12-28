@@ -180,7 +180,7 @@ function cardCharts(pool, creatures, L, narrow) {
     if (!c.stars || !c.ability) continue;
     const kind = WORD_KINDS.findIndex(([, ts]) => ts.includes(c.type));
     if (kind < 0) continue;
-    const n = plain(c.ability).replace(/\([^()]{2,6}\)/g, " ").split(/\s+/).filter(Boolean).length, key = `${c.stars}|${kind}`;
+    const n = plain(c.ability).replace(/\([^()]{1,6}\)/g, " ").split(/\s+/).filter(Boolean).length, key = `${c.stars}|${kind}`;
     (words.get(key) || words.set(key, []).get(key)).push(n);
   }
   const kinds = WORD_KINDS.map((k, i) => [k, i]).filter(([, i]) => [...words].some(([key, v]) => key.endsWith(`|${i}`) && v.length >= 3));

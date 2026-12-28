@@ -6,7 +6,7 @@ The item types displayed here are items that by default are discarded after bein
 :::
 
 ## [food] HEALING
-Also referred to as “food” these items heal creatures. May not be used on [machine].
+Also referred to as “food” these items heal creatures. [machine] can eat food, but only get half the healing from it (its other effects are unchanged).
 
 ## [attack] ATTACK
 These items do damage, and count as an attack when used.  (See: [“ATTACKING”](#/rules/attacking))

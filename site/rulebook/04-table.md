@@ -37,6 +37,8 @@ Each coloured strip is a player's hand.
 5. The Item shop. (See: [“SHOPS”](#/rules/shops))
 6. The Field Card shop (See: [“SHOPS”](#/rules/shops))
 7. The N.M.E. shop (See: [“SHOPS”](#/rules/shops))
+
+Points, SP and BRICKS can go below 0 when they are stolen or taken away in a similar way. The card does not need to say so. (Ex: [[Crystal Guardian]])
 :::
 
 > [!kirby-salute] Trying to understand all of the mechanics at once can get overwhelming. Take it slow and ask your opponent for help!

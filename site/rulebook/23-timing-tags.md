@@ -5,7 +5,7 @@ The cards' timing tags. ***X*** can be any number up to 20. In a pair such as (1
 
 **Blue:** on your turn ((1CD), (1/2CD), (OYT)).
 **Purple:** at any time ((1GCD), (AAT)).
-**Red:** forced ((BOT), (ENDT), (BOGT), (ENDGT)).
+**Red:** forced ((BOT), (ENDT), (BOGT), (ENDGT), (P)).
 **Orange:** per game, uses and triggers ((1PG), (2U), (OFS), (OS), (OD), (WOF)).
 **Grey:** costs the creature's action ((Action)).
 
@@ -50,6 +50,7 @@ Each turn of charge moves the ring one segment clockwise: the red empties first,
 | (ENDT) | End of turn (forced) |
 | (BOGT) | Beginning of global turn (forced) |
 | (ENDGT) | End of global turn (forced) |
+| (P) | Perpetual: activates at (OS) and (BOGT), wears off at (ENDGT) and at (OS) before it activates again (forced) |
 {.tags}
 
 ## PER GAME & TRIGGERS

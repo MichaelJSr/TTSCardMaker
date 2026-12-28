@@ -5,7 +5,7 @@ Every type has a unique function, typically an immunity to a debuff.
 :::
 
 ## MACHINE {icon=machine}
-Cannot have food items be used on them
+Can eat food, but only get half the healing from it (its other effects are unchanged)
 Immune to [[Sickness]], [[Plague]], [[Poison]]
 
 ## WIND {icon=wind}

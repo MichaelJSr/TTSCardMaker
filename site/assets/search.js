@@ -99,8 +99,8 @@ const SYNONYMS = { damage: "dmg", dmg: "damage", defense: "def", def: "defense",
   "star points": "sp", sp: "star points", "primary field": "pf", pf: "primary field", "counter damage": "cdmg", cdmg: "counter damage" };
 const TIMINGS = { "on your turn": "oyt", "at any time": "aat", "beginning of turn": "bot", "end of turn": "endt",
   "beginning of global turn": "bogt", "end of global turn": "endgt", "on first summon": "ofs", "on summon": "os",
-  "on death": "od", "while on field": "wof" };           // a timing's words also find its tag
-const SHORT = new Map([["sp", "star points"], ...Object.entries(TIMINGS).map(([words, tag]) => [tag, words])]);   // typed alone: a word (os, not "cost")
+  "on death": "od", "while on field": "wof", "perpetual": "(p)" };           // a timing's words also find its tag
+const SHORT = new Map([["sp", "star points"], ...Object.entries(TIMINGS).filter(([, tag]) => tag !== "(p)").map(([words, tag]) => [tag, words])]);   // typed alone: a word (os, not "cost")
 const AFTER_NUMBER = { attack: "atk", atk: "attack" };   // only after a number (+1 attack: +1 ATK); attack alone stays a word
 const SYNONYM_WORDS = new RegExp(`\\b(${[...Object.keys({ ...SYNONYMS, ...TIMINGS }).sort((a, b) => b.length - a.length),   // longest first
   ...Object.keys(AFTER_NUMBER).map(w => `(?<=[\\d%] )${w}`)].join("|")})\\b`);
@@ -134,7 +134,7 @@ function textRe(t) {
   return new RegExp(t.split(SYNONYM_WORDS).map((p, i) => {   // the words at odd places
     if (i % 2 === 0) return loose(p, null, true);
     const o = SYNONYMS[p] || TIMINGS[p] || AFTER_NUMBER[p];
-    return `(?:${p}|${o.length < p.length ? `\\b${o}\\b` : o})`;   // dmg as a word, not in "admg"
+    return `(?:${p}|${o[0] === "(" ? escapeRe(o) : o.length < p.length ? `\\b${o}\\b` : o})`;   // dmg as a word, not in "admg"
   }).join(""));
 }
 

@@ -45,6 +45,7 @@ PF = Primary field. CDMG = Counter damage.
 (ENDT) = End of turn.
 (BOGT) = Beginning of global turn.
 (ENDGT) = End of global turn.
+(P) = Perpetual: at (OS) and (BOGT).
 :::
 
 ::: panel "FORCED"
@@ -65,7 +66,7 @@ Time based abilities with a cooldown become usable again once they are fully cha
 
 > [!kirby-sleepy] **Blue:** on your turn ((1CD), (1/2CD), (OYT)).
 > **Purple:** at any time ((1GCD), (AAT)).
-> **Red:** forced ((BOT), (ENDT), (BOGT), (ENDGT)).
+> **Red:** forced ((BOT), (ENDT), (BOGT), (ENDGT), (P)).
 > **Orange:** per game, uses and triggers ((1PG), (2U), (OFS), (OS), (OD), (WOF)).
 > **Grey:** costs the creature's action ((Action)).
 > **Cooldowns:** the ring counts the charge ([Reading the ring](#/rules/timing-tags/reading-the-ring)).

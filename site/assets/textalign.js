@@ -3,7 +3,7 @@
 // moved paragraph is found as moved. The mock-up colours an edit with it as the bake does (mockup.js bakeInk). The
 // AutoCroissant test test_text_align pins it to the Python on real card edits. Offsets are UTF-16 (JS strings).
 const BREAKS = "\r\n\u0003", BLANKS = BREAKS + " ";
-const UNIT = /\[[^[\]\r\n\u0003]{1,52}\]|\(-?[0-9A-Za-z/]{2,8}\)|[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*|[\s\S]/gu, WORD = /^[\p{L}\p{N}]/u;
+const UNIT = /\[[^[\]\r\n\u0003]{1,52}\]|\((?:-?[0-9A-Za-z/]{2,8}|[Pp])\)|[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*|[\s\S]/gu, WORD = /^[\p{L}\p{N}]/u;
 const PAIR_BONUS = 0.05, REFINE_MIN = 0.5, MOVE_MIN = 0.6;
 export const SAME_RUN = 3;                           // psd_edit.SAME_RUN: kept this many in a row, never restyled
 
