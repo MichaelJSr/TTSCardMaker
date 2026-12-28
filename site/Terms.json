@@ -1,0 +1,23 @@
+{
+  "about": "The terms index: words the website and TTS's Card details explain on hover. Edited on the website (Rulebook > Terms). text: the definition; or see: the rulebook section whose words it shows (chapter/section). also: other spellings. by: who added it.",
+  "terms": {
+    "Combo damage": {"see":"attacking/combo-damage","also":["combo DMG","combo attack"]},
+    "Counter damage": {"see":"damage-types/counter","also":["CDMG","counter DMG"]},
+    "Defeated": {"see":"death/defeat"},
+    "Defense mode": {"see":"taking-your-turn/defense-mode"},
+    "Intercept": {"see":"attacking/redirections","also":["intercepted","intercepting","interception"]},
+    "Life steal": {"see":"damage-types/life-steal","also":["lifesteal"]},
+    "Mining": {"see":"taking-your-turn/mining"},
+    "Multi-hit": {"see":"attacking/multi-hit-attacks","also":["multi-hit attack"]},
+    "Overkill": {"see":"damage-types/overkill"},
+    "Persistent": {"see":"minions/persistent"},
+    "Piercing": {"see":"damage-types/piercing"},
+    "Primary field": {"see":"the-field/primary-field","also":["PF"]},
+    "Redirect": {"see":"attacking/redirections","also":["redirected","redirection"]},
+    "Revive": {"see":"death/revives","also":["revived","revival"]},
+    "Secondary field": {"see":"the-field/secondary-field","also":["SF"]},
+    "Shockwave": {"see":"damage-types/shockwave"},
+    "Sneak attack": {"see":"attacking/sneak-attacks"},
+    "True damage": {"see":"damage-types/true-damage","also":["True DMG"]}
+  }
+}

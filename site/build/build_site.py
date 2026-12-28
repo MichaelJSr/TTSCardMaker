@@ -206,6 +206,7 @@ EDITS_PATH = "site/Card Edits.json"
 CREATED_PATH = "site/Card Creation Dates.json"  # when each card was made (global_config.CREATED_PATH)
 CREATED_FROM = ("discord", "git", "hand")       # its first Discord post, first git upload, or set by hand (card_edits.CardDates.FROM)
 BOT_FIELDS = "_bot"                           # an entry's fields that are not its _by editor's (the 2026-10-22 migration's)
+TERMS_PATH = "site/Terms.json"
 ADMINS_PATH = "site/Website Admins.txt"
 PROFILES_DIR = "site/profiles"                # <login>.json per person who made a profile on the website
 DECKS_DIR = "site/decks"                      # <owner>/<slug>.json per hand published from the deck builder
@@ -4685,6 +4686,12 @@ def tag_info(typed, table):
     return tag, base[0], own or base[1]
 
 
+def section_words(lines, i, stop=""):
+    """The words under a chapter's heading at line i, up to the next heading or page; stop: another pattern's line too."""
+    end = next((k for k in range(i + 1, len(lines)) if re.match(r"^#{1,3}\s|^=+\s*page\s*=+$" + stop, lines[k].strip(), re.I)), len(lines))
+    return re.sub(r"\n{2,}", "\n", rulebook_text("\n".join(lines[i + 1:end])).strip())
+
+
 def type_meanings(chapters, icons):
     """{type token (norm): {"n": name, "x": text, "c": chapter id}} from the chapters: a heading naming its icon
     ("## FIRE {icon=fire}", "## [food] HEALING": its section to the next heading or page), a "[token]:text" line, or a
@@ -4704,9 +4711,7 @@ def type_meanings(chapters, icons):
                 tokens = re.findall(r"\{icon=([\w ]+)\}", h[1]) + re.findall(r"\[([\w ]+)\]", h[1])
                 name = re.sub(r"\s+", " ", re.sub(r"\{[^}]*\}|\[[^\]]*\]", "", h[1])).strip().title()
                 if tokens and name:
-                    end = next((k for k in range(i + 1, len(lines))
-                                if re.match(r"^#{1,3}\s|^=+\s*page\s*=+$", lines[k].strip(), re.I)), len(lines))
-                    text = re.sub(r"\n{2,}", "\n", rulebook_text("\n".join(lines[i + 1:end])).strip())
+                    text = section_words(lines, i)
                     for token in tokens:
                         put(token, name, text, c["id"])
             elif m := re.match(r"^\[([\w ]+)\]\s*:\s*(.+)$", t):
@@ -4715,6 +4720,104 @@ def type_meanings(chapters, icons):
                 for token in re.findall(r"\[([\w ]+)\]", m[2]):
                     put(token, token.replace("_", " ").title(), rulebook_text(m[1]), c["id"])
     return found
+
+
+# ---- the terms index (site/Terms.json; terms.js, termspage.js): words explained on hover on the site and in TTS ----
+TERM_MAX, TERM_TEXT, TERM_ALSO = 40, 600, 8               # terms.js TERM_MAX, TEXT_MAX, ALSO_MAX
+_CAPS = re.compile(r"[^a-z]*[A-Z][^a-z]*")
+
+
+def clip_text(text):
+    """terms.js clipText: at most TERM_TEXT characters, cut after a sentence."""
+    if len(text) <= TERM_TEXT:
+        return text
+    at = max(text.rfind(s, 0, TERM_TEXT) for s in (". ", ".\n"))
+    return text[:at + 1] if at > 0 else text[:TERM_TEXT]
+
+
+def book_section(chapters, see):
+    """The words of a rulebook section by its link ("damage-types/overkill": rulebook.js slugify), up to its first rule;
+    "" when the book has none."""
+    cid, _, section = str(see).partition("/")
+    for c in chapters:
+        lines = c["source"].split("\n") if c["id"] == cid and section else []
+        for i, line in enumerate(lines):
+            if (h := re.match(r"^#{2,3}\s+(.+)$", line.strip())) and slugify(rulebook_text(re.sub(r"\{[^{}]*\}|\[[^\[\]]*\](?![({])", "", h[1])).replace("'", "").replace("\u2019", "")) == section:
+                return clip_text(re.sub(r"\s*\(See:[^)]*\)", "", section_words(lines, i, r"|^(?:-{3,}|\*{3,})$")))
+    return ""
+
+
+def read_terms(chapters):
+    """cards.json `terms`: {name: {"x": its definition (the entry's text, else its rulebook section's words), "text" or "see",
+    "also", "by"}}, A-Z. A bad entry is left out and a section the book no longer has shows no hover, each with a warning."""
+    path = os.path.join(REPO, TERMS_PATH)
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            entries = json.load(fh)["terms"].items()
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        warn(f"{TERMS_PATH}: not readable ({type(error).__name__}), so no terms")
+        return {}
+    good, out = lambda v, n: isinstance(v, str) and 0 < len(v.strip()) <= n, {}
+    for name, t in sorted(entries, key=lambda e: e[0].lower()):
+        t = {k: v for k, v in t.items() if v} if isinstance(t, dict) else {}
+        also = t.get("also", [])
+        if not good(name, TERM_MAX) or not (good(t.get("text"), TERM_TEXT) or "text" not in t and good(t.get("see"), 200)) \
+                or not isinstance(also, list) or len(also) > TERM_ALSO or not all(good(a, TERM_MAX) for a in also):
+            warn(f"{TERMS_PATH}: {str(name)[:60]!r} is not a term with a text or a section: left out")
+            continue
+        words = t.get("text") or book_section(chapters, t["see"])
+        if not words:
+            warn(f"{TERMS_PATH}: {name}: the rulebook has no section {t['see']}: no hover")
+        out[name] = {"x": words, **{k: t[k] for k in ("text", "see", "also", "by") if k in t}}
+    return out
+
+
+def term_index(terms):
+    """terms.js termIndex: (pattern, {folded word: (term, the exact capitals it needs or "")}), or None."""
+    found, fold = {}, lambda s: re.sub(r"[\s-]+", " ", s.lower()).strip()
+    for name, t in terms.items():
+        for w in [name, *t.get("also", [])] if t["x"] else ():
+            caps = bool(_CAPS.fullmatch(w))
+            for f in [w] if caps or not re.search(r"[a-rt-z]$", w, re.I) else [w, w + "s"]:
+                if fold(f):
+                    found.setdefault(fold(f), (name, w if caps else ""))
+    if not found:
+        return None
+    words = "|".join(r"(?:[^\S\n]+|-)".join(map(re.escape, k.split(" "))) for k in sorted(found, key=lambda k: (-len(k), k)))
+    return re.compile(rf"(?<![A-Za-z0-9_'\u2019])(?:{words})(?![A-Za-z0-9_])", re.I), found, fold
+
+
+def term_spans(text, index):
+    """terms.js termSpans: [(start, end, term)] in text, in order."""
+    if not index:
+        return []
+    pattern, found, fold = index
+    hits = ((m, *found[fold(m[0])]) for m in pattern.finditer(text or ""))
+    return [(*m.span(), name) for m, name, caps in hits if not caps or caps == m[0]]
+
+
+def tts_terms(text, index, icons, links):
+    """tts.json `w`: where Global.lua gives an ability's terms their hover, each term once, [piece, term] in order, a piece the nth find
+    of its text after the last one when [piece, term, n] (as tts_words'). None in an icon's word, a timing tag or a card's
+    name, as on the site."""
+    flat = re.sub(r"\[[^\[\]\n]{1,52}\]|" + TAG_IN_TEXT.pattern, lambda m: "\0" * len(m[0]), text or "")
+    spans = [s for s in term_spans(flat, index) if all(b <= s[0] or s[1] <= a for a, b, _ in links(text, spans=True))]
+    at, pieces, after, told = [], [], 0, set()
+    shown = game_words(text, icons, at) if spans else ""
+    place = {j: i for i, j in enumerate(at) if j is not None}
+    for a, b, name in spans:
+        if name in told or a not in place or b - 1 not in place:
+            continue
+        told.add(name)
+        start, piece = place[a], shown[place[a]:place[b - 1] + 1]
+        n, j = 1, shown.find(piece, after)
+        while j != start:
+            n, j = n + 1, shown.find(piece, j + 1)
+        pieces.append([piece, name] + [n] * (n > 1))
+        after = start + len(piece)
+    return pieces
 
 
 _STATUS_VERB = re.compile(r"\b(?:inflict|cleanse|stacks? of)(?:[^\S\n]+[\dX]+T[\dX]+(?:\([^)\n]*\))?)?[^\S\n]+$", re.I)
@@ -4795,7 +4898,7 @@ RULE_WORDS = (("damage-types", r"piercing|true (?:damage|dmg)|life ?steal|shockw
 KIND_RULES = (("field", "field-cards"), ("nme", "shops"))   # types the rulebook gives no meaning -> their chapter
 
 
-def tts_details(cards, chapters, icons, tag_table, palette=None):
+def tts_details(cards, chapters, icons, tag_table, palette=None, terms=None):
     """data/tts.json for the TTS save's script, cards keyed by their PNG's path (the save's card links): name, kind,
     stars, stats, ability (icons as words), types, timing tags, the status effects the ability names and the other cards
     it names (m: their paths, exact names) and the chapters its words point to (r: damage types, negation, reactions,
@@ -4805,7 +4908,8 @@ def tts_details(cards, chapters, icons, tag_table, palette=None):
     Find a card's words too) and its ability's word colours (ac: tts_words, palette: text_palette's, the site's); with
     the types', tags' and statuses' meanings (a status's path: p, its colour: c, the rule its Card details line shows,
     its words' colours too (xc), and on hover: x), a type's own colour (ic: its icon's in dist, icon_ink, or TYPE_INK's,
-    in tts_seen's shade) and the chapters (their numbers find the PDF's pages). Hidden cards left out."""
+    in tts_seen's shade), the terms the abilities print (terms: read_terms'; a card's places: w, tts_terms) and the
+    chapters (their numbers find the PDF's pages). Hidden cards left out."""
     shown = [c for c in cards if not c.get("hidden")]
     palette = palette or text_palette(cards)
     marks = status_patterns(palette["statuses"])
@@ -4814,6 +4918,7 @@ def tts_details(cards, chapters, icons, tag_table, palette=None):
         if (f := icons[k].get("file")) and os.path.isfile(path := os.path.join(DIST, f)) and (ink := tts_seen(TYPE_INK.get(k) or icon_ink(path))):
             t["ic"] = ink
     links = name_links(shown, icons, tag_table)       # the cards a text names, as the site links them
+    index, used_terms = term_index(terms or {}), {}
     for c in shown:
         if c.get("type") in ("buff", "debuff") and c.get("ability") and not c.get("dup"):
             colour, words = tts_seen(palette["statuses"].get(c["name"])), tts_words(c["ability"], palette, icons, marks, links)
@@ -4853,6 +4958,8 @@ def tts_details(cards, chapters, icons, tag_table, palette=None):
         except Exception as error:                # an odd card never fails the build
             warn(f"{c['png']}: no TTS colours ({type(error).__name__}: {error})")
             colours = []
+        said = tts_terms(text, index, icons, links) if index else []
+        used_terms.update((w[1], game_words(terms[w[1]]["x"], icons)) for w in said)
         own = {(types.get(t) or {}).get("c") for t in map(norm, c.get("types") or [])}   # its types' chapters
         name = str(c["name"]).lower()
         aliases = {a.lower(): a for a in (c.get("aliases") or []) + (c.get("webAliases") or []) + (c.get("was") or []) if a.strip() and a.lower() not in name}
@@ -4864,9 +4971,9 @@ def tts_details(cards, chapters, icons, tag_table, palette=None):
             "r": list(dict.fromkeys([kinds[t] for t in map(norm, c.get("types") or []) if t in kinds] +
                                     [cid for cid, words in rule_words if cid not in own and (words.search(text) or
                                      cid == "minions" and any(o.get("type") == "minion" for _, o in refs))])) or None,
-            "al": list(aliases.values()), "se": place.get(series_of(c)), "by": c.get("author"), "ac": colours}.items() if v}
+            "al": list(aliases.values()), "se": place.get(series_of(c)), "by": c.get("author"), "ac": colours, "w": said}.items() if v}
     return {"chapters": {c["id"]: {"num": c["num"], "title": c["title"]} for c in chapters}, "types": types,
-            "tags": dict(sorted(used_tags.items())), "statuses": dict(sorted(statuses.items())), "cards": out_cards, "series": series}
+            "tags": dict(sorted(used_tags.items())), "statuses": dict(sorted(statuses.items())), "terms": dict(sorted(used_terms.items())), "cards": out_cards, "series": series}
 
 
 # ---- main ------------------------------------------------------------------------------------------
@@ -5712,18 +5819,20 @@ def main():
     public_decks, private_decks = read_decks(cards, moved)
     swatch_list = swatches()
     palette = text_palette(cards, status_colors(data_dir), swatch_list)
+    book = rulebook_chapters()[0]
+    terms = read_terms(book)
     data = {
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": source_time(),              # edit.js: a publish is live once this reaches its commit's date
         "repo": CARD_REPO, "botRepo": BOT_REPO, "raw": RAW,
         "pins": {p: pin(p) for p in CARD_BACKS if pin(p)},    # deck.js: the card backs' pinned links
         "heavy": heavy_commits(commits),      # commit links: the commits GitHub can't show
-        "cards": cards, "icons": icons, "iconVariants": icon_variants, "banlist": banlist, "tagMeanings": tag_meanings(rulebook_chapters()[0]),
+        "cards": cards, "icons": icons, "iconVariants": icon_variants, "banlist": banlist, "tagMeanings": tag_meanings(book), "terms": terms,
         "swatches": swatch_list,              # the editor's colour palette (textcolor.js): the status and attribute colours
         "palette": palette,                   # the site's word colours (textcolor.js wordColors; the mock-up's status words)
         "thumbs": {**thumb_tags(), "v": version_tag()},   # app.js img(): thumbs/<img>-<w>-<tag>.avif; versionCopy: v
         # for the editor
-        "branch": build_branch(), "files": {"edits": EDITS_PATH, "authors": AUTHORS_PATH, "banlist": BANLIST_PATH, "admins": ADMINS_PATH,
+        "branch": build_branch(), "files": {"edits": EDITS_PATH, "authors": AUTHORS_PATH, "banlist": BANLIST_PATH, "admins": ADMINS_PATH, "terms": TERMS_PATH,
                                             "profiles": PROFILES_DIR, "decks": DECKS_DIR, "logins": LOGINS_DIR},
         "admins": parse_admins(),
         "decks": {"public": len(public_decks), "private": len(private_decks)},     # the Deck builder page shows the public count; the list is decks.json
@@ -5831,7 +5940,7 @@ def main():
     with open(os.path.join(DIST, GAME_TXT), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(game)
     log(f"{GAME_TXT}: {len(game.encode())} bytes, about {round(len(game.split()) * 1.3)} tokens")
-    tts = json.dumps(tts_details(cards, printed_chapters(chapters), icons, tag_meanings(chapters), palette), ensure_ascii=False, separators=(",", ":"))
+    tts = json.dumps(tts_details(cards, printed_chapters(chapters), icons, tag_meanings(chapters), palette, terms), ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(DIST, "data", TTS_JSON), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(tts)
     log(f"{TTS_JSON}: {len(tts.encode())} bytes")

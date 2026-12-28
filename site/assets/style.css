@@ -288,9 +288,12 @@ del { background: color-mix(in srgb, var(--danger) 30%, transparent); border-rad
 
 /* ---- tooltip / toast ---- */
 .tooltip { position: fixed; z-index: 80; pointer-events: none; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px;
-  box-shadow: var(--shadow); padding: 8px 10px; font-size: 13px; max-width: 280px; }
+  box-shadow: var(--shadow); padding: 8px 10px; font-size: 13px; max-width: 280px; white-space: pre-line; }
 .qn { cursor: help; text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }   /* a stat's note (text.js noteHtml) */
 summary .qn { padding: 6px 8px; margin: 0 -8px; }   /* a bigger tap target, same layout */
+.filters select + .chips { margin-top: 6px; }
+.term { cursor: help; text-decoration: underline dotted color-mix(in srgb, currentColor 55%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }   /* a terms index word (text.js) */
+.rb .term { text-decoration-color: transparent; } .rb .term:hover { text-decoration-color: currentColor; }   /* the rulebook: only on hover */
 .tooltip .v { font-weight: 700; font-size: 15px; } .tooltip img { width: 150px; border-radius: 8px; display: block; margin-bottom: 6px; }
 .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 90; background: var(--ink); color: var(--page);
   border-radius: 10px; padding: 8px 14px; font-size: 14px; box-shadow: var(--shadow); }
@@ -847,6 +850,13 @@ label.ver-hint { display: flex; align-items: center; gap: 8px; color: var(--ink-
 button.reset { font-size: 12px; padding: 2px 8px; color: var(--muted); }
 .edit-summary { min-height: 1.4em; margin: 4px 0 8px; overflow-wrap: anywhere; }
 .people .erow { grid-template-columns: 160px 1fr; }
+.terms { max-width: 860px; } .terms h3 { margin: 22px 0 6px; } .terms .chips { margin: 10px 0; }
+.terms-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .terms-head input { flex: 1 1 220px; min-width: 0; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); }
+.term-list { margin: 0; } .term-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 80px; }
+.term-row dt { font-weight: 600; overflow-wrap: anywhere; } .term-row dd { margin: 0; overflow-wrap: anywhere; } .term-notes { font-size: 13px; margin-top: 4px; }
+.term-notes button { margin-left: 8px; padding: 1px 8px; font-size: 12px; }
+.term-form label { font-size: 13px; color: var(--ink-2); } .term-preview { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+@media (max-width: 640px) { .term-row { grid-template-columns: 1fr; } }
 .review-item { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
 .review-item ul { margin: 4px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; }
 .bar-list { margin: 2px 0 0; padding: 0; list-style: none; font-size: 14px; }

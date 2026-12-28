@@ -1,5 +1,7 @@
 // Ability text: icon tokens, timing-tag badges, links to other cards, and word diffs.
 
+import { termIndex, termSpans } from "./terms.js";
+
 export const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 const LUM = new Map();
 const lum = c => { let v = LUM.get(c); if (v === undefined) { const [r, g, b] = [1, 3, 5].map(i => { const x = parseInt(c.slice(i, i + 2), 16) / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); LUM.set(c, v = 0.2126 * r + 0.7152 * g + 0.0722 * b); } return v; };
@@ -332,9 +334,10 @@ export function splitToken(token) {
 /** The variant's image of an icon entry: icons/fire.<stamp>.webp -> icons/fire.<stamp>.glow.webp (the stamp covers the variants) */
 export const variantFile = (ic, v) => ic.file.replace(/\.webp$/, `.${v}.webp`);
 
-/** Build the renderer once per data load: knows icons (and their variants' reach, cards.json iconVariants) and which
- *  card names to link. */
-export function makeRenderer({ cards, icons, variants = {} }) {
+/** Build the renderer once per data load: knows icons (and their variants' reach, cards.json iconVariants), which
+ *  card names to link and the terms index's words (terms: {name: {x, also}}, terms.js). */
+export function makeRenderer({ cards, icons, variants = {}, terms = null }) {
+  const index = termIndex(terms);
   // card names of 3+ characters by printed title or file name: any case, either apostrophe, trailing !?. optional, a
   // plural or possessive ending kept in the link ("Copper Swords", "Grodus X's")
   const fold = s => String(s || "").trim().toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, " ");
@@ -413,20 +416,22 @@ export function makeRenderer({ cards, icons, variants = {} }) {
       const card = byName.get(fold(m[1]));
       if (card && isRef(m, spaced, card)) links.push([m.index, m[0].length, card]);   // its own name too (owner 10-30)
     }
-    return { pieces, links };
+    const said = termSpans(flat, index).filter(([a, b]) => links.every(([i, n]) => b <= i || i + n <= a));   // none in a card's name
+    return { pieces, links, said };
   }
 
   /** HTML for ability text; links: false leaves card names as text (the rulebook links its own); colors: its colour
    *  runs (textcolor.js wordColors: the site's palette), on the letters only (icons and badges keep their look), none
-   *  inside another card's name ("Poison" in "Poison Circle"; build_site unlinked) */
-  function render(text, { links: linked = true, colors = null } = {}) {
+   *  inside another card's name ("Poison" in "Poison Circle"; build_site unlinked); terms: each term's definition on hover (a name: but that one's) */
+  function render(text, { links: linked = true, colors = null, terms: told = linked } = {}) {
     if (!text) return "";
-    const { pieces, links: found } = parse(text), links = linked ? found : [];
+    const { pieces, links: found, said } = parse(text), links = linked ? found : [];
     colors = colors?.filter(r => found.every(([i, n, card]) => r.end <= i || i + n <= r.start
       || [card.name, card.key].some(k => fold(k) === fold(text.slice(r.start, r.end)))));
     const out = [], seg = (a, b) => (colors?.length ? paintHtml(text, colors, a, b) : esc(text.slice(a, b)));
     let last = 0;
-    for (const [i, n, x] of [...pieces, ...links].sort((a, b) => a[0] - b[0])) {
+    const notes = told ? said.filter(s => s[2] !== told).map(([a, b, name]) => [a, b - a, `<span class="term" data-tip="${esc(`${name}: ${plain(terms[name].x)}`).replace(/\n/g, "&#10;")}">${seg(a, b)}</span>`]) : [];
+    for (const [i, n, x] of [...pieces, ...links, ...notes].sort((a, b) => a[0] - b[0])) {
       out.push(seg(last, i), typeof x === "string" ? x : `<a class="card-ref" href="c/${encodeURIComponent(x.id)}/" data-card="${x.id}">${seg(i, i + n)}</a>`);
       last = i + n;
     }
@@ -438,8 +443,10 @@ export function makeRenderer({ cards, icons, variants = {} }) {
   function mentions(text) {
     return new Set(text ? parse(text, false).links.map(l => l[2].id) : []);
   }
+  /** The terms a text prints: a Set of names. */
+  const termsIn = text => new Set(text && index ? parse(text, false).said.map(s => s[2]) : []);
   iconOf = icon; DIFFS.clear();                      // diffs drawn with the old icons
-  return { render, mentions, icon };
+  return { render, mentions, termsIn, icon };
 }
 
 let iconOf = null;                                   // the last renderer's icon(): diffs draw tokens with it

@@ -16,6 +16,7 @@ import { artList, artError, artLabel } from "./art.js";
 import { CARD_FLAGS, cleanFlags, flagError, flagsChange, flagsText, namesNow, namesOk, ownFlag } from "./flags.js";
 import { typeAttrs, pressToggle, readToggles, setToggles } from "./palette.js";
 import * as TC from "./textcolor.js";
+import * as terms from "./termspage.js";
 
 const API = "https://api.github.com";
 // last: the login a password last signed in
@@ -226,6 +227,7 @@ export function barItems(stage, describe) {
   const people = Object.entries(stage.people);
   if (people.length) out.push({ kind: "people", text: `People: ${people.map(([g, d]) => `${g} shown as ${d}`).join(", ")}` });
   for (const [login, p] of Object.entries(stage.profiles)) out.push({ kind: "profile", login, text: `${login}'s profile ${p ? "changed" : "removed"}` });
+  for (const [key, t] of Object.entries(stage.terms || {})) out.push({ kind: "term", key, text: `${t ? "Term" : "Term removed"}: ${key}` });
   for (const [key, f] of Object.entries(stage.decks || {})) out.push({ kind: "deck", key, text: f ? `Deck: ${deckName(stage, key, f)} (${f.private ? "private" : "public"})` : `Deck removed: ${key}` });
   return out;
 }
@@ -287,7 +289,7 @@ export function createEditor(app) {
   let scopes = null;                               // the token's classic scopes (x-oauth-scopes); null: unknown (fine-grained)
   // profiles: login -> profile, or null to remove the file; decks: "<owner>/<slug>" -> the deck file object (decks.js fileOf /
   // encrypt), or null to remove it; deckNames: the same keys -> name, for the bar (a private file holds its name encrypted)
-  const emptyStage = () => ({ cards: {}, people: {}, admins: null, profiles: {}, decks: {}, deckNames: {} });
+  const emptyStage = () => ({ cards: {}, people: {}, admins: null, profiles: {}, decks: {}, deckNames: {}, terms: {} });   // terms: {name: entry with its shown words x, or null: removed}
   let stage = { ...emptyStage(), ...load(K.stage, {}) };
   // new series, subseries and authors made in the filter bar: this tab only, never published (a card carrying one is)
   let buckets = readBuckets(sessionStorage.getItem(K.buckets));
@@ -559,6 +561,7 @@ export function createEditor(app) {
   const sentProfiles = () => sentRecord()?.profiles || {};
   const sentDecks = () => sentRecord()?.decks || {};
   const sentPeople = () => sentRecord()?.people || {};
+  const sentTerms = () => sentRecord()?.terms || {};
   function movePeople(base, people, mark) {       // cards whose author a [people] line moves (peopleMoves)
     const m = peopleMoves(base, people); if (!m.size) return;
     for (const c of S.all) { const to = m.get(String(c.author || "").toLowerCase()); if (to !== undefined && to !== c.author) { snap(c); c.author = to; c[mark] = true; } }
@@ -572,6 +575,7 @@ export function createEditor(app) {
     for (const id of pristine.keys()) based.set(id, structuredClone(S.byId.get(id)));
     for (const op of Object.values(stage.cards)) applyOp(op);
     movePeople({ ...S.data.peopleMap, ...sentPeople() }, stage.people, "_staged");
+    S.terms = Object.fromEntries(Object.entries({ ...S.data.terms, ...sentTerms(), ...stage.terms }).filter(([, t]) => t));
     app.derive();
     renderBar();
   }
@@ -581,7 +585,7 @@ export function createEditor(app) {
     stage = { ...emptyStage(), ...load(K.stage, {}) };
     if (S.ready) { preview(); if (!document.querySelector("#edit-form, #rename-form, #people-form, #admins-form")) app.rerender(); }
   });
-  const count = () => Object.keys(stage.cards).length + Object.keys(stage.people).length + (stage.admins ? 1 : 0) + Object.keys(stage.profiles).length + Object.keys(stage.decks).length;
+  const count = () => Object.keys(stage.cards).length + Object.keys(stage.people).length + (stage.admins ? 1 : 0) + Object.keys(stage.profiles).length + Object.keys(stage.decks).length + Object.keys(stage.terms).length;
 
   // ---- the edit form
   const opts = (list, cur) => list.map(([v, l]) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(l)}</option>`).join("");
@@ -1664,14 +1668,16 @@ export function createEditor(app) {
     if (others.length && !me.admin) throw new Error(`Only admins can publish someone else's deck (${others.join(", ")}): discard it from the batch.`);
     const decksOut = Object.fromEntries(Object.entries(stage.decks).map(([k, f]) => [k, f && { ...f, updated: at }]));
     for (const [key, f] of Object.entries(decksOut)) edits[`${F.decks}/${key}.json`] = t => (f ? decks.fileText(f) : t == null ? null : false);   // site/decks/<owner>/<slug>.json
+    const termsOut = stage.terms;
+    if (Object.keys(termsOut).length) edits[F.terms] = t => terms.termsFile(t, termsOut);
     const names = ops.map(o => o.name);
-    const what = [...names, ...(Object.keys(people).length ? ["people"] : []), ...(stage.admins ? ["admins"] : []), ...Object.keys(profiles).map(l => `${l}'s profile`),
+    const what = [...names, ...Object.entries(termsOut).map(([n, t]) => `term ${n}${t ? "" : " removed"}`), ...(Object.keys(people).length ? ["people"] : []), ...(stage.admins ? ["admins"] : []), ...Object.keys(profiles).map(l => `${l}'s profile`),
       ...Object.entries(decksOut).map(([k, f]) => (f ? (f.private ? `private deck ${k}` : `deck ${f.name || k}`) : `deck ${k} removed`))];   // a private deck's name stays out of the public commit message
     const got = {}, sha = await commitFiles(edits, message || (what.length > 3 ? `Website edits: ${what.length} changes` : `Website edit: ${what.join(", ")}`), got);
     if (sha && clashes.size) app.toast(`Someone else edited ${clashes.size === 1 ? "this box" : "these boxes"} meanwhile; yours replaced theirs: ${[...clashes].map(([w, t]) => `${w} (theirs: “${t.length > 40 ? `${t.slice(0, 38)}…` : t}”)`).join(" · ")}`);
     const sent = sentRecord() || {};
     if (sha) localStorage.setItem(K.sent, JSON.stringify({ at, committed: got.date, ops: [...sentOps(), ...ops], profiles: { ...sentProfiles(), ...profiles },
-      decks: { ...sentDecks(), ...decksOut }, people: { ...sentPeople(), ...people }, deckNames: { ...(sent.deckNames || {}), ...stage.deckNames } }));   // no commit: no rebuild to wait for (the site already has it)
+      decks: { ...sentDecks(), ...decksOut }, people: { ...sentPeople(), ...people }, terms: { ...sentTerms(), ...termsOut }, deckNames: { ...(sent.deckNames || {}), ...stage.deckNames } }));   // no commit: no rebuild to wait for (the site already has it)
     if (sha) soon();                                   // reloads when its build is live (fresh.js)
     if (stage.admins) S.data.admins = stage.admins;
     dropDrafts(ops);                                     // published: their fields' drafts are done with
@@ -1731,6 +1737,26 @@ export function createEditor(app) {
     return sha;
   }
 
+  // ---- the terms index (termspage.js): one term's form, into the batch
+  const published = name => !!({ ...S.data.terms, ...sentTerms() })[name];
+  async function openTerm(name) {
+    if (!me) { openHub(name ? `Sign in to edit ${name}.` : "Sign in to add a term.", () => openTerm(name)); return; }
+    await app.loadTerms();
+    const { chapters, RB } = app.book(), was = S.terms[name] || {};
+    app.showDialog(terms.formHtml(name, { ...was, text: was.text ?? (was.see ? "" : was.x) }, { chapters, RB }));
+    const form = document.getElementById("edit-form"), show = () => { document.getElementById("tf-error").textContent = ""; document.getElementById("tf-preview").innerHTML = terms.previewHtml(terms.readForm(form), { chapters, RB }); };
+    form.addEventListener("input", show); show();
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const got = terms.readForm(form), error = terms.errorOf(got, { was: name, terms: S.terms, statuses: S.statuses });
+      if (error) { document.getElementById("tf-error").textContent = error; return; }
+      if (name && name !== got.name) { if (published(name)) stage.terms[name] = null; else delete stage.terms[name]; }   // renamed
+      stage.terms[got.name] = { ...got.t, x: got.t.text || terms.sectionText(got.t.see, chapters, RB), by: was.by || me.login };
+      save(); app.closeModal(); app.toast(`${got.name} added to the batch: ${count()} unpublished`); app.rerender();
+    });
+    document.getElementById(name ? "tf-text" : "tf-name").focus();
+  }
+
   // ---- batch tray and hub
   // the batch bar: every pending edit as a sentence, each with a revert; one line (ellipsised) when long, with a toggle
   let barOpen = false;
@@ -1767,6 +1793,8 @@ export function createEditor(app) {
       ${people.length ? `<div class="review-item"><div><b>People</b><ul>${people.map(([g, d]) => `<li>${esc(g)} shown as ${esc(d)}</li>`).join("")}</ul></div><div class="actions"><button type="button" class="ghost" data-action="edit-discard-people">Discard</button></div></div>` : ""}
       ${Object.entries(stage.profiles).map(([login, p]) => `<div class="review-item"><div><a href="#/u/${encodeURIComponent(login)}"><b>${esc(login)}'s profile</b></a><ul>${(p ? describeProfile(p) : ["Removed"]).map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>
         <div class="actions">${p ? `<button type="button" class="ghost" data-action="profile-edit" data-login="${esc(login)}">Edit</button>` : ""}<button type="button" class="ghost" data-action="edit-discard-profile" data-login="${esc(login)}">Discard</button></div></div>`).join("")}
+      ${Object.entries(stage.terms).map(([name, t]) => `<div class="review-item"><div><a href="#/terms/${encodeURIComponent(name)}"><b>Term: ${esc(name)}</b></a><ul><li>${t ? esc(t.x) : "Removed"}</li></ul></div>
+        <div class="actions">${t ? `<button type="button" class="ghost" data-action="term-edit" data-term="${esc(name)}">Edit</button>` : ""}<button type="button" class="ghost" data-action="edit-discard-term" data-term="${esc(name)}">Discard</button></div></div>`).join("")}
       ${Object.entries(stage.decks).map(([key, f]) => { const [owner, slug] = key.split("/");
         return `<div class="review-item"><div><a href="${decks.deckHash(owner, slug)}"><b>Deck: ${esc(deckName(stage, key, f))}</b></a><ul>${(f ? describeDeck(key, f) : [`Removed: ${files().decks}/${key}.json`]).map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>
         <div class="actions"><button type="button" class="ghost" data-action="edit-discard-deck" data-key="${esc(key)}">Discard</button></div></div>`; }).join("")}
@@ -1900,6 +1928,15 @@ export function createEditor(app) {
     "edit-discard-admins": () => { stage.admins = null; save(); app.showDialog(reviewHtml("Discarded.")); },
     "edit-discard-all": () => { if (!confirm(`Discard ${count()} unpublished change${count() > 1 ? "s" : ""}?`)) return; dropDrafts(Object.values(stage.cards)); stage = emptyStage(); save(); app.rerender(); },
     "edit-discard-profile": el => { delete stage.profiles[el.dataset.login]; save(); app.showDialog(reviewHtml("Discarded.")); app.rerender(); },
+    "edit-discard-term": el => { delete stage.terms[el.dataset.term]; save(); app.showDialog(reviewHtml("Discarded.")); app.rerender(); },
+    "term-edit": el => openTerm(el?.dataset?.term || ""),
+    "term-delete": el => {
+      const name = el.dataset.term;
+      if (!me) { openHub(`Sign in to delete ${name}.`); return; }
+      if (!confirm(`Delete the term ${name}? It goes with your next publish.`)) return;
+      if (published(name)) stage.terms[name] = null; else delete stage.terms[name];
+      save(); app.toast(`${name} deleted: ${count()} unpublished`); app.rerender();
+    },
     "edit-discard-deck": el => { dropDeck(el.dataset.key); save(); app.showDialog(reviewHtml("Discarded.")); app.rerender(); },
     // published decks: Publish… on a saved hand, Unpublish and Replace with… on a deck page (own decks; admins any)
     "deck-unpublish": el => {
@@ -1923,7 +1960,7 @@ export function createEditor(app) {
     "edit-revert": el => {                       // one line of the batch bar
       const { id, item, login } = el.dataset;
       if (id) revert(id, item);
-      else { if (item === "admins") stage.admins = null; else if (item === "people") stage.people = {}; else if (item === "profile") delete stage.profiles[login]; else if (item === "deck") dropDeck(el.dataset.key); save(); }
+      else { if (item === "admins") stage.admins = null; else if (item === "people") stage.people = {}; else if (item === "profile") delete stage.profiles[login]; else if (item === "deck") dropDeck(el.dataset.key); else if (item === "term") delete stage.terms[el.dataset.key]; save(); }
       app.rerender();
     },
     "edit-bar-toggle": () => { barOpen = !barOpen; renderBar(); },
@@ -1963,6 +2000,7 @@ export function createEditor(app) {
     profileOf, pendingProfiles, profilePage, leave: () => { carry = null; },   // another page rendered: a later editor starts fresh
     // published decks: the publish dialog for a saved hand, and the staged or just-published files for the pages
     publishDeck: id => openPublish(id), deckOf, pendingDecks,
+    stagedTerms: () => new Set(Object.keys(stage.terms)),
     // inline editing (inline.js): single fields into the same batch, and the known values for its lists; the drafts
     stageField, stageAuthor, stageMany, value: val, drafts: cardDrafts, maxStars,
     recOf: id => recs.get(id) || null, swatches: () => S.data.swatches, statuses: () => S.statuses,     // the colour menu's (textcolor.js)

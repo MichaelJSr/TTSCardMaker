@@ -23,8 +23,8 @@ face down (at the pointer on a seat without one, once the card has gone), Rules 
 the ability in the website's palette (tts.json ac), every "<" of a text kept from starting a tag; every card's details at each
 size: the text only the kind line, the stats and the ability (no rule sections, no ban), each chapter a whole Rules button, rows
 fit, each "+ name" spawns its card; the ability laid out line by line as one text would draw it, each status word, timing
-tag and creature or minion type word with its rule on hover (wrapped to the text's width), a type word in its type's
-colour (tts.json types ic); a button's tooltip only on a name cut short (its whole name), above every row of buttons;
+tag and creature or minion type word with its rule on hover (wrapped to the text's width), each terms-index word (w) its
+definition while the rows last, a type word in its type's colour (tts.json types ic); a button's tooltip only on a name cut short (its whole name), above every row of buttons;
 every tooltip in the opaque style (TIP)); each deck button a copy of the full deck, every card at its count in the save's
 piles.
 Data: $TTS_DETAILS (a tts.json file), else the live website. Exits 1 on a failure.
@@ -522,21 +522,57 @@ def plain(text):                                            # Global.lua plain: 
     return text.replace("<", "<<b></b>")
 
 
-def painted(text, pieces):                                  # Global.lua painted: each piece the nth find after the last
-    out, at = [], 0
+def spots(text, pieces, use):                                # Global.lua spots: each piece the nth find after the last, where
+    out, at = [], 0                                          # use(value) isn't None: [(start, end, that)]
     for p in pieces or []:
-        s, start = None, at
-        if isinstance(p, list) and len(p) > 1 and isinstance(p[0], str) and p[0] and re.fullmatch(r"#[0-9a-f]{6}", str(p[1])):
-            for _ in range(max(1, int(p[2]) if len(p) > 2 else 1)):
-                s = text.find(p[0], start)
-                if s < 0:
-                    s = None
-                    break
-                start = s + 1
-        if s is not None:
-            out.append(f"{plain(text[at:s])}<color={p[1]}>{plain(p[0])}</color>")
+        v, s = use(p[1]) if isinstance(p, list) and len(p) > 1 and isinstance(p[0], str) and p[0] else None, at - 1
+        if v is None:
+            continue
+        for _ in range(max(1, int(p[2]) if len(p) > 2 else 1)):
+            s = text.find(p[0], s + 1)
+            if s < 0:
+                break
+        if s >= 0:
             at = s + len(p[0])
+            out.append((s, at, v))
+    return out
+
+
+def colour_of(c):
+    return c if re.fullmatch(r"#[0-9a-f]{6}", str(c)) else None
+
+
+def painted(text, pieces):                                  # Global.lua painted
+    out, at = [], 0
+    for s, e, c in spots(text, pieces, colour_of):
+        out.append(f"{plain(text[at:s])}<color={c}>{plain(text[s:e])}</color>")
+        at = e
     return "".join(out) + plain(text[at:])
+
+
+TERM_INK = "#bae6fd"
+
+
+def with_terms(card, d, n):                                 # Global.lua abilitySpots: the card with its first n terms (w) among
+    text, told = card.get("a") or "", []                    # its coloured pieces (ac), and their hovers, told: [(piece, colour, name, definition)]
+    at = [[s, e, c, text[s:e] in d["statuses"]] for s, e, c in spots(text, card.get("ac"), colour_of)]
+    terms = d.get("terms") or {}
+    for s, e, name in spots(text, card.get("w"), lambda k: k if isinstance(terms.get(k), str) else None)[:n]:
+        on = next((p for p in at if s < p[1] and e > p[0]), None)
+        if on is None:
+            at.append(on := [s, e, TERM_INK, False])
+        elif on[3] or s < on[0] or e > on[1]:
+            continue
+        on[3] = True
+        told.append((text[on[0]:on[1]], on[2], name, terms[name]))
+    pieces, after = [], 0
+    for s, e, c, _ in sorted(at):
+        nth, j = 1, text.find(text[s:e], after)
+        while j != s:
+            nth, j = nth + 1, text.find(text[s:e], j + 1)
+        pieces.append([text[s:e], c, nth])
+        after = e
+    return {**card, "ac": pieces, "told": told}
 
 
 def offset_y(ui, i):
@@ -693,6 +729,10 @@ def hovers(chars, card, d):                                 # the hovers drawn t
                 if at is not None:
                     out.append((at, p[0], d["statuses"][p[0]].get("x") or ""))
                     break
+    for piece, colour, name, says in card.get("told") or []:   # terms: a word of the piece, in its colour
+        at = next((m.start() for w in piece.split() for m in re.finditer(re.escape(w), seen) if all(c[1] == colour for c in chars[m.start():m.end()])), None)
+        if at is not None:
+            out.append((at, name, says))
     return sorted(set(out))
 
 
@@ -704,7 +744,16 @@ def advance_table(script):                                  # Global.lua glyphW:
     return width
 
 
-def ability_wrong(ui, panel, card, d, wide, f=None, width=None):   # an ability with a hover laid out, drawn as one text
+def terms_shown(ui, panel, card, d, *how):                  # how many of its terms have their hover: the last ones go without
+    most = len(card.get("w") or [])                         # when the pools are too few; None when it is wrong at any count
+    return next((n for n in range(most, -1, -1) if not laid_wrong(ui, panel, with_terms(card, d, n), d, *how)), None)
+
+
+def ability_wrong(ui, panel, card, d, *how):
+    return [] if terms_shown(ui, panel, card, d, *how) is not None else laid_wrong(ui, panel, with_terms(card, d, len(card.get("w") or [])), d, *how)
+
+
+def laid_wrong(ui, panel, card, d, wide, f=None, width=None):   # an ability with a hover laid out, drawn as one text
     lines = ability_lines(ui, panel)                        # would; each hover its rule (wrapped to the text's width);
     want = inked(drawn(with_badges(painted(card.get("a") or "", card.get("ac")), d)), d)   # lines stacked; type words inked
     if not lines:
@@ -1498,6 +1547,21 @@ def main():
           and all(not tip for t, tip in tips.items() if any(w in t for w in ("Fire,", "firework", "attack"))),
           f"a creature or minion type's word its rule on hover, a long one in lines the text's width; 'Fire', 'firework' "
           f"and an item type's word none {tips}")
+    many = {f"Term{i}": f"says {i}" for i in range(1, 10)}   # terms: in a coloured piece all of it, none in a status word, none unknown;
+    for said, told, want in (("Deal 3 CDMG, piercing\nBurn piercing", [["CDMG", "CDMG"], ["piercing", "Piercing"], ["Burn", "Burn"], ["Deal", "Gone"]],   # more than
+                        {"3 CDMG,": "Counter damage.", "piercing": "Ignores DEF.", "Burn": st["Burn"]["x"]}),   # the rows hold: the last without,
+                       ("\n".join(f"a term{i}" for i in range(1, 10)) + "\nBurn", [[f"term{i}", f"Term{i}"] for i in range(1, 10)],   # never a status
+                        {**{f"term{i}": f"says {i}" for i in range(1, 7)}, "Burn": st["Burn"]["x"]})):
+        card = {**odd, "a": said, "w": told, "ac": [["3 CDMG", "#ffaa00"], ["Burn", "#ff0000"]] if "CDMG" in said else [["Burn", "#ff0000"]]}
+        w6 = World(script, save, zones)
+        w6.seat("Red")
+        w6.g.onLoad("")
+        w6.wait.flush()
+        w6.respond(json.dumps({**odd_details, "terms": {**many, "CDMG": "Counter damage.", "Piercing": "Ignores DEF.", "Burn": "not this"},
+                               "cards": {**details["cards"], path: card}}), pages_text)
+        w6.run(w6.g.showDetails, "Red", Obj.of(w6, cards[0]), what="Card details: terms")
+        got = {"".join(c[0] for c in drawn(t)): tip for _, els, _ in ability_lines(w6.ui, "Red_d1") for t, tip in els if tip}
+        check(got == want, f"a term its definition on hover {got}")
     inks = {}
     for _, els, _ in laid:
         for t, _ in els:
@@ -1536,7 +1600,7 @@ def main():
     w5.g.onLoad("")
     w5.wait.flush()
     w5.respond(details_raw, pages_text)
-    ui5, red5, bad, cut, laid_n, width, inked_n = w5.ui, w5.players["Red"], [], 0, 0, advance_table(script), 0
+    ui5, red5, bad, cut, laid_n, width, inked_n, termed, without = w5.ui, w5.players["Red"], [], 0, 0, advance_table(script), 0, 0, []
     def at(kind, i, rows):
         return next((f"Red_d1_{kind}{r}_{i}" for r in range(1, rows + 1) if ui5.on(f"Red_d1_{kind}{r}_{i}")), None)
     for d in cards:
@@ -1561,7 +1625,11 @@ def main():
                         bad.append((c["n"], size, f"{kind}{r}", ws))
             bad += [(c["n"], size, x) for x in text_wrong(ui5, "Red_d1", c, details) + tip_wrong(ui5, "Red_d1") + style_wrong(ui5, "Red_d1")]
             cut += sum(1 for b, button, text in panel_ids(ui5, "Red_d1") if button and not text and ui5.on(b) and ui5.attrs[b].get("tooltip"))
-            bad += [(c["n"], size, x) for x in ability_wrong(ui5, "Red_d1", c, details, (440, 540, 660)[size - 1] - 44, (14, 16, 18)[size - 1], width)]
+            how = (440, 540, 660)[size - 1] - 44, (14, 16, 18)[size - 1], width
+            bad += [(c["n"], size, x) for x in ability_wrong(ui5, "Red_d1", c, details, *how)]
+            if c.get("w"):
+                got = terms_shown(ui5, "Red_d1", c, details, *how) or 0
+                termed, without = termed + got, without + [(c["n"], size)] * (got < len(c["w"]))
             laid_n += bool(ability_lines(ui5, "Red_d1"))
             for ch in (drawn(t) for _, els, _ in ability_lines(ui5, "Red_d1") for t, _ in els):
                 inked_n += sum(1 for s, e, k in type_hits(ch, details) if ink(details, k) and all(x[1] == ink(details, k) for x in ch[s:e]))
@@ -1577,7 +1645,8 @@ def main():
     check(not bad and cut, f"every card's details at each size ({len(cards)} cards): the text the kind line, stats and ability "
           f"(no rule sections), each chapter a whole Rules button, rows fit, each '+ name' spawns its card; a button's tooltip "
           f"only on a name cut short ({cut}), above the buttons; every tooltip in TIP's style; {laid_n} card sizes' abilities "
-          f"line by line, drawn as one text would (type words in their colours: {inked_n}), each hover its rule ({len(bad)} wrong) {bad[:5]}")
+          f"line by line, drawn as one text would (type words in their colours: {inked_n}), each hover its rule ({len(bad)} wrong) {bad[:5]}; "
+          f"{termed} terms with their definition, {len(without)} card sizes without all of theirs {without[:5]}")
 
     # ---- the website offline ----
     w3 = World(script, save, zones)

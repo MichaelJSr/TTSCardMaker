@@ -112,6 +112,7 @@ export const X_TESTS = {
   series: (c, v) => c.series === v,
   subseries: (c, v) => c.subseries === v,
   author: (c, v) => c.author === v,
+  immune: (c, v) => !!c._immune?.has(v),
 };
 export const X_KEYS = [...Object.keys(X_TESTS), "flags"];
 const csv = (p, k) => (p.get(k) ? p.get(k).split(",").filter(Boolean) : []);

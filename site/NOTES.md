@@ -2019,3 +2019,16 @@ reloaded"), on with or without the first screen (§31). Not the first screen: ed
   (checked against the 11-11 build: 44 rows, none moved). No mark on a card's page or preview, as before.
   AutoCroissant `tests/test_site_flags.py`.
 
+
+## 55. Immune to; the terms index (2026-12-28, owner: "search cards immune to specific debuffs with flags", "a terms index where any of us can add our own entries ... hovering over that term gives its definition")
+
+- **Immune to**: `assets/immune.js` `setImmunities` (app.js `derive`) gives each card `_immune`, a Set of debuff names; `immune=` and
+  `ximmune=` (grid.js `X_TESTS`), `immune:` in search.js (a name, what it starts with, or any).
+- **Terms**: `assets/terms.js` `termIndex`, `termSpans` find the words (build_site `term_index`, `term_spans` are the same in
+  Python: keep them alike; AutoCroissant `tests/test_site_terms.py`); text.js `render` draws them (`.term`, `data-tip`), never in a card's name.
+  cards.json `terms` {name: {x: the words shown, text | see, also, by}}; a section the book lost: `x` "" and no hover, the page
+  tells editors.
+- `assets/termspage.js` (its own chunk): the page, the form, `termsFile`. edit.js: `stage.terms` {name: entry or null}.
+- The rulebook draws them in the book view only (`bookCtx` `terms`): the TTS pages (`#/rules/print`) and a search stay as they were.
+- TTS: Global.lua `abilitySpots` merges a card's `w` into its coloured pieces; when the hover rows are too few the last terms go without, never a
+  status, tag or type.

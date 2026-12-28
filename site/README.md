@@ -267,6 +267,22 @@ saved view gets it once the script runs. The build checks those tiles against th
 any difference (`site/NOTES.md` §31). The build stops (and nothing is deployed) if the bot's data can't be
 downloaded or looks truncated, or if many images fail.
 
+## Terms index
+
+`#/terms` (Rulebook > Terms index): words with a definition that shows on hover, on card pages, in the rulebook and in TTS's Card
+details. Any editor adds, edits or deletes one there; it goes through the batch and Publish into `site/Terms.json`
+(`"Overkill": {"text": "...", "see": "damage-types/overkill", "also": ["overkills"], "by": "login"}`). `text` is the
+definition; without one the term shows the words of its rulebook section (`see`), so a rulebook edit reaches it. `also`: other
+spellings (an s is added by itself). A word in capitals (PF) is found in capitals only. No card name, status effect, timing tag or icon
+becomes a term: those have their own hover, and the page lists the status effects and timing tags too. TTS reads the terms from the website
+as the save loads (`data/tts.json` `terms` and each card's `w`): no save update needed.
+
+## Immune to
+
+The sidebar's **Immune to** and the search `immune:poison` (`immune:any`) find the creatures a debuff can't affect, by type (the debuff
+cards' "can't affect [machine]") or by ability ("immune to Poison", "immune to 3 star and below debuffs"), and the
+cards that give that immunity (Hero Cap, Hot Spring). Left out: an immunity to some sources only (Old Freddy's, "from 3 star or lower items").
+
 ## Flags
 
 A card can carry three flags: **Needs doing by hand**, **Special stat bars** and **Names differ**. They replace the problem

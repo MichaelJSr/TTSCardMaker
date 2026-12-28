@@ -505,13 +505,13 @@ local function hexColour(c)                            -- "#rrggbb", else nil
     return c
 end
 
--- text (plain) in the website's palette (tts.json ac: {piece, "#rrggbb", n}, in order: piece's nth find after the last
--- one, n 1 when left out; found by text, as MoonSharp's strings aren't bytes)
-local function painted(text, pieces)
+-- where tts.json's pieces ({piece, value, n}, in order: piece's nth find after the last one, n 1 when left out; found by
+-- text, as MoonSharp's strings aren't bytes) are in text: {start, end, use(value)} each, those use gives nil for left out
+local function spots(text, pieces, use)
     local out, at = {}, 1
     for _, p in ipairs(type(pieces) == "table" and pieces or {}) do
-        local piece, c, s = type(p) == "table" and p[1], type(p) == "table" and hexColour(p[2]), nil
-        if type(piece) == "string" and piece ~= "" and c then
+        local piece, v, s = type(p) == "table" and p[1], type(p) == "table" and use(p[2]) or nil, nil
+        if type(piece) == "string" and piece ~= "" and v then
             local from = at
             for _ = 1, math.max(1, math.floor(tonumber(p[3]) or 1)) do
                 s = text:find(piece, from, true)
@@ -520,9 +520,19 @@ local function painted(text, pieces)
             end
         end
         if s then
-            table.insert(out, plain(text:sub(at, s - 1)) .. "<color=" .. c .. ">" .. plain(piece) .. "</color>")
             at = s + #piece
+            table.insert(out, {s, at - 1, v})
         end
+    end
+    return out
+end
+
+-- text (plain) in the website's palette (tts.json ac: spots of "#rrggbb")
+local function painted(text, pieces)
+    local out, at = {}, 1
+    for _, p in ipairs(spots(text, pieces, hexColour)) do
+        table.insert(out, plain(text:sub(at, p[1] - 1)) .. "<color=" .. p[3] .. ">" .. plain(text:sub(p[1], p[2])) .. "</color>")
+        at = p[2] + 1
     end
     table.insert(out, plain(text:sub(at)))
     return table.concat(out)
@@ -574,13 +584,14 @@ local function glyphW(ch, bold, f)
     return math.floor(u * f / 2048 + 0.5)
 end
 
--- a hover's {label, rule}, one table per status, timing tag or type (the same one each time: a word's hovers compared)
+-- a hover's {label, rule}, one table per status, term, timing tag or type (the same one each time: a word's hovers compared)
 local tipsOf, tipsFor = {}, nil
 local function tipOf(kind, name)
     if tipsFor ~= details then tipsOf, tipsFor = {}, details end
     local key = kind .. name
     if not tipsOf[key] then
         if kind == "s" then tipsOf[key] = {name, details.statuses[name].x or ""}
+        elseif kind == "w" then tipsOf[key] = {name, details.terms[name]}
         elseif kind == "g" then tipsOf[key] = {"(" .. name .. ")", details.tags[name].m or ""}
         else tipsOf[key] = {details.types[name].n or name, details.types[name].x or ""} end
     end
@@ -629,10 +640,30 @@ local function typeSpans(t)
     return spans
 end
 
--- the ability as painted and withBadges draw it, in runs {text, colour, bold, tip, n}: a hover (a status word: a piece
--- naming a status, all of it; a timing tag; a type word, in its type's colour) its tip (tipOf) and occurrence n; and
--- whether it has one
-local function abilityRuns(text, pieces)
+-- the ability's coloured pieces (tts.json ac: spots of "#rrggbb") and its first n terms (w: spots of terms-index names) as
+-- {start, end, colour, tip}, in order: a status word its rule; a term its definition, in TERM_INK or, in a coloured piece
+-- ("3 CDMG"), all of that piece; none in a status word
+local TERM_INK = "#bae6fd"
+local function abilitySpots(text, pieces, terms, n)
+    local out = {}
+    for _, p in ipairs(spots(text, pieces, hexColour)) do
+        local word = text:sub(p[1], p[2])
+        table.insert(out, {p[1], p[2], p[3], details.statuses[word] and tipOf("s", word) or nil})
+    end
+    local known = spots(text, terms, function(name) return type((details.terms or {})[name]) == "string" and name or nil end)
+    for i = 1, math.min(n, #known) do
+        local s, e, tip, on = known[i][1], known[i][2], tipOf("w", known[i][3]), nil
+        for _, p in ipairs(out) do if s <= p[2] and e >= p[1] then on = p break end end
+        if not on then table.insert(out, {s, e, TERM_INK, tip})
+        elseif not on[4] and s >= on[1] and e <= on[2] then on[4] = tip end
+    end
+    table.sort(out, function(a, b) return a[1] < b[1] end)
+    return out
+end
+
+-- the ability as painted and withBadges draw it, in runs {text, colour, bold, tip, n}: a hover (abilitySpots' tips; a
+-- timing tag; a type word, in its type's colour) its tip (tipOf) and occurrence n; and whether it has one
+local function abilityRuns(text, pieces, terms, termsN)
     local runs, at, occ, spans = {}, 1, 0, typeSpans(text)
     local function hover(t, c, bold, tip)
         occ = occ + 1
@@ -671,21 +702,10 @@ local function abilityRuns(text, pieces)
         end
         words(i, #t)
     end
-    for _, p in ipairs(type(pieces) == "table" and pieces or {}) do
-        local piece, c, s = type(p) == "table" and p[1], type(p) == "table" and hexColour(p[2]), nil
-        if type(piece) == "string" and piece ~= "" and c then
-            local from = at
-            for _ = 1, math.max(1, math.floor(tonumber(p[3]) or 1)) do
-                s = text:find(piece, from, true)
-                if not s then break end
-                from = s + 1
-            end
-        end
-        if s then
-            add(text:sub(at, s - 1), nil, nil, at)
-            add(piece, c, details.statuses[piece] and tipOf("s", piece) or nil, s)
-            at = s + #piece
-        end
+    for _, p in ipairs(abilitySpots(text, pieces, terms, termsN)) do
+        add(text:sub(at, p[1] - 1), nil, nil, at)
+        add(text:sub(p[1], p[2]), p[3], p[4], p[1])
+        at = p[2] + 1
     end
     add(text:sub(at), nil, nil, at)
     return runs, occ > 0
@@ -976,19 +996,22 @@ local function layout(color, k)
     local textW, card = sz.w - 44, open.card
     local perLine, lineH = math.floor(textW / (sz.f * 0.52)), math.ceil(sz.f * 1.32)
     -- an ability with a hover: its lines in the pools (plain lines; rows, the widest to the lines with most texts), below
-    -- the text before it, at Arial's line pitch; else (or when the pools are too few) all in one text
-    local runs, hasTip = abilityRuns(card.a or "", card.ac)
-    local laid = hasTip and abilityLines(runs, textW, sz.f)
-    local rowOf, rowsN = {}, 0
-    if laid then
-        local plainN, rows = 0, {}
+    -- the text before it, at Arial's line pitch; else (or when the pools are too few) all in one text. Too few for its
+    -- terms' hovers too: the last terms go without, one by one, never a status, tag or type
+    local laid, rowOf, rowsN
+    for termsN = type(card.w) == "table" and #card.w or 0, 0, -1 do
+        local runs, hasTip = abilityRuns(card.a or "", card.ac, card.w, termsN)
+        laid, rowOf, rowsN = hasTip and abilityLines(runs, textW, sz.f), {}, 0
+        if not laid then break end
+        local plainN, rows, fits = 0, {}, true
         for k, line in ipairs(laid) do
             if #line > 1 or (line[1] and #line[1].tips > 0) then table.insert(rows, k) else plainN = plainN + 1 end
         end
         table.sort(rows, function(a, b) return #laid[a] > #laid[b] or (#laid[a] == #laid[b] and a < b) end)
-        for i, k in ipairs(rows) do rowOf[k] = i end
+        for i, k in ipairs(rows) do rowOf[k] = i if #laid[k] > (ROW_SLOTS[i] or 0) then fits = false end end
         rowsN = #rows
-        if plainN > ABILITY_LINES or rowsN > #ROW_SLOTS then laid = nil end
+        if plainN > ABILITY_LINES or rowsN > #ROW_SLOTS then laid, fits = nil, false end
+        if fits then break end
     end
     local pageH
     if laid then

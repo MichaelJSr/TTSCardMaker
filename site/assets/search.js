@@ -20,7 +20,9 @@
 //   subtype==infliction                                     any one item type (Salt: heal, infliction; as the bot)
 //   created>=2025  created==2023-10  created<2021-06-01                   dates at the precision given (as the bot)
 //   has:alias  flag:hand  flag:bars  flag:name  flag:any
+//   immune:poison  immune:any                               stops that debuff: by type or by its ability (immune.js)
 import { flagged, hasFlag } from "./flags.js";
+import { immuneTest } from "./immune.js";
 import { norm } from "./text.js";
 import { itemTypes } from "./grid.js";
 
@@ -229,7 +231,9 @@ export function compile(query, cards = null, fall = true) {
   const lower = q.toLowerCase();
   if (FLAGS[lower]) return FLAGS[lower];
 
-  let m = lower.match(/^(\w+)\s*(<=|>=|==?|<|>)\s*(\d{4}(?:-\d{2}){0,2})$/);   // a lone = reads as ==
+  let m = lower.match(/^immune:\s*(\S.*)$/);
+  if (m) return immuneTest(m[1]);
+  m = lower.match(/^(\w+)\s*(<=|>=|==?|<|>)\s*(\d{4}(?:-\d{2}){0,2})$/);   // a lone = reads as ==
   if (m && DATE[m[1]]) {                                  // created>2023: after 2023; created==2023-10: in October 2023
     const get = DATE[m[1]], v = m[3], op = OPS[m[2]] || OPS["=="];
     return c => {                                         // "before 2020" (no day): only a < or <= it surely meets
@@ -360,5 +364,6 @@ export const SEARCH_HELP = [
   ["series==mario & subseries~door", "Series and subseries (series== and series~ find a subseries too)"],
   ["created>=2025 · created==2023-10", "Creation date (first Discord post or upload)"],
   ["has:alias", "Cards with aliases"],
+  ["immune:poison · immune:any", "Immune to a debuff by type or ability, or gives that immunity"],
   ["flag:hand · flag:bars · flag:name · flag:any", "Cards that need handling"],
 ];

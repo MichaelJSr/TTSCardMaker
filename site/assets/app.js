@@ -13,6 +13,7 @@ import * as CF from "./myfilters.js";
 import { KIND_LABEL, FIELD_LABEL, PSD_TIP, pendingList, stars, isDesc, AUX_KINDS, unusedTip } from "./grid.js";
 import { artHtml } from "./art.js";
 import { CARD_FLAGS, flagged, flagsHtml, hasFlag } from "./flags.js";
+import { setImmunities } from "./immune.js";
 import { statusNames, anchorInks, wordColors } from "./textcolor.js";
 
 // pin <base> so share URLs (c/<id>/, d/) in the address bar don't move asset paths
@@ -103,7 +104,7 @@ const psdBadges = c => [
   c.moved ? `<span class="fact" data-tip="A stars edit moved the card into its stars folder">moved to ${esc(c.moved.replace(/\/$/, "").split("/").pop())}</span>` : "",
 ].join("");
 /** card text (an ability, a note) as the site draws it: icons, badges, links and the palette's words (textcolor.js wordColors) */
-const cardText = t => S.renderer.render(t, { colors: wordColors(t, S.palette) });
+const cardText = (t, terms = true) => S.renderer.render(t, { colors: wordColors(t, S.palette), terms });
 // beside PSD chips and parser notes: opens the card with Details open
 const detailsLink = c => (c.details ? `<a class="fact details-link" href="#/card/${c.id}?details" data-tip="Open the card with its PSD details">Details</a>` : "");   // a plain link: Ctrl-click opens a tab
 const psdChips = c => { const b = psdBadges(c); return b && b + detailsLink(c); };
@@ -229,6 +230,8 @@ const loadDecks = () => (decksP ||= Promise.all([getJson("decks.json").catch(e =
 }).catch(e => { decksP = null; if (!decks) throw e; S.decksData = { generated: "", decks: [], private: [], error: failText("the published decks", e) }; }));
 // the deck builder's card picker (pick.js): asked for when the deck builder draws
 let pickP = null, Pick = null;
+let termsP = null, Tp = null;
+const loadTerms = () => (termsP ||= Promise.all([loadBook(), (early("termspage.js"), import("./termspage.js"))]).then(([, m]) => { Tp = m; }).catch(e => { termsP = null; throw e; }));
 const loadPick = () => (pickP ||= (early("pick.js"), import("./pick.js")).then(m => { Pick = m; }).catch(e => { pickP = null; throw e; }));
 // the Details dropdown on a card page: data/details/<id>.json, fetched on first open and kept for the session
 const detailsP = new Map();
@@ -302,6 +305,7 @@ function derive(boot = false) {
   S.rev++;
   for (const c of S.all) { c.parsed = c.parsed !== false; delete c._banned; delete c._unused; delete c._unusedBy; delete c._hay; delete c._sq; }   // _hay, _sq: search.js haystack, made again from edited text
   S.cards = S.all.filter(c => !c.hidden || S.showHidden);
+  setImmunities(S.cards, S.morgue);
   // stats can pass 10 (Sonic's speed is 20)
   S.statMax = Object.fromEntries(["hp", "def", "atk", "spd"].map(k => [k, Math.max(10, ...S.cards.map(c => c[k] ?? 0))]));
   S.banned = new Map();
@@ -311,7 +315,8 @@ function derive(boot = false) {
     const c = S.byId.get(e.id); if (c) c._banned = e.reason || "banned";
   }
   for (const c of S.all) if (c.dup && S.banned.has(c.dup) && !S.banned.has(c.id)) { S.banned.set(c.id, S.banned.get(c.dup)); c._banned = S.banned.get(c.dup); }   // a duplicate picture: its card's ban
-  S.renderer = makeRenderer({ cards: S.cards, icons: S.icons, variants: S.data.iconVariants });
+  S.terms ||= S.data.terms || {};                        // with the batch's: edit.js preview
+  S.renderer = makeRenderer({ cards: S.cards, icons: S.icons, variants: S.data.iconVariants, terms: S.terms });
   S.mentions = new Map(); S.mentionedBy = new Map();
   const built = boot && !S.showHidden && S.data.mentions?.length === S.all.length && S.data.mentions;   // build_site mention_lists
   const at = built && new Map(S.all.map((c, i) => [c, i]));
@@ -368,7 +373,8 @@ const withEditor = fn => loadEditor(true).then(fn, () => {});
 // signed out, nothing kept (no editor at boot): Sign in and Edit show the sign-in form at once from its own chunk
 // (signin.js) while the editor loads behind it; edit.js openHub then takes the form over as typed. Until then the mode
 // buttons work here; a submit or Forgot password waits for the editor ("Loading…"; a failed load says so there).
-const SIGNIN_NOTE = { "edit-hub": () => "", "edit-card": el => { const c = S.byId.get(el?.dataset?.id || currentCard()); return c ? `Sign in to edit ${c.name}.` : null; } };
+const SIGNIN_NOTE = { "edit-hub": () => "", "edit-card": el => { const c = S.byId.get(el?.dataset?.id || currentCard()); return c ? `Sign in to edit ${c.name}.` : null; },
+  "term-edit": el => (el?.dataset?.term ? `Sign in to edit ${el.dataset.term}.` : "Sign in to add a term.") };
 let signinP = null, signin = null;                       // signin: the press waiting for the editor {name, el, dlg, held, on}
 const isUp = d => !!d?.isConnected && !modal.hidden;
 function signInFirst(name, el) {
@@ -423,6 +429,7 @@ function startEditor(M) {
     formOpened: x => previews.mountForm(x),                  // the Edit dialog's image previews
     previewCount: () => previews?.finished() ?? 0, trashPreviews: () => previews?.trashAll() ?? 0,   // the hub's Trash all previews
     loadDetails: c => loadDetails(c),                        // the parts editor's boxes (details/<id>.json)
+    loadTerms: () => loadTerms(), book: () => ({ chapters: S.book.chapters, RB }),   // the term form's rulebook sections
     setParams: u => setParams(u),                            // Rename everywhere: a filter on the old name follows it
   });
   editor = ed;
@@ -536,9 +543,9 @@ function renderView(r, hash) {
   S.renderedHash = hash; S.listHash = hash;
   if (r.name !== "cards") { S.selected.clear(); S.selecting = false; if (srStatus) srStatus.textContent = ""; }   // a count again later: spoken again
   if (!(r.name === "u" && r.edit)) editor.leave();
-  markTab({ compare: "cards", u: "users", decks: "deck" }[r.name] || r.name);
+  markTab({ compare: "cards", u: "users", decks: "deck", terms: "rules" }[r.name] || r.name);
   if (r.name !== "cards" && qInput.value && document.activeElement !== qInput) qInput.value = "";
-  const views = { cards: renderCards, rules: renderRules, deck: renderDeck, stats: renderStatsView, changes: renderChanges, compare: renderCompare, users: renderUsers, u: renderUser, decks: renderDecks };
+  const views = { cards: renderCards, rules: renderRules, deck: renderDeck, stats: renderStatsView, changes: renderChanges, compare: renderCompare, users: renderUsers, u: renderUser, decks: renderDecks, terms: renderTerms };
   if (S.toTop) { S.toTop = false; scrollTo(0, 0); }       // before the view draws: it draws for the top
   (views[r.name] || renderCards)(r);
   setTitle(r); tint();
@@ -561,7 +568,7 @@ const markTab = tab => {
 };
 function pageName(r) {
   const titles = { cards: "Cards", rules: "Rulebook", deck: "Deck builder", stats: "Stats", changes: "Changes", compare: "Compare", users: "People", u: r.edit ? "Edit profile" : r.arg || "People",
-    decks: r.arg ? S.deckTitle || "Deck" : "Published decks" };
+    decks: r.arg ? S.deckTitle || "Deck" : "Published decks", terms: "Terms" };
   return titles[r.name] || "Cards";
 }
 const titleOf = r => `${pageName(r)} · Impossibility Simulator`;
@@ -619,6 +626,7 @@ function filterCards(p, { facets = true } = {}) {
   if (series) list = list.filter(c => c.series === series);
   if (subseries) list = list.filter(c => c.subseries === subseries);
   if (author) list = list.filter(c => c.author === author);
+  for (const d of csv(p, "immune")) list = list.filter(c => G.X_TESTS.immune(c, d));   // all of them
   for (const k of ["hp", "def", "atk", "spd"]) { const r = rangeOf(p, k); if (r) list = list.filter(c => (c.creatures?.length ? c.creatures : [c]).some(x => x[k] != null && x[k] >= r[0] && x[k] <= r[1])); }   // any creature
   const flagFns = { alias: c => !!(c.aliases && c.aliases.length),
     dup: c => !!(c.dup || c.dups), unused: c => !!c._unused, edited: c => !!(webEdited(c) || c._staged || c._sent), unpublished: c => !!c._staged,
@@ -647,6 +655,7 @@ const LINKED = [
   ["fresh", v => `Text from ${v}`, v => c => !!St && St.insights.freshYear(c) === v],
   ["bal", v => `${v === "top" ? "Top" : "Bottom"} 10% for its star level`, v => c => !!S.analytics && Bal.flagged(S.analytics, c, v)],
   ["cohort", v => (v === "any" ? "With all four stats" : Bal ? `${cap(Bal.cohortName(v))} with all four stats` : v), v => c => !!S.analytics && Bal.inCohort(S.analytics, c, v)],
+  ["term", v => `Printing “${v}”`, v => c => S.renderer.termsIn(c.ability).has(v)],                 // the Terms page's counts
   ["nodup", () => "Duplicates hidden", () => c => !c.dup],        // Stats counts a duplicate once
 ];
 const needsAnalytics = p => ["bal", "cohort", "month", "change"].some(k => p.get(k));
@@ -693,7 +702,7 @@ function chipList(key, options, selected, counts, xs = [], removes = null, del =
 // the Font chips: chipList's, each with a ✕ that forgets it (a click turns it off and on, like Kind)
 const fontChips = (sel, counts, xs, removes, room) => chipList("font", S.fontKept.map(f => [f, f]), sel, counts, xs, removes,
   v => `<button type="button" class="ghost font-del" data-action="font-forget" data-value="${esc(v)}" title="Remove this font" aria-label="Remove the font ${esc(v)}">✕</button>`, room);
-const XABLE = new Set(["kind", "stars", "sub", "types", "flags", "missing", "cf", "font"]);   // a right-click (long press) excludes
+const XABLE = new Set(["kind", "stars", "sub", "types", "flags", "missing", "cf", "font", "immune"]);   // a right-click (long press) excludes
 const NOT_KEYS = ["series", "subseries", "author"];                              // a select with a ≠ toggle
 /** a sidebar control a right-click or long press on `t` excludes with, or null */
 const xTarget = t => { const el = t?.closest?.('[data-action="toggle-param"]') || t?.closest?.("label.check")?.querySelector('[data-action="toggle-param"]');
@@ -722,6 +731,8 @@ function renderCards(r) {
   const needsOf = c => HANDLING.map(([k]) => k).filter(k => (k === "flagged" ? flagged(c) : hasFlag(c, k)));
   const needSeen = count(base, needsOf), needCounts = count(others(), needsOf);
   const needOpts = HANDLING.filter(([k]) => needSeen.get(k) || csv(p, "flags").includes(k) || xs("flags").includes(k));
+  const immSeen = count(base, c => [...(c._immune || [])]), immCounts = count(others(), c => [...(c._immune || [])]);   // the Immune to filter
+  const immOn = [...csv(p, "immune"), ...xs("immune")], immOpts = [...immSeen.keys()].filter(d => !immOn.includes(d)).sort();
   const miss = csv(p, "missing"), xmiss = xs("missing"), missCounts = new Map(G.MISSING.map(([k, , , test]) => [k, list.filter(test).length]));   // what ticking it would show
   const series = [...new Set(S.cards.map(c => c.series).filter(Boolean))].sort((a, b) => a.localeCompare(b));
   const pickOf = k => p.get(k) || p.get(`x${k}`) || "";                        // the select shows an excluded value too
@@ -758,13 +769,14 @@ function renderCards(r) {
   if (p.get("series")) active.push(["series", p.get("series")]);
   if (p.get("subseries")) active.push(["subseries", p.get("subseries")]);
   if (p.get("author")) active.push(["author", `by ${p.get("author")}`]);
+  for (const d of csv(p, "immune")) active.push(["immune", `Immune to ${d}`, d]);
   for (const v of fontIn) active.push(["font", v, v]);
   for (const v of fontOut) active.push(["xfont", `not ${v}`, v, true]);
   for (const k of ["hp", "def", "atk", "spd"]) if (p.get(k)) active.push([k, `${k.toUpperCase()} ${p.get(k)}`]);
   for (const f of csv(p, "flags")) { const l = flagName(f); if (l) active.push(["flags", l, f]); }   // an old flag: ignored
   for (const [k, l] of G.MISSING) if (miss.includes(k)) active.push(["missing", l, k]);
   const xLabel = { kind: k => (KINDS.find(x => x[0] === k) || [k, KIND_PLURAL[k] || k])[1], stars: s => `${s}★`, sub: cap, types: t => t.replace(/_/g, " "),
-    flags: flagName, missing: k => G.MISSING.find(x => x[0] === k)?.[1], series: v => v, subseries: v => v, author: v => `by ${v}` };
+    flags: flagName, missing: k => G.MISSING.find(x => x[0] === k)?.[1], series: v => v, subseries: v => v, author: v => `by ${v}`, immune: d => `immune to ${d}` };
   for (const k of G.X_KEYS) for (const v of xs(k)) { const l = xLabel[k](v); if (l) active.push([`x${k}`, `not ${l}`, G.ONE.has(k) ? undefined : v, true]); }   // an old flag: ignored
   if (p.get("month")) active.push(["month", `Changed ${Bal ? Bal.monthName(p.get("month")) : p.get("month")}`]);
   if (p.get("change")) active.push(["change", Bal?.CHANGE_LABEL[p.get("change")] || p.get("change")]);
@@ -792,6 +804,8 @@ function renderCards(r) {
       ${subseries.length || pickOf("subseries") ? `<h3>Subseries</h3>${notSel("subseries", `<select data-action="select-param" data-key="subseries" aria-label="Subseries"><option value="">All subseries</option>${subPicked ? `<option selected>${esc(pickOf("subseries"))}</option>` : ""}${subseries.map(s => `<option${s === pickOf("subseries") ? " selected" : ""}>${esc(s)}</option>`).join("")}</select>`)}` : ""}
       <h3>Stats</h3>${["hp", "def", "atk", "spd"].map(k => `<div class="range-row"><span class="muted">${k.toUpperCase()}</span>${rangeSel(k, 0)}${rangeSel(k, 1)}</div>`).join("")}
       <h3>Author</h3>${notSel("author", `<select data-action="select-param" data-key="author" aria-label="Author"><option value="">Anyone</option>${authors.map(a => `<option${a === pickOf("author") ? " selected" : ""}>${esc(a)}</option>`).join("")}</select>`)}
+      ${immOpts.length || immOn.length ? `<h3>Immune to</h3><select data-action="add-param" data-key="immune" aria-label="Immune to a debuff" title="Immune by type or ability, or gives that immunity"><option value="">Pick a debuff…</option>${immOpts.map(d => `<option value="${esc(d)}">${esc(d)} (${immCounts.get(d) || 0})</option>`).join("")}</select>
+        ${immOn.length ? chipList("immune", immOn.map(d => [d, d]), csv(p, "immune"), immCounts, xs("immune"), removes, null, immSeen) : ""}` : ""}
       <h3>Font</h3><input type="text" class="font-box" data-suggest="font" autocomplete="off" spellcheck="false" placeholder="Type a font…" title="Cards using any picked font" aria-label="Font: cards using any picked font">
       ${S.fontKept.length ? `${fontChips(fontIn, fontCounts, fontOut, fontRemoves, fontSeen)}${fontIn.length > 1 ? `<p class="muted font-any">Cards with any of them.</p>` : ""}` : ""}
       <h3>Flags</h3>${FLAGS.filter(([f]) => !EDIT_FLAGS.has(f) || editing() || csv(p, "flags").includes(f) || xs("flags").includes(f))
@@ -1506,7 +1520,7 @@ const bookFile = f => (S.book.images[f] || S.book.sent?.images?.includes(f) ? f
 function bookCtx(extra = {}) {
   const imgs = S.book.images, sent = S.book.sent;
   return {
-    render: t => S.renderer.render(t, { links: false }), icon: t => S.renderer.icon(t), card: cardByName, cardImg: c => img(c, 360),
+    render: t => S.renderer.render(t, { links: false, terms: !!extra.terms }), icon: t => S.renderer.icon(t), card: cardByName, cardImg: c => img(c, 360),
     imgUrl: f => { const k = bookFile(f); return imgs[k] ? `${RB.IMG_DIR}${encodeURIComponent(k)}?v=${imgs[k][2]}`
       : sent?.images?.includes(k) ? `https://raw.githubusercontent.com/${S.data.repo}/${sent.sha}/site/rulebook/img/${encodeURIComponent(k)}` : RB.IMG_DIR + encodeURIComponent(k); },
     size: f => imgs[bookFile(f)]?.slice(0, 2) || null, shape: f => imgs[bookFile(f)]?.[3] || null, chapters: S.book.chapters, ...extra,
@@ -1515,7 +1529,7 @@ function bookCtx(extra = {}) {
 // a chapter's HTML in the book view, kept while what it draws from is the same (a search draws the book on each key)
 const chapterMemo = new WeakMap();
 function chapterHtml(c, ctx) {
-  const key = [ctx.chapters, ctx.editable, S.renderer, S.book.sent, S.book.images], had = chapterMemo.get(c);
+  const key = [ctx.chapters, ctx.editable, ctx.terms, S.renderer, S.book.sent, S.book.images], had = chapterMemo.get(c);
   if (had?.key.every((v, i) => v === key[i])) return had.html;
   const html = RB.chapterHtml(c, ctx);
   chapterMemo.set(c, { key, html });
@@ -1542,7 +1556,7 @@ function renderRules(r) {
   const a = !x && !d && typed && bookAbbr(typed, chapters);   // "os": as a word, not in "most"
   const q = d ? (d.found ? [d.row, d.rest] : d.row) : !x ? a || typed : x.printed ? [x.tag.toLowerCase(), x.row] : x.row;   // "(1gcd)": it or (XGCD); "(2pg)": (XPG)
   if (document.activeElement !== qInput) qInput.value = "";
-  const hit = q && bookRe(q), ctx = bookCtx({ editable: editing() }), shown = q ? chapters.filter(c => bookHit(hit, c.text)) : chapters;
+  const hit = q && bookRe(q), ctx = bookCtx({ editable: editing(), terms: !q }), shown = q ? chapters.filter(c => bookHit(hit, c.text)) : chapters;
   const banned = S.data.banlist, can = editing(), top = scrollY === 0 && !S.restoring;   // before the view goes (see renderCards)
   const bans = !q || banHit(q, hit, banned), label = c => `${Number(c.num) ? `${Number(c.num)}. ` : ""}${esc(c.title)}`;   // the ban list: in the results too
   const found = [shown.length || !bans ? `${shown.length} chapter${shown.length === 1 ? "" : "s"}` : "", q && bans ? "the Constructed ban list" : ""].filter(Boolean).join(" and ");
@@ -1552,6 +1566,7 @@ function renderRules(r) {
     <nav class="toc" aria-label="Rulebook chapters"><input type="search" id="rules-q" placeholder="Search the rulebook…" value="${esc(r.params.get("q") || "")}" style="width:100%;margin-bottom:8px;padding:7px 10px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface)">
       ${chapters.map(c => `<a href="#/rules/${c.id}" data-scroll="${c.id}" data-toc="${c.id}">${label(c)}</a><div data-subs="${c.id}" hidden>${RB.sectionsOf(c).map(x => `<a class="sub" href="#/rules/${c.id}/${x.anchor.slice(c.id.length + 2)}" data-scroll="${x.anchor}">${esc(x.title)}</a>`).join("")}</div>`).join("")}
       <a href="#/rules" data-scroll="banlist" data-toc="banlist">Constructed ban list</a>
+      <a href="#/terms">Terms index</a>
       <div class="toc-tools"><a class="ghost" href="${esc(pdfUrl())}" target="_blank" rel="noopener" title="The rulebook as a PDF (the Tabletop Simulator save's)">PDF</a><a class="ghost" href="#/rules/print" title="The PDF's pages, as the next save update prints them">TTS pages</a><a class="ghost" href="game.txt" target="_blank" rel="noopener" title="Every card and rulebook chapter as one text file">game.txt</a>
         ${appReadOnly() ? "" : `<button type="button" class="ghost" data-action="rb-new" title="${can ? "Write a new chapter" : "Sign in to write a chapter"}">New chapter</button>`}</div></nav>
     <div class="rb rb-book">
@@ -1602,6 +1617,22 @@ function renderRules(r) {
   rulesAt = location.hash;
   const input = $("#rules-q");
   searchBox(input, debounce(() => { setParams({ q: input.value }); const i2 = $("#rules-q"); i2.focus(); i2.setSelectionRange(i2.value.length, i2.value.length); }, 200));
+}
+// ---- the terms index (#/terms, terms.js, termspage.js) ----
+function renderTerms(r) {
+  if (!Tp) {
+    view.innerHTML = `<div class="loading">Loading the terms…</div>`;
+    whenLoaded(loadTerms(), "the terms", () => { if (parseHash().name === "terms") renderTerms(parseHash()); });
+    return;
+  }
+  const counts = new Map(), box = $("#terms-q"), at = document.activeElement === box ? box.selectionStart : -1;
+  for (const c of S.cards) if (!c.dup) for (const t of S.renderer.termsIn(c.ability)) counts.set(t, (counts.get(t) || 0) + 1);
+  view.innerHTML = Tp.pageHtml({ terms: S.terms, staged: editor.stagedTerms?.() || new Set(), counts, tags: S.data.tagMeanings || {}, q: r.params.get("q") || "", kind: r.params.get("kind") || "",
+    cards: S.cards.filter(c => (c.type === "buff" || c.type === "debuff") && !c.dup), chapters: S.book.chapters, render: cardText, can: editing(), readOnly: appReadOnly() });
+  const input = $("#terms-q");
+  if (at >= 0) { input.focus(); input.setSelectionRange(at, at); }
+  searchBox(input, debounce(() => setParams({ q: input.value }), 150));
+  if (r.arg && !S.restoring) document.getElementById(Tp.anchorOf(r.arg))?.scrollIntoView({ block: "center" });   // #/terms/Overkill
 }
 // a deep link's place, again once the book's web fonts are in (they swap in later and move it); not once the reader moves
 function settleAt(el) {
@@ -2386,6 +2417,7 @@ function banList(text) {
 const showMode = (box, m) => { for (const v of $$("[data-show]", box)) v.hidden = v.dataset.show !== m; };
 const actions = {
   "rb-edit": el => openBookEditor(el.dataset.id, el.dataset.line != null ? +el.dataset.line : null),
+  "terms-kind": el => setParams({ kind: el.dataset.value }),
   "rb-new": () => openBookEditor(""),
   "rb-history": el => RB.openHistory({ repo: S.data.repo, branch: S.data.branch, path: el.dataset.path, title: el.dataset.title, modal,
     closeModal, dateText: bookDate, revert: bookRevert(el.dataset.path, el.dataset.title) }),
@@ -2417,6 +2449,7 @@ const actions = {
   "toggle-param": (el, exclude = false) => { const p = parseHash().params, k = el.dataset.key, cur = vals(p, k), v = el.dataset.value;
     if (!XABLE.has(k) || !el.closest(".browse .filters")) { setParams({ [k]: cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v] }); return; }
     const [inc, exc] = G.flip(cur, vals(p, `x${k}`), v, exclude); setParams({ [k]: inc, [`x${k}`]: exc }); },
+  "add-param": el => { const k = el.dataset.key, cur = csv(parseHash().params, k); if (el.value) setParams({ [k]: [...cur, el.value] }); },   // a select that adds to a list
   "select-param": el => { const k = el.dataset.key, o = el.selectedOptions?.[0]?.dataset || {};      // a sort: its direction (default unless the option says)
     const p = parseHash().params;
     if (NOT_KEYS.includes(k) && el.closest(".browse .filters") && !p.get(k) && (p.get(`x${k}`) || S.notPick.has(k))) {   // ≠ on: the pick is excluded
