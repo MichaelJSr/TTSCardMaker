@@ -255,7 +255,7 @@ export function inline(text, ctx) {
   }
   return out + plain(text.slice(last));
 }
-const stars = html => html.replace(/★+/g, s => `<span class="rb-stars">${s}</span>`);
+const stars = html => html.replace(/<[^>]*>|★+/g, s => (s[0] === "<" ? s : `<span class="rb-stars">${s}</span>`));   // never in a tag (a term's data-tip)
 
 // width=40 or 37.5 (per cent of the line) or width=6em; height=2em
 const sizeStyle = a => [a.width && `width:${/^\d+(\.\d+)?$/.test(a.width) ? `${a.width}%` : a.width}`, a.height && `height:${a.height}`].filter(Boolean).join(";").replace(/[^\w%.:;-]/g, "");

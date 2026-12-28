@@ -73,6 +73,7 @@ export function readForm(form) {
 /** Why {name, t} can't be a term ("" when it can). was: the edited term's old name; terms: the index; statuses: the status effects' names. */
 export function errorOf({ name, t }, { was = "", terms, statuses }) {
   if (!/[\p{L}\p{N}]/u.test(name)) return "Give the term a name";
+  if (name in {}) return `${name} can't be a term's name`;     // "constructor": an object's own word
   const words = [name, ...(t.also || [])], long = words.find(w => w.length > TERM_MAX);
   if (long) return `At most ${TERM_MAX} characters: ${long}`;
   if ((t.also || []).length > ALSO_MAX) return `At most ${ALSO_MAX} other spellings`;
@@ -90,10 +91,13 @@ export function errorOf({ name, t }, { was = "", terms, statuses }) {
 export const previewHtml = ({ name, t }, { chapters, RB }) => { const x = t.text || sectionText(t.see, chapters, RB);
   return x ? `<b>${esc(name || "…")}</b>: ${esc(plain(x)).replace(/\n/g, "<br>")}` : `<span class="muted">The hover's words show here.</span>`; };
 
-/** Terms.json with changes ({name: entry, or null: removed}), one term a line, A-Z; an unreadable file throws, never overwritten. */
-export function termsFile(text, changes) {
-  const data = text == null ? {} : JSON.parse(text), terms = { ...(data.terms || {}) };
-  for (const [name, t] of Object.entries(changes)) { if (t) terms[name] = Object.fromEntries(["text", "see", "also", "by"].filter(k => t[k]).map(k => [k, t[k]])); else delete terms[name]; }
+/** Terms.json with changes ({name: entry, or null: removed}), one term a line, A-Z; an unreadable file throws, never overwritten.
+ *  base: the terms the page was built with; clash(name, their entry): someone else changed that one since. */
+export function termsFile(text, changes, base = null, clash = null) {
+  const data = text == null ? {} : JSON.parse(text), terms = { ...(data.terms || {}) }, kept = t => JSON.stringify(["text", "see", "also"].map(k => t?.[k] ?? null));
+  for (const [name, t] of Object.entries(changes)) {
+    if (clash && kept(terms[name]) !== kept(base?.[name]) && kept(terms[name]) !== kept(t)) clash(name, terms[name]);
+    if (t) terms[name] = Object.fromEntries(["text", "see", "also", "by"].filter(k => t[k]).map(k => [k, t[k]])); else delete terms[name]; }
   const lines = Object.keys(terms).sort(byName).map(n => `    ${JSON.stringify(n)}: ${JSON.stringify(terms[n])}`);
   return `{\n  "about": ${JSON.stringify(ABOUT)},\n  "terms": {${lines.length ? `\n${lines.join(",\n")}\n  ` : ""}}\n}\n`;
 }

@@ -4686,9 +4686,16 @@ def tag_info(typed, table):
     return tag, base[0], own or base[1]
 
 
-def section_words(lines, i, stop=""):
-    """The words under a chapter's heading at line i, up to the next heading or page; stop: another pattern's line too."""
-    end = next((k for k in range(i + 1, len(lines)) if re.match(r"^#{1,3}\s|^=+\s*page\s*=+$" + stop, lines[k].strip(), re.I)), len(lines))
+def section_words(lines, i, own=False):
+    """The words under a chapter's heading at line i, up to the next heading or page; own: up to a rule or the end of the
+    fence it stands in too."""
+    end, depth = next((k for k in range(i + 1, len(lines)) if re.match(r"^#{1,3}\s|^=+\s*page\s*=+$", lines[k].strip(), re.I)), len(lines)), 0
+    for k in range(i + 1, end) if own else ():
+        fence = re.match(r"^:{3,}\s*(\w?)", lines[k].strip())
+        depth += (1 if fence[1] else -1) if fence else 0
+        if depth < 0 or not depth and re.match(r"^(?:-{3,}|\*{3,})$", lines[k].strip()):
+            end = k
+            break
     return re.sub(r"\n{2,}", "\n", rulebook_text("\n".join(lines[i + 1:end])).strip())
 
 
@@ -4743,7 +4750,7 @@ def book_section(chapters, see):
         lines = c["source"].split("\n") if c["id"] == cid and section else []
         for i, line in enumerate(lines):
             if (h := re.match(r"^#{2,3}\s+(.+)$", line.strip())) and slugify(rulebook_text(re.sub(r"\{[^{}]*\}|\[[^\[\]]*\](?![({])", "", h[1])).replace("'", "").replace("\u2019", "")) == section:
-                return clip_text(re.sub(r"\s*\(See:[^)]*\)", "", section_words(lines, i, r"|^(?:-{3,}|\*{3,})$")))
+                return clip_text(re.sub(r"\s*\(See:[^)]*\)", "", section_words(lines, i, own=True)))
     return ""
 
 
@@ -4794,15 +4801,16 @@ def term_spans(text, index):
     if not index:
         return []
     pattern, found, fold = index
-    hits = ((m, *found[fold(m[0])]) for m in pattern.finditer(text or ""))
-    return [(*m.span(), name) for m, name, caps in hits if not caps or caps == m[0]]
+    hits = ((m, found.get(fold(m[0]))) for m in pattern.finditer(text or ""))   # none: re.I matches a dotless i that lower() keeps
+    return [(*m.span(), t[0]) for m, t in hits if t and (not t[1] or t[1] == m[0])]
 
 
 def tts_terms(text, index, icons, links):
     """tts.json `w`: where Global.lua gives an ability's terms their hover, each term once, [piece, term] in order, a piece the nth find
     of its text after the last one when [piece, term, n] (as tts_words'). None in an icon's word, a timing tag or a card's
     name, as on the site."""
-    flat = re.sub(r"\[[^\[\]\n]{1,52}\]|" + TAG_IN_TEXT.pattern, lambda m: "\0" * len(m[0]), text or "")
+    drawn = lambda m: m[1] is None or tag_info(m[1], {})
+    flat = re.sub(r"\[[^\[\]\n]{1,52}\]|" + TAG_IN_TEXT.pattern, lambda m: "\0" * len(m[0]) if drawn(m) else m[0], text or "")
     spans = [s for s in term_spans(flat, index) if all(b <= s[0] or s[1] <= a for a, b, _ in links(text, spans=True))]
     at, pieces, after, told = [], [], 0, set()
     shown = game_words(text, icons, at) if spans else ""

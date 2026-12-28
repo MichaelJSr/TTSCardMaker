@@ -1669,12 +1669,12 @@ export function createEditor(app) {
     const decksOut = Object.fromEntries(Object.entries(stage.decks).map(([k, f]) => [k, f && { ...f, updated: at }]));
     for (const [key, f] of Object.entries(decksOut)) edits[`${F.decks}/${key}.json`] = t => (f ? decks.fileText(f) : t == null ? null : false);   // site/decks/<owner>/<slug>.json
     const termsOut = stage.terms;
-    if (Object.keys(termsOut).length) edits[F.terms] = t => terms.termsFile(t, termsOut);
+    if (Object.keys(termsOut).length) edits[F.terms] = t => terms.termsFile(t, termsOut, { ...S.data.terms, ...sentTerms() }, (n, theirs) => clashes.set(`term ${n}`, theirs?.text || theirs?.see || "(deleted)"));
     const names = ops.map(o => o.name);
     const what = [...names, ...Object.entries(termsOut).map(([n, t]) => `term ${n}${t ? "" : " removed"}`), ...(Object.keys(people).length ? ["people"] : []), ...(stage.admins ? ["admins"] : []), ...Object.keys(profiles).map(l => `${l}'s profile`),
       ...Object.entries(decksOut).map(([k, f]) => (f ? (f.private ? `private deck ${k}` : `deck ${f.name || k}`) : `deck ${k} removed`))];   // a private deck's name stays out of the public commit message
     const got = {}, sha = await commitFiles(edits, message || (what.length > 3 ? `Website edits: ${what.length} changes` : `Website edit: ${what.join(", ")}`), got);
-    if (sha && clashes.size) app.toast(`Someone else edited ${clashes.size === 1 ? "this box" : "these boxes"} meanwhile; yours replaced theirs: ${[...clashes].map(([w, t]) => `${w} (theirs: “${t.length > 40 ? `${t.slice(0, 38)}…` : t}”)`).join(" · ")}`);
+    if (sha && clashes.size) app.toast(`Someone else edited ${clashes.size === 1 ? "this" : "these"} meanwhile; yours replaced theirs: ${[...clashes].map(([w, t]) => `${w} (theirs: “${t.length > 40 ? `${t.slice(0, 38)}…` : t}”)`).join(" · ")}`);
     const sent = sentRecord() || {};
     if (sha) localStorage.setItem(K.sent, JSON.stringify({ at, committed: got.date, ops: [...sentOps(), ...ops], profiles: { ...sentProfiles(), ...profiles },
       decks: { ...sentDecks(), ...decksOut }, people: { ...sentPeople(), ...people }, terms: { ...sentTerms(), ...termsOut }, deckNames: { ...(sent.deckNames || {}), ...stage.deckNames } }));   // no commit: no rebuild to wait for (the site already has it)
@@ -1738,21 +1738,21 @@ export function createEditor(app) {
   }
 
   // ---- the terms index (termspage.js): one term's form, into the batch
-  const published = name => !!({ ...S.data.terms, ...sentTerms() })[name];
+  const published = name => { const all = { ...S.data.terms, ...sentTerms() }; return Object.hasOwn(all, name) && !!all[name]; };
   async function openTerm(name) {
     if (!me) { openHub(name ? `Sign in to edit ${name}.` : "Sign in to add a term.", () => openTerm(name)); return; }
     await app.loadTerms();
     const { chapters, RB } = app.book(), was = S.terms[name] || {};
     app.showDialog(terms.formHtml(name, { ...was, text: was.text ?? (was.see ? "" : was.x) }, { chapters, RB }));
     const form = document.getElementById("edit-form"), show = () => { document.getElementById("tf-error").textContent = ""; document.getElementById("tf-preview").innerHTML = terms.previewHtml(terms.readForm(form), { chapters, RB }); };
-    form.addEventListener("input", show); show();
+    form.addEventListener("input", () => { form.dataset.dirty = "1"; show(); }); show();
     form.addEventListener("submit", e => {
       e.preventDefault();
       const got = terms.readForm(form), error = terms.errorOf(got, { was: name, terms: S.terms, statuses: S.statuses });
       if (error) { document.getElementById("tf-error").textContent = error; return; }
       if (name && name !== got.name) { if (published(name)) stage.terms[name] = null; else delete stage.terms[name]; }   // renamed
       stage.terms[got.name] = { ...got.t, x: got.t.text || terms.sectionText(got.t.see, chapters, RB), by: was.by || me.login };
-      save(); app.closeModal(); app.toast(`${got.name} added to the batch: ${count()} unpublished`); app.rerender();
+      form.dataset.dirty = ""; save(); app.closeModal(); app.toast(`${got.name} added to the batch: ${count()} unpublished`); app.rerender();
     });
     document.getElementById(name ? "tf-text" : "tf-name").focus();
   }
