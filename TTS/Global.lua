@@ -1488,6 +1488,7 @@ local function headKeys(s)                             -- a heading as typed: as
 end
 local function listPages(color, query)
     local id, list, chars = color .. "_rb", {}, {}
+    if spaced((query or ""):lower()) == "(p)" then query = "perpetual" end   -- the tag alone: a lone p is in every page
     for i = 1, #(query or "") do                       -- "(" and ")" count as spaces: "(1CD)" finds the drawn 1CD
         local ch = query:sub(i, i)
         chars[i] = (ch == "(" or ch == ")") and " " or ch

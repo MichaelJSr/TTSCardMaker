@@ -1369,6 +1369,10 @@ def main():
         hits = [i for i, t in enumerate(low) if words and (all(x in text(x, t) for x in words) or headed(i))]
         named = lambda i: all(re.search(rf"(?<![a-z0-9]){re.escape(x)}", (pages[i].get("name") or "").lower()) for x in words)
         return sorted(hits, key=lambda i: (not named(i), not headed(i), not all(whole(x, text(x, low[i])) for x in words)))
+    w.call("rulebookSearch", red, " (P)")                    # the tag alone reads as its word, not a lone p
+    alone = [ui.text(f"Red_rb_g{i}") for i in range(1, slots + 1) if ui.on(f"Red_rb_g{i}")]
+    w.call("rulebookSearch", red, "perpetual")
+    check(alone == [ui.text(f"Red_rb_g{i}") for i in range(1, slots + 1) if ui.on(f"Red_rb_g{i}")], f"search '(P)': as 'perpetual' {alone[:2]}")
     for query in ("stall", "true damage", "(1CD)", "(1cd) 50%", "zzqqxx", "items", "Status Effects", "(OS)", "(Action)", "nme",
                   "nme shop", "(-1/1CD)", "(3CD)"):
         w.call("rulebookSearch", red, query)
