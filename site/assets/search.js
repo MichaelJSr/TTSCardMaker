@@ -4,8 +4,10 @@
 //   heal a machine    an icon as its word too: heal a [machine] (dark matter, darkmatter: [darkmatter]; the bot too)
 //   spongebob         text no card has: the (sub)series whose name has it as whole words (bySeries)
 //   defensive minion  text no card has, a type's name (letters and digits only: N.M.E.): that type's cards (byType)
+//   life steal        text no card has, a term of the terms index or a spelling: the cards printing it, lifesteal too;
+//                     unequips: the cards printing unequip (byTerm)
 //   damage            also finds DMG (defense DEF, speed SPD, health HP, star points SP, primary field PF,
-//                     counter damage CDMG; and back), as the bot; after a number attack ATK too (+1 attack)
+//                     secondary field SF, counter damage CDMG; and back), as the bot; after a number attack ATK too (+1 attack)
 //   on death          also finds its tag (OD); od, or another timing tag or SP, alone: as a word, not in "food" (the bot too)
 //   auto equip        also auto-equip (as the bot)
 //   "draw 2" 'draw 2' whole-word match ('draw 2' also a series or name, as draw 2)
@@ -25,6 +27,7 @@ import { flagged, hasFlag } from "./flags.js";
 import { immuneTest } from "./immune.js";
 import { norm } from "./text.js";
 import { itemTypes } from "./grid.js";
+import { termIndex, termNamed, termSpans } from "./terms.js";
 
 export const total = c => (c.hp ?? 0) + (c.def ?? 0) + (c.atk ?? 0) + (c.spd ?? 0);
 const hasStats = c => c.hp != null || c.def != null || c.atk != null || c.spd != null;
@@ -96,11 +99,12 @@ const kindValues = v => { const k = v.replace(/\./g, "").split(/\s+/).filter(Boo
   return KIND_NAMES.get(k) || (k.endsWith("s") && KIND_NAMES.get(k.slice(0, -1))) || [v]; };
 const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const SYNONYMS = { damage: "dmg", dmg: "damage", defense: "def", def: "defense", speed: "spd", spd: "speed", health: "hp", hp: "health",
-  "star points": "sp", sp: "star points", "primary field": "pf", pf: "primary field", "counter damage": "cdmg", cdmg: "counter damage" };
+  "star points": "sp", sp: "star points", "primary field": "pf", pf: "primary field", "secondary field": "sf", sf: "secondary field",
+  "counter damage": "cdmg", cdmg: "counter damage" };
 const TIMINGS = { "on your turn": "oyt", "at any time": "aat", "beginning of turn": "bot", "end of turn": "endt",
   "beginning of global turn": "bogt", "end of global turn": "endgt", "on first summon": "ofs", "on summon": "os",
   "on death": "od", "while on field": "wof", "perpetual": "(p)" };           // a timing's words also find its tag
-const SHORT = new Map([["sp", "star points"], ...Object.entries(TIMINGS).filter(([, tag]) => tag !== "(p)").map(([words, tag]) => [tag, words])]);   // typed alone: a word (os, not "cost")
+const SHORT = new Map([["sp", "star points"], ["sf", "secondary field"], ...Object.entries(TIMINGS).filter(([, tag]) => tag !== "(p)").map(([words, tag]) => [tag, words])]);   // typed alone: a word (os, not "cost")
 const AFTER_NUMBER = { attack: "atk", atk: "attack" };   // only after a number (+1 attack: +1 ATK); attack alone stays a word
 const SYNONYM_WORDS = new RegExp(`\\b(${[...Object.keys({ ...SYNONYMS, ...TIMINGS }).sort((a, b) => b.length - a.length),   // longest first
   ...Object.keys(AFTER_NUMBER).map(w => `(?<=[\\d%] )${w}`)].join("|")})\\b`);
@@ -197,18 +201,33 @@ function byType(q, cards) {
   pred.notes = [[q, [], [], [...new Set([...names].map(t => t.replace(/_/g, " ")))].sort()]];
   return pred;
 }
+let TERMS = {}, INDEX = null;
+/** the terms index byTerm reads (app.js derive: the editor's staged ones too) */
+export function setTerms(terms) { TERMS = terms || {}; INDEX = termIndex(TERMS); }
+/** A plain term no card's text has that is a term of the terms index or a spelling (termNamed: "life steal", "negating"): a
+ *  predicate for the cards that have it without its s ("unequips": unequip), else whose ability prints that term; its
+ *  note [term, [], [], [], what they print]; else null (the bot's _by_term) */
+function byTerm(q, cards) {
+  const name = termNamed(q, TERMS), one = /s$/i.test(q) && q.slice(0, -1);
+  if (!name) return null;
+  const hits = (found, printed) => { const hit = new Set(cards.filter(found));
+    return hit.size ? Object.assign(c => hit.has(c), { notes: [[q, [], [], [], printed]] }) : null; };
+  return (one && hits(compile(one, cards, false), `“${one}”`))
+    || hits(c => termSpans(c.ability, INDEX).some(s => s[2] === name), `the term ${name}`);
+}
 const notesOf = ps => ps.flatMap(p => p.notes || []);
-/** a fallback's note: No card's text has “x”: the series A and B; the type nme (types==nme) */
-export const seriesNote = ([q, ser, sub, kinds = []]) => { const and = xs => (xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+/** a fallback's note: No card's text has “x”: the series A and B; the type nme (types==nme); the cards
+ *  printing the term Life steal */
+export const seriesNote = ([q, ser, sub, kinds = [], printed = ""]) => { const and = xs => (xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
   const ts = kinds.map(t => `${t} (types==${t})`);
   return `No card's text has “${q}”: ${[ser.length && `the series ${and(ser)}`, sub.length && `the subseries ${and(sub)}`,
-    ts.length && `the type${ts.length > 1 ? "s" : ""} ${and(ts)}`].filter(Boolean).join(" and ")}`; };
+    ts.length && `the type${ts.length > 1 ? "s" : ""} ${and(ts)}`, printed && `the cards printing ${printed}`].filter(Boolean).join(" and ")}`; };
 /** whether q's & or | parts may fall back: not when q itself names one of the cards ("mario & luigi") */
 const partsFall = (q, cards) => !(cards && cards.some(named(q, () => false)));
 
 /** Compile a query into a predicate (card) => boolean, or null for an empty query. cards: the cards searched, so a
- *  plain term none of them has falls back to series' words, else a type's name (bySeries, byType; the notes say so);
- *  fall: false, never (the bot's by_series) */
+ *  plain term none of them has falls back to series' words, else a type's name, else a term's cards (bySeries, byType,
+ *  byTerm; the notes say so); fall: false, never (the bot's by_series) */
 export function compile(query, cards = null, fall = true) {
   const q = straight(query || "").replace(/\s+/g, " ").trim();   // a space finds a line break
   if (!q) return null;
@@ -271,7 +290,7 @@ export function compile(query, cards = null, fall = true) {
     || (SHORT.has(lower) && [c.name, ...(c.aliases || []), ...(c.was || [])].some(n => n.toLowerCase().includes(lower)));   // sp: Battle Spear
   const at = cards && typeNames(q, cards).size ? 1 : 0;   // a type's name: abilities as printed (else its type's cards)
   const plain = c => re.test(hays(c)[at]) || more(c);
-  return (cards && fall && !cards.some(plain) && (bySeries(q, cards) || byType(q, cards))) || plain;
+  return (cards && fall && !cards.some(plain) && (bySeries(q, cards) || byType(q, cards) || byTerm(q, cards))) || plain;
 }
 
 /** The cards whose name, an alias or an old name is the query (text.js norm: case, spaces and dots aside; quotes allowed). */
@@ -322,6 +341,8 @@ export function edits(a, b, cap) {
   }
   return Math.min(row[b.length], cap + 1);
 }
+/** respell's held for cards: whether one has the word as typed, a series' or type's too (byTerm's: another word) */
+export const holding = cards => w => { const f = compile(w, cards); return !!f && !f.notes?.some(n => n[4]) && cards.some(f); };
 /** text, lowercased, with each 4+ letter word that held(word) refuses swapped for the counted word one edit away (two at
  *  7+ letters), the most counted first, then A-Z; a field's name (hp>, has:) stays. null if none is. */
 export function respell(text, counts, held) {
@@ -349,8 +370,9 @@ export const SEARCH_HELP = [
   ["cant · nme", "Also can't, N.M.E.: a word typed without ' or . finds it printed with them"],
   ["spongebob · five nights", "A series by words of its name, when no card's text has them"],
   ["defensive minion · N.M.E.", "A type's cards by its name, when no card's text has it"],
+  ["life steal · negating", "The cards printing a term of the terms index, when no card's text has it as typed"],
   ["peircing", "Nothing found: did you mean piercing (a printed word a letter off)"],
-  ["damage · star points · +1 attack", "Damage/DMG, defense/DEF, speed/SPD, health/HP, star points/SP, primary field/PF, counter damage/CDMG find each other; after a number, attack/ATK too"],
+  ["damage · star points · +1 attack", "Damage/DMG, defense/DEF, speed/SPD, health/HP, star points/SP, primary field/PF, secondary field/SF, counter damage/CDMG find each other; after a number, attack/ATK too"],
   ['"heal 2"', "Whole words only"],
   ["'heal 2'", "Whole words, and a series' or name's cards"],
   ["!die", "Exclude (any term)"],

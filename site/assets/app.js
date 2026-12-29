@@ -1,4 +1,4 @@
-import { compile, suggest, total, exactOf, exactFirst, SEARCH_HELP, straight, loose, seriesNote, iconReadings, haystack, respell, spellCounts } from "./search.js";
+import { compile, suggest, total, exactOf, exactFirst, SEARCH_HELP, straight, loose, seriesNote, setTerms, iconReadings, haystack, respell, spellCounts, holding } from "./search.js";
 import { esc, norm, dateFmt, makeRenderer, diffWords, legendHtml, hasBadges, hasCosts, commitAfter, noted, setTagMeanings, setHeavy } from "./text.js";
 import * as D from "./deck.js";
 import * as details from "./details.js";
@@ -317,6 +317,7 @@ function derive(boot = false) {
   }
   for (const c of S.all) if (c.dup && S.banned.has(c.dup) && !S.banned.has(c.id)) { S.banned.set(c.id, S.banned.get(c.dup)); c._banned = S.banned.get(c.dup); }   // a duplicate picture: its card's ban
   S.terms ||= S.data.terms || {};                        // with the batch's: edit.js preview
+  setTerms(S.terms);
   S.renderer = makeRenderer({ cards: S.cards, icons: S.icons, variants: S.data.iconVariants, terms: S.terms });
   S.mentions = new Map(); S.mentionedBy = new Map();
   const built = boot && !S.showHidden && S.data.mentions?.length === S.all.length && S.data.mentions;   // build_site mention_lists
@@ -678,7 +679,7 @@ const spellOf = new WeakMap();
 function respelled(p) {
   const from = p.get("morgue") ? S.morgue : S.cards;
   if (!spellOf.has(from)) spellOf.set(from, spellCounts(from.filter(c => !c.dup).map(haystack)));
-  const q = respell(straight(p.get("q") || ""), spellOf.get(from), w => { const f = compile(w, from); return !!f && from.some(f); });
+  const q = respell(straight(p.get("q") || ""), spellOf.get(from), holding(from));
   const to = new URLSearchParams(p);
   if (q) to.set("q", q);
   const n = q ? filterCards(to).length : 0;
