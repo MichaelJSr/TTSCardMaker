@@ -258,8 +258,8 @@ export const tagHtml = (typed, tip = true) => badgeHtml(typed, tip, ringHtml(typ
 // side-bearing - its first's left) / 2, Roboto Black units at 540/1456 of the 950-unit pill (1.45em); style.css .badge
 // and .badge.ringed take --ink. LSB, RSB: the characters badge labels start and end with, as badges set them
 // (badge_web_font.py prints them).
-const LSB = {"0":86,"1":100,"2":60,"3":48,"4":59,"5":81,"6":84,"7":52,"8":85,"9":80,"A":-4,"B":111,"E":111,"F":111,"O":70,"W":22,"X":70,"Y":-4,"\u2212":135};
-const RSB = {"D":71,"F":35,"G":94,"S":70,"T":38,"U":109,"l":112,"n":92,"r":21,"s":62};
+const LSB = {"0":86,"1":100,"2":60,"3":48,"4":59,"5":81,"6":84,"7":52,"8":85,"9":80,"A":-4,"B":111,"E":111,"F":111,"O":70,"P":111,"W":22,"X":70,"Y":-4,"\u2212":135};
+const RSB = {"D":71,"F":35,"G":94,"P":78,"S":70,"T":38,"U":109,"l":112,"n":92,"r":21,"s":62};
 const INK_EM = 540 / 1456 * 1.45 / 950;
 const inkShift = label => `${(((RSB[label.at(-1)] ?? 0) - (LSB[label[0]] ?? 0)) / 2 * INK_EM).toFixed(4)}em`;
 

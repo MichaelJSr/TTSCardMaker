@@ -19,7 +19,7 @@ from build_stoogedings import LABEL_FONT, LABEL_METRICS, REPO, _merged, _svg_d, 
 
 OUT = os.path.join(REPO, "site/rulebook/fonts/roboto-black.woff2")
 CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz +-./−"
-FIRSTS, LASTS = "0123456789ABEFOWXY−", "DFGSTUlnrs"   # badge labels' first and last characters (timing tags, own costs)
+FIRSTS, LASTS = "0123456789ABEFOPWXY−", "DFGPSTUlnrs"   # badge labels' first and last characters (timing tags, own costs)
 VMETRICS = (1960, 440)     # ascent, descent: its capitals centred in style.css .badge's line (measured, Chrome, 64 px)
 
 
