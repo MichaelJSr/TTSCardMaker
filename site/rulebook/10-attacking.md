@@ -6,7 +6,7 @@
 - Attacks can only hit the PRIMARY FIELD by default. (See: [FIELDS](#/rules/the-field))
 - Damage from abilities and item effects cannot trigger counter damage as retaliation. Attacks from abilities cannot trigger counter items.
 - On-hit effect (on attack effect): anything a card says its attack does besides damage, such as inflicting a status effect or stealing.
-- Hitting everything, or all enemies, targets each of them, so it misses a creature that cannot be targeted.
+- If a creature cannot be targeted, then you are not able to declare that creature as a target for anything that requires targeting a creature. It can still be hit by something that hits everything or all enemies. (Ex: [[Shooting Star]])
 
 ## COMBO DAMAGE
 If an attacking creature has TWICE THE SPEED VALUE of the creature being attacked, then the final damage is multiplied by 1.5. If an attacking creature has TRIPLE THE SPEED VALUE, then the final damage is doubled.
