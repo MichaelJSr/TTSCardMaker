@@ -1490,7 +1490,7 @@ def main():
           f"a word no card's name, kind, type, tag or series holds: the cards whose ability holds it ({q!r}: {title!r}); "
           f"'burn', in names: those only {burn}")
     seen, line = {}, lambda c: ability(c).replace("\n", " ")
-    for q, holds in (("pf", lambda c: "pf" in line(c)), ("life steal", lambda c: "lifesteal" in line(c)), ("max hp", lambda c: "max hp" in line(c)),
+    for q, holds in (("pf", lambda c: "pf" in line(c)), ("life steal", lambda c: "lifesteal" in line(c)), ("max hp", lambda c: "max hp" in line(c) or any(t[1] == "Max HP" for t in c.get("w") or [])),
                      ("inflict burning", lambda c: all(x in told(c) + line(c) for x in ("inflict", "burning")))):
         w.call("finderSearch", red, q)
         title, rows = finder_rows()
