@@ -1914,7 +1914,7 @@ export async function draw(canvas, { card, src, rec, edit, psd, icons, getFonts,
   const looks = mine && kc && Array.isArray(plate.letters) ? plate.letters : [], lookImg = looks.length ? await loadImage(plate.img) : null;
   if (stale()) return null;
   for (const job of jobs) {
-    const imgs = await iconImages(job.text, icons);
+    const imgs = await iconImages(`${job.text}\n${job.old ?? ""}`, icons);   // the old text's too: pointFit measures by it
     const j = { ...job, fills: job.one ? null : fills, tex: lookImg && letterLook(lookImg, looks, job.layer?.id, kc) };   // under an overlay: painted over, as the bake's
     if ((j.look ? drawAdded(ctx, j, imgs) : j.boxed ? drawBox(ctx, j, imgs, W, H, shape) : drawText(ctx, j, imgs, W)) && !j.quiet) out.over.push(j.label);
     if (j.above?.length) putOver(ctx, W, j.above, cardPx);
@@ -2546,6 +2546,7 @@ function drawText(ctx, job, imgs, W) {
       bar = Math.max(60, (n ? nth(dev, Math.floor(0.95 * (n - 1))) : 0) + 20);
     };
     const card0 = full / grow, cal = [0, 0, 0, 0];    // the size its lines stand at on the card; the card's ink past ours there
+    const icon = ps => ps.flat(2).some(p => p.icon), low = icon(paras) && !icon(was);   // the bake sets the first icon's middle on the capitals', paintLines a little lower
     let aside = 0;                                    // ...and its place beside ours (a badge's or blank's room before the first letter)
     const lay = (s, ps = paras) => {                  // the text at a scale: its ink's box, and the px of it on the design
       const z = full * s, ls = layout(ps, Infinity, z, own), pitch = step * s, widest = Math.max(...ls.map(l => l.w));
@@ -2553,8 +2554,8 @@ function drawText(ctx, job, imgs, W) {
       const at = l => (just === 0 ? x : just === 1 ? x - l.w : x - l.w / 2) + aside * z / card0;
       const c = { s, z, lines: ls, base, pitch, at, measure: own };
       if (widest > W + P) return { ...c, off: true, low: false, over: Infinity };
-      const y0 = Math.max(0, Math.floor(base - z * 1.4)), y1 = Math.min(H, Math.ceil(base + (ls.length - 1) * pitch + z * 0.6));
-      cv.width = W + 2 * P; cv.height = Math.max(1, y1 - y0 + P);
+      const y0 = Math.max(0, Math.floor(base - z * 1.4)), y1 = Math.ceil(base + (ls.length - 1) * pitch + z * 0.6);   // past the bottom too
+      cv.width = W + 2 * P; cv.height = Math.max(1, Math.min(y1 - y0, 3 * H));
       const g = cv.getContext("2d", { willReadFrequently: true }); g.translate(P, -y0);
       paintLines(g, ls, { at, base, pitch, z, fam, label: own.label, track: own.track, hx: own.hx, fb: own.fb, fill: [255, 255, 255], stroke: null, imgs, one });
       const a = g.getImageData(0, 0, cv.width, cv.height).data, h = cv.height, w = cv.width; let l = w, m = -1, top = h, end = -1, over = 0;
@@ -2565,6 +2566,7 @@ function drawText(ctx, job, imgs, W) {
         if (X >= 0 && X < W && Y < H && !(X >= ob[0] && X < ob[2] && Y >= ob[1] && Y < ob[3]) && Math.abs(lum[Y * W + X] - med) > bar) over++;
       }
       const ink = [l - P, top + y0, m + 1 - P, end + y0 + 1].map((v, i) => v + cal[i] * z / card0);
+      if (low && ps === paras) ink[3] -= Math.max(0, capOf(ctx, fam, z)[0] / 2 - 0.32 * z);
       return { ...c, ink, off: !off0 && (ink[0] < -0.5 || ink[2] > W + 0.5 || ink[3] > H + 0.5), low: ink[3] > box[3] + 1 + pad, over: over >= 100 * k * k ? over : 0 };
     };
     const was0 = lay(1 / grow, was).ink;
@@ -2583,7 +2585,7 @@ function drawText(ctx, job, imgs, W) {
         if (!q.off && !q.low) { if (!q.over) got = q; else largest ||= q; } else if (one.off && !largest && !lifted && fits(q)) lifted = { ...q, base: q.base - up(q) };
       }
       told = !got;
-      if (!got) got = !one.off ? one : up(one) && fits(one) && !(largest && one.over > largest.over) ? { ...one, base: one.base - up(one) } : largest || lifted || one;
+      if (!got) got = !one.off ? one : up(one) && fits(one) && !(largest && one.over > largest.over) ? { ...one, base: one.base - up(one), risen: true } : largest || lifted || one;
     }
     const inkOf = q => [q.ink[0], q.ink[2]], side = [box[0], box[2]];
     let dx = got.ink && !got.off ? outlineOn(inkOf(got), edge, W, side) : 0;
@@ -2592,7 +2594,7 @@ function drawText(ctx, job, imgs, W) {
       if (q.s >= FIT_MIN && !q.off && q.over <= got.over) got = q;
       dx = outlineOn(inkOf(got), edge, W, side) || 0;
     }
-    return { ...got, dx, at: l => got.at(l) + dx, over: told };
+    return { ...got, dx, at: l => got.at(l) + dx, over: told, ink: got.ink && [got.ink[1], got.ink[3]] };   // ink: its top and bottom, as stackFit's
   }
   const reach = left ? W - found.box[0] : 2 * Math.min(mid, W - mid);   // point text: off the card's sides past this
   const tframe = role === "name" && !split && kc && Array.isArray(layer?.frame) && layer.frame.length === 4 ? layer.frame.map(v => v * kc) : null;   // a box-text title: Photoshop wraps at its frame
@@ -2677,12 +2679,12 @@ function drawText(ctx, job, imgs, W) {
   if (R && Array.isArray(layer?.fr) && String(geo.c.id) === String(layer.id))   // its letters in another font, on was: [s, e, family, its measure]
     R.fr = layer.fr.map(([s, e, f]) => [R.at(s) + R.shift, R.at(e) + R.shift, fr?.[f], fr?.[f] ? Object.assign(widthIn(ctx, fr[f], measure.track, measure.hx), measure) : null]);
   const shrunk = !spot && point && z < size && z < pointLayout(looked(tokenize(old, icons), old), size, reach, measure).size;   // smaller than the old text: re-laid, unless spliced on the card (the bake shrinks ink off it only)
-  job.lined = plan && grow === 1 && (spot ? spot.s === 1 : row?.base == null) && fitted === 1 ? geoDraw(ctx, { R, plan, card, box: geo.box, fx: geo.fx, bare: job.bare, cover, measure, z: size, grow: spot ? true : !over && z === size, only: shrunk || (role === "name" && !(R.frame && !split)), shift: spot?.dx || 0, free: !!spot, icons, paras, text, look: { fam, label: measure.label, track: measure.track, hx: measure.hx, fb: measure.fb, fill, stroke, strokeW, strokeA, stroke0, strokeW0, strokeA0, imgs, one, shades, effects, tex, copies }, pitch: pitch0, W }) : "";
+  job.lined = plan && grow === 1 && (spot ? spot.s === 1 && !spot.risen : row?.base == null) && fitted === 1 ? geoDraw(ctx, { R, plan, card, box: geo.box, fx: geo.fx, bare: job.bare, cover, measure, z: size, grow: spot ? true : !over && z === size, only: shrunk || (role === "name" && !(R.frame && !split)), shift: spot?.dx || 0, free: !!spot, icons, paras, text, look: { fam, label: measure.label, track: measure.track, hx: measure.hx, fb: measure.fb, fill, stroke, strokeW, strokeA, stroke0, strokeW0, strokeA0, imgs, one, shades, effects, tex, copies }, pitch: pitch0, W }) : "";
   if (job.lined) return over;                         // on the card's own lines
   if (job.bare && geo) pasteCuts(ctx, W, job.bare());   // re-laid: no FX word left behind (not without the card's layout: Computer Virus measured worse)
   const kept = card && role === "ability" && !point && !over && z === size && grow === 1 ? keptLines(ctx, { old, icons, lines, found, maxW, size, measure, fam, base, pitch, colors, W }) : [];
   if (kept.length) { keepLines(ctx, card, kept, found, z, W); lines = lines.map((l, i) => (kept.includes(i) ? { ...l, pieces: [] } : l)); }   // the bake leaves them: the card's own pixels
-  paintLines(ctx, lines, { at: row?.at || (l => (left ? found.box[0] + dx : mid - l.w / 2 + dx)), base, pitch, z, fam, label: measure.label, track: measure.track, hx: measure.hx, fb: measure.fb, fill, stroke, strokeW, strokeA, imgs, one, shades, effects, tex, copies });
+  paintLines(ctx, lines, { at: row?.at || (l => (left ? found.box[0] + dx : mid - l.w / 2 + dx)), base, pitch, z, fam, label: measure.label, track: measure.track, hx: (spot?.measure || measure).hx, fb: measure.fb, fill, stroke, strokeW, strokeA, imgs, one, shades, effects, tex, copies });
   return over;
 }
 /** The lines of a redrawn Ability the edit leaves as they were (indexes): its leading and trailing lines whose pieces

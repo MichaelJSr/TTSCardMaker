@@ -26,10 +26,12 @@ export function keepDraft({ key, ch, source, num, base, from }) {
   writeDraft(key, same ? null : { source, num, base: from });
   return same;
 }
-/** A chapter's draft once source was published as number num: gone, unless it was typed on meanwhile (then started from that) */
-export function draftDone(key, source, num) {
-  const d = readDrafts()[key];
-  writeDraft(key, d && (tidy(d.source) !== source || d.num != null && Number(d.num) !== Number(num)) ? { ...d, base: source } : null);
+/** A chapter's draft once source was published as number num: gone, unless it was typed on meanwhile (then started from
+ *  that, a new chapter's under its own id) */
+export function draftDone(key, source, num, id = key) {
+  const d = readDrafts()[key], on = d && (tidy(d.source) !== source || d.num != null && Number(d.num) !== Number(num));
+  writeDraft(key, null);
+  if (on) writeDraft(id, { ...d, base: source });
 }
 /** The state line's words when the chapter isn't the text its draft was started from */
 export const movedNote = (from, published) => (from == null ? " The chapter may have changed since you started it: History shows how."
@@ -1211,8 +1213,9 @@ async function publish() {
     const chapters = api.book.chapters.filter(c => c.file !== ch?.file).map(({ ast: _a, text: _t, ...c }) => c);
     chapters.push({ id: slug, num, title, file, source });
     chapters.sort((a, b) => a.file.localeCompare(b.file));
-    draftDone(m.key, source, num);
+    draftDone(m.key, source, num, slug);
     api.published({ at: Date.now(), sha, chapters, images: [...m.uploads.keys()].filter(n => source.includes(n)) });
+    if (M && M !== m && M.key === m.key) Object.assign(M, { key: slug, ch: chapters.find(c => c.file === file), base: source, from: source });   // opened again meanwhile: on the text just published
     if (M === m) close();                            // closed meanwhile: another chapter's editor stays, and its draft
     api.toast(sha ? "Published: the site rebuilds in about a minute, the TTS pages with the next save update" : "Nothing changed");
     if (!M) location.hash = `#/rules/${slug}`;
