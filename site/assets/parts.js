@@ -139,9 +139,9 @@ export function derived(list, texts, added = null) {
 export const viewTexts = (list, texts) => Object.fromEntries(list.map(b => [b.key, b.key in texts ? texts[b.key] : b.deleted ? null : b.start]));
 
 /** The part edits the file now holds that differ from what the editor staged over (base: key -> the entry's part then,
- *  or null): someone else edited those boxes meanwhile. */
+ *  or null): someone else edited those boxes meanwhile. A part gone from the file is none: it is baked. */
 export function partConflicts(fileParts, base = {}) {
-  return Object.entries(base).filter(([k, v]) => JSON.stringify(fileParts?.[k] ?? null) !== JSON.stringify(v ?? null)).map(([k]) => k);
+  return Object.entries(base).filter(([k, v]) => fileParts?.[k] != null && JSON.stringify(fileParts[k]) !== JSON.stringify(v ?? null)).map(([k]) => k);
 }
 /** Card Edits.json's `parts` with an op's applied: set per layer, unset by key; null when none is left. */
 export function mergeParts(cur, set = {}, unset = []) {

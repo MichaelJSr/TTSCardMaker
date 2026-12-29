@@ -1180,7 +1180,7 @@ const slugify = s => String(s || "").toLowerCase().normalize("NFKD").replace(/[�
 const DIR = "site/rulebook/";
 
 async function publish() {
-  const { api, ch } = M, ast = api.RB.parse(M.source), title = ast.title.trim();
+  const m = M, { api, ch } = m, ast = api.RB.parse(M.source), title = ast.title.trim();
   if (!title) { api.toast("The first line needs the chapter's title: # Title"); return; }
   if (!/^\d{1,2}$/.test(M.num)) { api.toast("The chapter number: 0 to 99"); return; }
   const num = M.num.padStart(2, "0"), slug = ch ? ch.id.replace(/-\d\d$/, "") : slugify(title);
@@ -1206,11 +1206,11 @@ async function publish() {
     const chapters = api.book.chapters.filter(c => c !== ch).map(({ ast: _a, text: _t, ...c }) => c);
     chapters.push({ id: slug, num, title, file, source });
     chapters.sort((a, b) => a.file.localeCompare(b.file));
-    writeDraft(M.key, null);
-    api.published({ at: Date.now(), sha, chapters, images: [...M.uploads.keys()].filter(n => source.includes(n)) });
-    close();
+    writeDraft(m.key, null);
+    api.published({ at: Date.now(), sha, chapters, images: [...m.uploads.keys()].filter(n => source.includes(n)) });
+    if (M === m) close();                            // closed meanwhile: another chapter's editor stays, and its draft
     api.toast(sha ? "Published: the site rebuilds in about a minute, the TTS pages with the next save update" : "Nothing changed");
-    location.hash = `#/rules/${slug}`;
+    if (!M) location.hash = `#/rules/${slug}`;
   } catch (err) {
     btn.disabled = false; btn.textContent = "Publish";
     api.toast(`Couldn't publish (${err.message}). Your draft is kept.`);
@@ -1218,13 +1218,13 @@ async function publish() {
 }
 
 async function remove() {
-  const { api, ch } = M;
+  const m = M, { api, ch } = m;
   if (!confirm(`Delete the chapter “${ch.title}”? Its text stays in the history on GitHub.`)) return;
   try {
     const sha = await api.editor.commit({ [DIR + ch.file]: false }, `Rulebook: delete ${ch.title}`);
-    writeDraft(M.key, null);
+    writeDraft(m.key, null);
     api.published({ at: Date.now(), sha, chapters: api.book.chapters.filter(c => c !== ch).map(({ ast: _a, text: _t, ...c }) => c), images: [] });
-    close();
+    if (M === m) close();
     api.toast("Deleted: the site rebuilds in about a minute");
   } catch (err) { api.toast(`Couldn't delete (${err.message})`); }
 }
@@ -1288,7 +1288,7 @@ function banClick(e) {
   if (d.bans === "publish") return publishBans(t);
 }
 async function publishBans(btn) {
-  const { api, find } = B;                               // B goes when it is closed meanwhile
+  const b = B, { api, find } = b;                               // B goes when it is closed meanwhile
   const groups = B.groups.map(g => ({ title: g.title.trim(), entries: g.entries.map(e => ({ name: e.name.trim(), reason: e.reason.trim() })).filter(e => e.name) }))
     .filter(g => g.title || g.entries.length);
   if (groups.some(g => !g.title)) { api.toast("Every group needs a name"); return; }
@@ -1298,7 +1298,7 @@ async function publishBans(btn) {
   try {
     const sha = await api.editor.commit({ [api.path]: text }, "Website edit: constructed ban list");
     api.published({ notes, groups: groups.map(g => ({ title: g.title, entries: g.entries.map(e => ({ ...e, id: find(e.name)?.id || null })) })) });
-    B = null; api.closeModal();
+    if (B === b) { B = null; api.closeModal(); }     // closed and opened again meanwhile: that editor stays
     api.toast(sha ? "Published: the deck builder and the site follow after the rebuild (about a minute)" : "Nothing changed");
   } catch (err) { btn.disabled = false; btn.textContent = "Publish"; api.toast(`Couldn't publish (${err.message})`); }
 }
