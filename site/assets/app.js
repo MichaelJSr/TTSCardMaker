@@ -539,8 +539,18 @@ function route(e) {
   renderView(r, hash);
   if (listAt) { const g = listAt; listAt = null; if (hash === g.list) settle(g); }   // a reloaded card dialog's first close (Back too): the list's place
 }
+// the control the keyboard has focus on (not a mouse's or a tap's) keeps it when its page is drawn again: its new copy has the
+// same tag and data-* (a tip's text aside); a chip gone from the active filters' row: the first one left
+function keepFocus() {
+  const at = document.activeElement, { action } = at?.dataset || {};
+  if (!action || !modal.hidden || !view.contains(at) || !at.matches(":focus-visible")) return null;
+  const id = el => el.tagName + JSON.stringify({ ...el.dataset, tip: "" }), was = id(at), chip = at.closest(".active-filters");
+  return () => { if (document.activeElement === document.body)
+    ($$(`[data-action="${action}"]`, view).find(el => id(el) === was) || (chip && $(".active-filters .chip", view)))?.focus({ preventScroll: true }); };
+}
 function renderView(r, hash) {
   if (sealing) inertNow();                               // a pending seal's inert now: a drawn view's focus lands (focus back still after the paint)
+  const refocus = parseHash(S.renderedHash || "").name === r.name ? keepFocus() : null;   // another section: none
   S.renderedHash = hash; S.listHash = hash;
   if (r.name !== "cards") { S.selected.clear(); S.selecting = false; if (srStatus) srStatus.textContent = ""; }   // a count again later: spoken again
   if (!(r.name === "u" && r.edit)) editor.leave();
@@ -549,6 +559,7 @@ function renderView(r, hash) {
   const views = { cards: renderCards, rules: renderRules, deck: renderDeck, stats: renderStatsView, changes: renderChanges, compare: renderCompare, users: renderUsers, u: renderUser, decks: renderDecks, terms: renderTerms };
   if (S.toTop) { S.toTop = false; scrollTo(0, 0); }       // before the view draws: it draws for the top
   (views[r.name] || renderCards)(r);
+  refocus?.();
   setTitle(r); tint();
   S.viewSig = viewSig();
   turnPlace.soon();
