@@ -1589,7 +1589,7 @@
   ]
  },
  "Auxiliary/Minions/Abigail.psd": {
-  "blob": "fe453441ca748586cea9dcb1c41b515ee6a8ef24",
+  "blob": "c262542fea2929c5766fe816abf32e025c2c208d",
   "links": [
    {
     "drawn": null,
@@ -2276,7 +2276,7 @@
   ]
  },
  "Auxiliary/Minions/Delta.psd": {
-  "blob": "da6b2ecbab48ea34b952c58d18f45fadfafb6d80",
+  "blob": "693af061bffb2f5b40c143abd11180e0e26c4356",
   "links": [
    {
     "drawn": "54034fc6210a87783ec27ed6c91fad62006738f6",
@@ -5266,7 +5266,7 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Chilled.psd": {
-  "blob": "6bec5c4f85010f79d93c96bccc5d904f0199746f",
+  "blob": "b1934c2aba668e74307a74e94eef0dc30353c245",
   "links": [
    {
     "drawn": null,
@@ -5678,7 +5678,7 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/3 Stars/Hexed.psd": {
-  "blob": "f02ce6793432aa2b317c4ac0d88b1b83c26e96d7",
+  "blob": "fddef93139dae38af934106a1042a0fb0b4c1dab",
   "links": [
    {
     "drawn": null,
@@ -5889,7 +5889,7 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/4 Stars/Frozen_In_Time.psd": {
-  "blob": "4c21c6dd78fb3c949a4a0f212d004d84d421d1ab",
+  "blob": "af31c51c398de1f40fef7fc5bc7e844620603dad",
   "links": [
    {
     "drawn": null,
@@ -6497,7 +6497,7 @@
   ]
  },
  "Creatures/DST/5 Stars/Ancient_Fuelweaver.psd": {
-  "blob": "0688544aa831eb5b67d12bdffa69a4babbf01436",
+  "blob": "ba580ac28c6433d80dfb5d62ac5fd8fa361a5295",
   "links": [
    {
     "drawn": null,
@@ -6605,7 +6605,7 @@
   ]
  },
  "Creatures/Everhood/5 Stars/Frog.psd": {
-  "blob": "7eb79202cd04b128579c450115f9f0f095256f22",
+  "blob": "2109f247d9bf77a0a67aab1a62694d97b8938708",
   "links": [
    {
     "drawn": null,
@@ -8536,7 +8536,7 @@
   ]
  },
  "Creatures/Kirby/3 Stars/Computer_Virus.psd": {
-  "blob": "1310462019a3fe517ccf90f5ae8176cb02c38564",
+  "blob": "0f720d07e8eb3dcff6771b5f0243bc88165812d2",
   "links": [
    {
     "drawn": null,
@@ -8974,7 +8974,7 @@
   ]
  },
  "Creatures/Kirby/3 Stars/Holo_Defense_API.psd": {
-  "blob": "817dcf34c09c5f863d865d4d7c36b77d61a47dce",
+  "blob": "e0d3c12cf815d8a28308d38b9db1432ca1202c6c",
   "links": [
    {
     "drawn": null,
@@ -9634,7 +9634,7 @@
   ]
  },
  "Creatures/Kirby/4 Stars/Dark_Nebula.psd": {
-  "blob": "97b71de88ecb92ba860e1b794df76e8bbf764d4c",
+  "blob": "269715d2f12d042580f2e10a1cbb67e57c228eb7",
   "links": [
    {
     "drawn": null,
@@ -9681,7 +9681,7 @@
   ]
  },
  "Creatures/Kirby/4 Stars/Drawcia_Soul.psd": {
-  "blob": "4413e8649311f1c8a6f7897cf74ac6c7c0537f1c",
+  "blob": "56fcb8f229ed59c30bbbdb44aa0a303371851242",
   "links": [
    {
     "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
@@ -9804,7 +9804,7 @@
   ]
  },
  "Creatures/Kirby/4 Stars/HR-H.psd": {
-  "blob": "fe12077f429c2f857d0d390380f6872a206d827e",
+  "blob": "8976c8a4a58f45247d225ada0b7ddce9cbb7cee5",
   "links": [
    {
     "drawn": null,
@@ -10046,7 +10046,7 @@
   ]
  },
  "Creatures/Kirby/5 Stars/Crowned_Magolor.psd": {
-  "blob": "bd54986ca42033bb0ec1382e30f64fe6509f0fcb",
+  "blob": "d507fe6541e28a476c9033d9859c9b63a0a5a28e",
   "links": [
    {
     "drawn": null,
@@ -10720,7 +10720,7 @@
   ]
  },
  "Creatures/Mario/2 Stars/Hooktail.psd": {
-  "blob": "10ba6a3fb7a2f71d38ba06bafee968bb1246de95",
+  "blob": "27bfbba2319abcbdc70516af01dd8274f50043ee",
   "links": [
    {
     "drawn": null,
@@ -11350,7 +11350,7 @@
   ]
  },
  "Creatures/Mario/4 Stars/DooPliss.psd": {
-  "blob": "622684d6d72e0014ba47304e3d57b4610dd7cc34",
+  "blob": "287cdd7c6a6668efa2e3943d9e02faef36109923",
   "links": [
    {
     "drawn": "192799337c6b26e5eaed9f82c05097f109207dcc",
@@ -11396,7 +11396,7 @@
   ]
  },
  "Creatures/Mario/4 Stars/Grodus.psd": {
-  "blob": "97a352d53a82e2e6a6df498f196433f2c74dfc02",
+  "blob": "cccac9b81a7ff35d0570736474e9e3a6d7f59af2",
   "links": [
    {
     "drawn": null,
@@ -12868,7 +12868,7 @@
   ]
  },
  "Creatures/Other/2 Stars/Barry_The_Barrel.psd": {
-  "blob": "8f5569a2bfb6e12328802c18449361aaf7c3a1b5",
+  "blob": "54f7311ea052e54990d112cfa6fb1d92bd537819",
   "links": [
    {
     "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
@@ -13237,11 +13237,11 @@
   ]
  },
  "Creatures/Other/3 Stars/Empress_Bulblax.psd": {
-  "blob": "c3e4df565b0fe3511498ac1e16c15c5f4a90e1be",
+  "blob": "0b6994295c7468c500f82b65e77d4b6c577dfdce",
   "links": []
  },
  "Creatures/Other/3 Stars/Grimora.psd": {
-  "blob": "8823e80ed65ce404048e381009d06380e6f37ad4",
+  "blob": "dc5a73c29243a12c4cc6ca1ee91fb6eefe07b34e",
   "links": [
    {
     "drawn": null,
@@ -14185,7 +14185,7 @@
   ]
  },
  "Creatures/Other/5 Stars/Croissant.psd": {
-  "blob": "cd4d6559895c196106daee24ece689f3610e0213",
+  "blob": "94f997184c85bf2c5553c27cc2560945520891c0",
   "links": [
    {
     "drawn": "c4a8ee58fe624609e5432d1999b859eaca217ca3",
@@ -15602,7 +15602,7 @@
   ]
  },
  "Creatures/ROTMG/5 Stars/Azamoth_the_Forgotten_King.psd": {
-  "blob": "5da86631dfbf59babfe8bd329b54d391f76ca4cc",
+  "blob": "e4f9a09dcff795446b384e3c3e28ad271ceff1de",
   "links": [
    {
     "drawn": "108db7fcd4aaf1baea7661ca3f81308763a6300e",
@@ -16872,7 +16872,7 @@
   ]
  },
  "Field/2 Stars/Asteroid_Field.psd": {
-  "blob": "e71adf863650fbf2bc84a533aeaab5c12d72f01d",
+  "blob": "65d46682d39c184103bd7c80e1a778aaff4d0784",
   "links": [
    {
     "drawn": "8ed5f88684ac873a0b755faea22b389e17b57d53",
@@ -16918,7 +16918,7 @@
   ]
  },
  "Field/2 Stars/Crystal_Peak.psd": {
-  "blob": "61942d23b80ed84994e04eddc955184d405f0ae3",
+  "blob": "cf18ae43e863b2586303583f7a6ff9fbaddfd5f5",
   "links": [
    {
     "drawn": "79d016ea795b75b8d6bc82368dc96558083457c8",
@@ -16981,7 +16981,7 @@
   ]
  },
  "Field/2 Stars/Fahr_Outpost.psd": {
-  "blob": "1aadb5b9269e94c5206f02173c6816729170d1d7",
+  "blob": "046045c56a220d909d9b216aff0f62816c570f02",
   "links": [
    {
     "drawn": "56a9d98f586565bf927650a6fb3b0fe66b0d6554",
@@ -17091,7 +17091,7 @@
   ]
  },
  "Field/2 Stars/Hooktail_Castle.psd": {
-  "blob": "2c14ae2d01000706d0b37b22daebac0e551e963b",
+  "blob": "aad64e03df2868ab3296602dadff9a52fe2abfa6",
   "links": [
    {
     "drawn": "ed3f5da6a8a082a25b50d59e6e606f117b8e5f1a",
@@ -17316,7 +17316,7 @@
   ]
  },
  "Field/3 Stars/Colosseum_of_Fools.psd": {
-  "blob": "8cf45a2f7002399126409c55c6f90899d6db1e34",
+  "blob": "6de7a4b12623227aeaf877eb6babf52e1404c039",
   "links": [
    {
     "drawn": "cfc7a637f3139eb3106b918759db5eb07975560c",
@@ -17646,7 +17646,7 @@
   ]
  },
  "Field/4 Stars/Cave_of_the_Past.psd": {
-  "blob": "971a00d76904edfa131aaa63631dc6e090a35338",
+  "blob": "8c87fc41282e47e1bd876ee86e64741fa4f832d2",
   "links": [
    {
     "drawn": null,
@@ -17680,7 +17680,7 @@
   ]
  },
  "Field/4 Stars/Error_Room.psd": {
-  "blob": "b9e429e8e50e6ee31891111924179d5b73b962c7",
+  "blob": "41ce9b8ec0a7c15c5731044fbceb1465d4921c23",
   "links": [
    {
     "drawn": "e8ecd9d6802b48c18236a79b70eddb5e446de455",
@@ -17691,7 +17691,7 @@
   ]
  },
  "Field/4 Stars/Hot_Spring.psd": {
-  "blob": "db036d1519c736d6a8971eac39e9677ba0bcbdeb",
+  "blob": "77b0ba07912c91d1e9f275a7baba4c3cd3001e4b",
   "links": [
    {
     "drawn": null,
@@ -17940,7 +17940,7 @@
   ]
  },
  "Items/Active/3 Stars/Ancient_Altar.psd": {
-  "blob": "0657005da96ca8a40b5b66fd552aeb78e900ae9b",
+  "blob": "4e69270bd077d0e3ef5fe0649704f33703524b54",
   "links": [
    {
     "drawn": "a651ce632a8e06763c2b03c842f7f9c235577714",
@@ -18055,7 +18055,7 @@
   ]
  },
  "Items/Active/4 Stars/Blockade.psd": {
-  "blob": "2f981b2cc6a6e9e4b6ff5428376f2e1d14b548e1",
+  "blob": "d496baa974c4abf69226d39a18eaaf5991a95797",
   "links": [
    {
     "drawn": null,
@@ -18892,7 +18892,7 @@
   ]
  },
  "Items/Equip/1 Stars/Grubsong.psd": {
-  "blob": "e4afbb7afb2fa30c1f465dc7ee7ca51b8afa355f",
+  "blob": "821e5bb5e205e4ca6dc8b59902603b6936dd2c64",
   "links": [
    {
     "drawn": null,
@@ -19024,7 +19024,7 @@
   ]
  },
  "Items/Equip/2 Stars/Berserk!.psd": {
-  "blob": "38ac5730222dfb99e1eda1f651a8c2b97cc98898",
+  "blob": "7a7e3f92fab2027f894e4893849724437c52bb23",
   "links": [
    {
     "drawn": "a02ae6c8920bd62aaab77015e723202fe15e26bb",
@@ -19087,7 +19087,7 @@
   ]
  },
  "Items/Equip/2 Stars/Dead_Orchid_Children.psd": {
-  "blob": "45025b993302bf9f6f253fb69a0aaf230837930d",
+  "blob": "bb364c1c6aac381b1cb687388fc490bd9e72a081",
   "links": [
    {
     "drawn": "a5d42a38421fb20d7b1c0fd01dc32450703c4783",
@@ -19473,7 +19473,7 @@
   ]
  },
  "Items/Equip/3 Stars/Dark_Sword.psd": {
-  "blob": "c95e2629814f6dbaa4e2f05ab12d7ad9e80d305f",
+  "blob": "a3856b36c3d46bddf21dec0e6442fc6932434f80",
   "links": [
    {
     "drawn": null,
@@ -20121,7 +20121,7 @@
   ]
  },
  "Items/Equip/4 Stars/Dark_Ritual.psd": {
-  "blob": "20c2ea32c7422eb6d439a386b59e15b2d1e76fcd",
+  "blob": "ea5446330eb7c2e2a45486924ec5431df8036ab3",
   "links": [
    {
     "drawn": "43f816e07e07a2e572f0d059b0e6e2a8855d1e33",
@@ -20150,7 +20150,7 @@
   ]
  },
  "Items/Equip/4 Stars/Godhead.psd": {
-  "blob": "a29126a175b571c90da5ad37c9c747405d02ad16",
+  "blob": "18cb303ef10752faf008dbb9ac0309c8a9afcf8b",
   "links": [
    {
     "drawn": "647f1c08c69db7a8b3f77ab1b43b09f7b6eb9000",
@@ -20161,7 +20161,7 @@
   ]
  },
  "Items/Equip/4 Stars/Holy_Blade.psd": {
-  "blob": "c6f94f26625f3f779006982d66108752228c762b",
+  "blob": "9bf5cda4cf54e2aef7f608a1d13ae1068256718f",
   "links": [
    {
     "drawn": null,
@@ -22009,7 +22009,7 @@
   ]
  },
  "Items/Support/2 Stars/Erasure.psd": {
-  "blob": "3174856af46b6c62f22249da0eff8dc0485dead3",
+  "blob": "2cb02d07b2b5c373d673e8599e33cd0147be0267",
   "links": [
    {
     "drawn": null,
@@ -22276,7 +22276,7 @@
   ]
  },
  "Items/Support/3 Stars/Blood_Ritual.psd": {
-  "blob": "1342101ff2424763cbbaf05616b217ced3f8cd9e",
+  "blob": "b2a03bf568a9c07369332f1eb72d4e7a77e15cc7",
   "links": [
    {
     "drawn": "af1b4d56a0831277ac4acaaeacb1cb152f7deea3",
