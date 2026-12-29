@@ -1047,7 +1047,7 @@ const kindText = c => [KIND_LABEL[c.type] || c.type, ...G.itemTypes(c).map(cap)]
 const rowHtml = c => `<tr class="row" data-open="${c.id}"><td>${c.img || c.pic ? `<img class="thumb" loading="lazy" decoding="async" ${imgAttrs(c, 30, 42)} alt="">` : ""}</td><td><a class="row-name" href="c/${encodeURIComponent(c.id)}/" data-open="${c.id}">${esc(c.name)}</a>${psdChips(c)}</td>
       <td>${esc(kindText(c))}</td><td>${esc(c.series || "")}${c.subseries ? `<div class="muted" style="font-size:12px">${esc(c.subseries)}</div>` : ""}</td><td class="num">${c.stars ?? ""}</td>
       ${["hp", "def", "atk", "spd"].map(k => `<td class="num">${c[k] ?? ""}</td>`).join("")}<td class="num">${c.hp != null ? total(c) : ""}</td>
-      <td>${(c.types || []).map(t => iconImg(t, "tok", 18)).join("")}</td><td>${esc(c.author || "")}</td><td${c.created ? ` title="${esc(createdTip(c))}"` : ""}>${createdText(c)}</td><td>${date(c.ts)}</td><td class="num size">${psdSize(c)}</td></tr>`;
+      <td>${G.typeIcons(c).map(t => iconImg(t, "tok", 18)).join("")}</td><td>${esc(c.author || "")}</td><td${c.created ? ` title="${esc(createdTip(c))}"` : ""}>${createdText(c)}</td><td>${date(c.ts)}</td><td class="num size">${psdSize(c)}</td></tr>`;
 
 // ---- card detail -----------------------------------------------------------------------------------
 function statBars(c) {
@@ -1133,7 +1133,7 @@ function openCard(id, showDetails = false) {
           ${psdBadges(c)}
           ${c.hidden ? `<span class="fact">Hidden</span>` : ""}
         </div>
-        ${c.types && c.types.length ? `<div class="ctypes">${c.types.map(t => `<a href="#/cards?types=${encodeURIComponent(t)}">${iconImg(t, "", 34)}</a>`).join("")}</div>` : ""}
+        ${c.types && c.types.length ? `<div class="ctypes">${G.typeIcons(c).map(t => `<a href="#/cards?types=${encodeURIComponent(t)}">${iconImg(t, "", 34)}</a>`).join("")}</div>` : ""}
         ${statBars(c)}
         ${c.ability ? `<div class="ability">${cardText(c.ability)}</div>` : c.parsed ? `<p class="muted">No ability text.</p>` : ""}
         ${c.note ? `<div class="note"><b>Note</b> ${cardText(c.note)}</div>` : ""}

@@ -59,6 +59,10 @@ export const loCls = ic => (/^[dl]{1,2}$/.test(ic?.lo || "") ? [...ic.lo].map(k 
 export const iconImg = (icons, name, cls = "tok", px = 0) => { const ic = icons[norm(name)], lo = loCls(ic);
   return ic ? `<img class="${cls && lo ? `${cls} ${lo}` : cls || lo}" loading="lazy" src="${esc(ic.file)}"${px ? iconSet(ic, px) : ""} alt="${esc(name)}" data-tip="${esc(name.replace(/_/g, " "))}">` : ""; };
 
+/** a card's types in the order its picture prints them (cards.json typesRow), while they are still the same ones */
+export const typeIcons = c => { const types = c.types || [], set = l => [...l].sort().join();
+  return c.typesRow && set(c.typesRow) === set(types) ? c.typesRow : types; };
+
 // [key, label, dir it sets]; "created" = the creation date (first Discord post or first upload)
 export const SORTS = [["name", "Name"], ["stars", "Stars"], ["total", "Total stats"], ["hp", "HP"], ["def", "DEF"], ["atk", "ATK"], ["spd", "SPD"],
   ["new", "Recently updated"], ["created", "Newest created", ""], ["created", "Oldest created", "asc"], ["series", "Series"], ["type", "Kind"], ["mentioned", "Most referenced"], ["psd", "PSD size"]];
@@ -154,7 +158,7 @@ export function tileHtml(c, { small = false, eager = false, css = 190, construct
       : c.dup ? `<span class="flag" data-tip="Duplicate of ${esc(env.dupName(c.dup) || "")}: the same card, counted once">Duplicate</span>` : ""}
     ${small || link || c.morgue ? "" : `<button type="button" class="add${inDeck ? " in" : ""}" data-action="deck-toggle" data-id="${c.id}">${inDeck ? "✓ In deck" : "+ Deck"}</button>`}
     <div class="meta"><div class="name">${esc(c.name)}</div>
-    <div class="sub">${c.stars ? `<span class="stars">${stars(c.stars)}</span>` : ""}${small ? "" : `<span>${esc(KIND_LABEL[c.type] || c.type)}</span>`}${small ? "" : (c.types || []).slice(0, 3).map(t => iconImg(env.icons, t, "", 16)).join("")}</div></div>${link || href ? "</a>" : "</article>"}`;
+    <div class="sub">${c.stars ? `<span class="stars">${stars(c.stars)}</span>` : ""}${small ? "" : `<span>${esc(KIND_LABEL[c.type] || c.type)}</span>`}${small ? "" : typeIcons(c).slice(0, 3).map(t => iconImg(env.icons, t, "", 16)).join("")}</div></div>${link || href ? "</a>" : "</article>"}`;
 }
 
 /** the grid's toolbar; sort: the shown sort, dir: the dir param, tail: edit mode's

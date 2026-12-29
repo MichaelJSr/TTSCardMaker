@@ -1,5 +1,6 @@
 // The Edit dialog's live preview: the card as it will look once published, from the form's op. NOTES.md §21.
 import { esc } from "./text.js";
+import { typeIcons } from "./grid.js";
 import { colorsOf, wordColors } from "./textcolor.js";
 
 const STATS = ["hp", "def", "atk", "spd"];
@@ -43,7 +44,7 @@ export const changedFields = (b, values, author) => new Set([...Object.entries(v
 export function previewHtml(p, changed, ctx) {
   const mark = (f, cls = "") => `${cls}${changed.has(f) ? `${cls ? " " : ""}lp-changed` : ""}`;
   const fact = (f, html) => (html ? `<span class="fact${changed.has(f) ? " lp-changed" : ""}">${html}</span>` : "");
-  const types = (p.types || []).map(t => { const ic = ctx.iconFor(t); return ic ? `<img src="${esc(ic.file)}" alt="${esc(t)}" title="${esc(t.replace(/_/g, " "))}">` : `<span class="fact">${esc(t)}</span>`; }).join("");
+  const types = typeIcons(p).map(t => { const ic = ctx.iconFor(t); return ic ? `<img src="${esc(ic.file)}" alt="${esc(t)}" title="${esc(t.replace(/_/g, " "))}">` : `<span class="fact">${esc(t)}</span>`; }).join("");
   const pending = (p.pending || []).map(f => LABEL[f] || f).join(", "), site = (p.siteOnly || []).map(f => LABEL[f] || f).join(", ");
   return `<div class="lp-card">
     <div class="lp-top">

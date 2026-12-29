@@ -884,6 +884,19 @@ def tts_words(text, palette, icons, patterns=None, links=None):
     return pieces
 
 
+def types_row(types, rec):
+    """The types as the picture prints them (the record's header icons, row by row), in the card's spelling; None when they
+    are in that order already or the record's are others (an edit not baked yet)."""
+    head, types = rec.get("header"), types or []
+    icons = head.get("types") if isinstance(head, dict) else None
+    keys = [type_keys([u.get("name")])[0] for u in icons.get("row") or []] if isinstance(icons, dict) else []
+    if sorted(keys) != type_keys(types):
+        return None
+    names = {type_keys([t])[0]: t for t in types}
+    printed = [names[k] for k in keys]
+    return printed if printed != types else None
+
+
 def join_details(cards, records, tree, edits=None):
     """
     The record of each card's PSD: by its blob at HEAD, else the blob the bot parsed, else the newest record for its path.
@@ -918,6 +931,9 @@ def join_details(cards, records, tree, edits=None):
                 e["creatureBars"] = rec["creature_bars"]    # a bar per creature: each one's stats bake
             if isinstance(rec.get("stat_caps"), dict):
                 e["statCaps"] = rec["stat_caps"]            # the card's own display: more is refused when typed (edit.js)
+            printed = types_row(e.get("types"), rec)
+            if printed:
+                e["typesRow"] = printed                     # its icons are drawn in this order (grid.js typeIcons)
             out[e["id"]] = {**rec, "id": e["id"], "name": e["name"]}      # the card's id and shown name win
             if e.get("dup") and not e.get("variantOf") and by_id.get(e["dup"], {}).get("psd") == path:
                 out[e["id"]].pop("parts", None)   # a numbered PNG of the PSD: not its first picture's boxes (§4.1: tag the variant layers)
