@@ -846,7 +846,8 @@ local function rulesOf(tips)
     return table.concat(out, "\n")
 end
 
--- a hover's text in lines at most w wide at size f (at spaces; TTS's box takes its text's width, it wraps nothing)
+-- a text in lines at most w wide at size f (at spaces), and their number: a hover's (TTS's box takes its text's width, it
+-- wraps nothing) or a found page's row
 local function tipText(text, w, f)
     local out, i, space = {}, 1, glyphW(" ", false, f)
     while i <= #text + 1 do
@@ -865,7 +866,7 @@ local function tipText(text, w, f)
         table.insert(out, table.concat(line, " "))
         i = nl + 1
     end
-    return table.concat(out, "\n")
+    return table.concat(out, "\n"), #out
 end
 
 local function visibleLength(line)                     -- without <tags>
@@ -1568,11 +1569,18 @@ local function listPages(color, query)
     end
     for i = #list, RESULTS + 1, -1 do list[i] = nil end
     found[color] = list
+    local listH = 10
     for i = 1, RESULTS do
-        local item = list[i]
-        set(id .. "_g" .. i, item and {active = "true", text = item[2]} or {active = "false"})
+        if list[i] then                                -- 412: the row beside a scroll bar
+            local text, n = tipText(list[i][2], 412, 14)
+            local rowH = math.max(30, n * 16 + 10)
+            set(id .. "_g" .. i, {active = "true", text = text, preferredHeight = rowH})
+            listH = listH + rowH + 3
+        else
+            set(id .. "_g" .. i, {active = "false"})
+        end
     end
-    set(id .. "_list", {height = math.max(40, #list * 33 + 10)})
+    set(id .. "_list", {height = math.max(40, listH)})
     setValue(id .. "_title", #words == 0 and "Rulebook: contents" or (#list == 0 and "Nothing found" or ("Rulebook: " .. #list .. (#list >= RESULTS and "+" or "") .. (#list == 1 and " page" or " pages"))))
 end
 

@@ -13,7 +13,7 @@ other; turn markers cycle on a flip only; card details, the
 rulebook panel (a search lists the pages its words name first, then those with a section heading as typed (pages.json "h":
 "item shop" Shops), then those with them as whole words, then the rest; a word
 without punctuation also in the text without it: "nme" finds N.M.E.; a timing tag as typed: "(-1/1CD)" finds the book's
-−1/1CD, a numbered one no page holds its X row: "(3CD)" XCD) and the card finder (aliases, plurals, "status effects", "1 star" the 1★ cards only, "food", a series
+−1/1CD, a numbered one no page holds its X row: "(3CD)" XCD; each row's lines within its button) and the card finder (aliases, plurals, "status effects", "1 star" the 1★ cards only, "food", a series
 word's start, every name typed with or without its punctuation listed first, cards where a word starts one of theirs before
 those holding it inside a longer word: "buff" before "debuff"; a word that starts no card's name, kind, type, tag or series: also the cards whose ability
 holds it, "piercing", or its term, "life steal", never a word only across a line break; "burn" names only) on the
@@ -1378,6 +1378,14 @@ def main():
     alone = [ui.text(f"Red_rb_g{i}") for i in range(1, slots + 1) if ui.on(f"Red_rb_g{i}")]
     w.call("rulebookSearch", red, "perpetual")
     check(alone == [ui.text(f"Red_rb_g{i}") for i in range(1, slots + 1) if ui.on(f"Red_rb_g{i}")], f"search '(P)': as 'perpetual' {alone[:2]}")
+    width, wrong = advance_table(script), []                 # 436: the list less its padding; an Arial line is 1.15 high
+    for query in ("discard", "true damage", "(OS)", "steal"):
+        w.call("rulebookSearch", red, query)
+        for b in (f"Red_rb_g{i}" for i in range(1, slots + 1) if ui.on(f"Red_rb_g{i}")):
+            row = ui.text(b).split("\n")
+            if max(width(x, 14) for x in row) > 436 or len(row) * 14 * 1.15 > float(ui.attrs[b]["preferredHeight"]):
+                wrong.append((query, row, ui.attrs[b]["preferredHeight"]))
+    check(not wrong, f"a found page's lines fit its button {wrong[:3]}")
     for query in ("stall", "true damage", "(1CD)", "(1cd) 50%", "zzqqxx", "items", "Status Effects", "(OS)", "(Action)", "nme",
                   "nme shop", "(-1/1CD)", "(3CD)"):
         w.call("rulebookSearch", red, query)
