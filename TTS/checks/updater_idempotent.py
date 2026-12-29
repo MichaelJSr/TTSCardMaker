@@ -90,7 +90,7 @@ for title, _ in sections(rep):
     if title not in OK_SECTIONS:
         failures.append(f"report section: {title}")
 
-# 2. Perturbed: unpinned links, a wrong Nickname, a missing resizeTargets row must all come back exactly
+# 2. Perturbed: unpinned links and a changed global script must come back exactly
 s = json.loads(orig.decode("utf-8"))
 text = orig.decode("utf-8")
 raw = "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/"
@@ -98,16 +98,13 @@ pins = re.findall(re.escape(raw) + r"([0-9a-f]{40})/", text)
 pert = text
 for sha in sorted(set(pins))[:5]:
     pert = pert.replace(raw + sha + "/", raw + "main/")
-lua = json.loads(pert)["LuaScript"]
-rows = re.findall(r'^\s*\[".*?"\]\s*=.*$\n?', lua, re.M)
-if rows:
-    pert_obj = json.loads(pert)
-    pert_obj["LuaScript"] = lua.replace(rows[0], "", 1)
-    pert = json.dumps(pert_obj)        # not TTS formatting: the updater must restore that too
+pert_obj = json.loads(pert)
+pert_obj["LuaScript"] += "-- edited in the save\n"
+pert = json.dumps(pert_obj)            # not TTS formatting: the updater must restore that too
 p = copy("perturbed.json", pert.encode("utf-8"))
 rep3 = run(p)
 if open(p, "rb").read() != orig:
-    failures.append("perturbed save (unpinned links, Lua row, compact JSON) did not converge back to the original")
+    failures.append("perturbed save (unpinned links, edited script, compact JSON) did not converge back to the original")
     print(rep3)
 print("perturbed run:", [t for t in sections(rep3) if t[0] not in OK_SECTIONS])
 

@@ -282,15 +282,9 @@ def main(path):
     multi = sum(1 for v in img_keys.values() if len(v) > 1)
     notes.append(f"images (face+back) under more than one key: {multi} of {len(img_keys)}")
 
-    # large creatures: scale 3 vs resizeTargets
-    lua = save.get("LuaScript") or ""
-    m = re.search(r"resizeTargets\s*=\s*\{\n(.*?)\n\}", lua, re.S)
-    targets = set(re.findall(r'\[\s*"((?:[^"\\]|\\.)*)"\s*\]\s*=\s*true', m.group(1))) if m else set()
-    if not m:
-        fail("LuaScript: no resizeTargets table")
-    large_names = set()
+    # card sizes by kind
     scales = defaultdict(Counter)
-    for o, parents in every:
+    for o, _ in every:
         if o.get("Name") not in CARDS:
             continue
         e = own_entry(o) or {}
@@ -298,11 +292,8 @@ def main(path):
         t = o.get("Transform") or {}
         s = (t.get("scaleX"), t.get("scaleZ"))
         if LARGE in face:
-            large_names.add(o.get("Nickname"))
             scales["large"][s] += 1
         elif "/Creatures/" in face:
-            if parents and (s[0] or 3.0) < 2.9:     # a creature in a minion-sized deck (Stubborn Queen): resized too
-                large_names.add(o.get("Nickname"))
             scales["creature"][s] += 1
         elif "/Items/" in face or "/Field/" in face or "/N.M.E/" in face:
             scales["item/field/nme"][s] += 1
@@ -310,17 +301,6 @@ def main(path):
             scales["minion"][s] += 1
         else:
             scales["other"][s] += 1
-    for n in sorted(large_names - targets, key=str):
-        fail(f"large creature {n!r} in the save but not in resizeTargets")
-    for n in sorted(targets - large_names):
-        warn(f"resizeTargets {n!r}: no large creature card with that Nickname in the save")
-    small_named = Counter()
-    for o, _ in every:
-        face = (own_entry(o) or {}).get("FaceURL") or ""
-        if o.get("Name") in CARDS and o.get("Nickname") in targets and "/Creatures/" not in face:
-            small_named[o.get("Nickname")] += 1
-    for n, c in small_named.items():
-        fail(f"{c} non-creature card(s) named {n!r} would be resized to 3x by resizeTargets")
     for kind, c in scales.items():
         notes.append(f"card scale (x,z) {kind}: {dict(c.most_common(4))}")
     for o, parents in every:

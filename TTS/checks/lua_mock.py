@@ -7,8 +7,9 @@ Checks: Lua 5.2 / MoonSharp syntax only; no Lua patterns (every find, match, gma
 no plain flag is caught as it runs: MoonSharp fails long ones with "pattern too complex"); handlers are TTS events, none
 per frame; loading does nothing by itself and builds no UI; teams Red/Orange/Green -> Hearts, Blue/Purple/Pink -> Clubs,
 other seats None, Grey/Black untouched; hand zones shared on a side (a free seat's zones go to its first seated
-teammate and come back when someone sits there, kept through a save and load; other seats' zones never move); large
-cards scaled 3,1,3 three frames after leaving a container; turn markers cycle on a flip only; card details, the
+teammate and come back when someone sits there, kept through a save and load; other seats' zones never move); a
+creature's or auxiliary creature's card (by its picture's folder) scaled 3,1,3 three frames after leaving a container, no
+other; turn markers cycle on a flip only; card details, the
 rulebook panel (a search lists the pages its words name first, then those with a section heading as typed (pages.json "h":
 "item shop" Shops), then those with them as whole words, then the rest; a word
 without punctuation also in the text without it: "nme" finds N.M.E.; a timing tag as typed: "(-1/1CD)" finds the book's
@@ -16,8 +17,9 @@ without punctuation also in the text without it: "nme" finds N.M.E.; a timing ta
 word's start, every name typed with or without its punctuation listed first, cards where a word starts one of theirs before
 those holding it inside a longer word: "buff" before "debuff"; a word no card's name, kind, type, tag or series holds: the
 cards whose ability holds it, "piercing", never a word only across a line break; "burn" names only) on the
-website's data/tts.json and the repo's TTS/Rulebook/pages.json (at main, or pinned to the commit of the Rulebooks bag's
-PDF, as AutoCroissant tts_save writes it into the save; the seated
+website's data/tts.json and the repo's TTS/Rulebook/pages.json (fetched at the commit of the rulebook PDF's link, the
+PDF on the table before the Rulebooks bag's, else at main; one refused or failed: the host told once, a click that needs
+it why nothing opens; the seated
 players' panels built once the data is in, a player seated later's a moment after, none on use; the save's own UI kept, every id set exists, every onClick a function, spawns into the hand
 face down (at the pointer on a seat without one, once the card has gone), Rules buttons and searches turn the PDF to the right page, hidden cards stay hidden (a teammate's hand shown); the name plain,
 the ability in the website's palette (tts.json ac), every "<" of a text kept from starting a tag; every card's details at each
@@ -34,7 +36,7 @@ import os
 import re
 import sys
 from collections import Counter
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 from urllib.request import urlopen
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -59,12 +61,10 @@ TTS_EVENTS = {
 NEEDED = {"onLoad", "onSave", "onPlayerChangeColor", "onPlayerDisconnect", "onObjectLeaveContainer", "onObjectSpawn",
           "onObjectEnterZone", "onObjectRotate"}
 PER_FRAME = {"onUpdate", "onFixedUpdate"}
-LUA_TABLE = re.compile(r"(resizeTargets\s*=\s*\{\n)(.*?)(\n\})", re.DOTALL)        # as commands/tts_save.py
-LUA_ROW = re.compile(r'^(\s*)\[\s*"((?:[^"\\]|\\.)*)"\s*\]\s*=\s*(.*?)\s*,?\s*$', re.MULTILINE)
 RAW = "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/"
 LINK = re.compile(re.escape(RAW) + r"[^/]+/(.+)")
 REF = re.compile(re.escape(RAW) + r"([^/]+)/")
-PAGES_LINK = re.compile(re.escape(RAW) + r"(main|[0-9a-f]{40})/TTS/Rulebook/pages\.json")
+LARGE = ("Creatures/", "Auxiliary/Creatures/")              # Global.lua isLarge
 NOT_52 = [(r"//", "integer division"), (r"\bgoto\b", "goto"), (r"::", "label"), (r"&", "bitwise and"),
           (r"\|", "bitwise or"), (r"~(?!=)", "bitwise not/xor"), (r"<<|>>", "shift"), (r"\butf8\.", "utf8 lib"),
           (r"\bmath\.(type|tointeger|ult)\b", "5.3 math"), (r"\bstring\.(pack|unpack|packsize)\b", "5.3 string"),
@@ -159,6 +159,7 @@ def kind(name):
 class Player:
     def __init__(self, world, color):
         self._w, self.color, self.seated, self.steam_name, self._team = world, color, False, "", "None"
+        self.host = False
 
     @property
     def team(self):
@@ -172,6 +173,9 @@ class Player:
             raise RuntimeError(f"invalid team {value!r}")
         self._team = value
         self._w.log.append(("team", self.color, value))
+
+    def broadcast(self, message, color=None):
+        self._w.told.append((self.color, message))
 
     def getHandCount(self):                                 # the hand zones this seat holds
         return sum(z.owner == self.color for z in self._w.zones)
@@ -204,6 +208,7 @@ class Obj:
         self._w, self.name, self.type, self._name, self._guid = world, name, kind(name), nickname, guid
         self._data, self.destroyed, self.is_face_down, self.Book = data or {}, False, False, None
         self.pos = (1, 1, 1)
+        self.scale = tuple((self._data.get("Transform") or {}).get(f"scale{k}", 1.0) for k in "XYZ")
         if name == "Custom_PDF":
             self.Book = Book(world)
 
@@ -225,7 +230,11 @@ class Obj:
     def setScale(self, v):
         if self.destroyed:
             raise RuntimeError("setScale on a destroyed object")
-        self._w.log.append(("scale", self._guid, (v["x"], v["y"], v["z"])))
+        self.scale = tuple(self._w.from_lua(v))
+        self._w.log.append(("scale", self._guid, self.scale))
+
+    def getScale(self):
+        return self._w.vec(*self.scale)
 
     def setName(self, n):
         self._name = n
@@ -401,7 +410,8 @@ class World:
         self.objects = [Obj.of(self, d) for d in save.get("ObjectStates") or [] if d.get("Name") != "HandTrigger"]
         where = {o.get("GUID"): o.get("Transform") for o in walk(save.get("ObjectStates")) if o.get("Name") == "HandTrigger"}
         self.zones = [Zone(self, guid, owner, where.get(guid)) for guid, owner in zones]
-        g.Player = self.lua.table_from(self.players)
+        g.Player = self.lua.table_from({**self.players, "getPlayers": lambda: self.lua.table_from(
+            [p for p in self.players.values() if p.seated])})
         g.Wait, g.UI, g.Hands = self.wait, self.ui, Hands(self)
         g.JSON = self.lua.table_from({"decode": lambda s: self.to_lua(json.loads(s)),
                                       "encode": lambda t: json.dumps(self.from_lua(t))})
@@ -872,14 +882,9 @@ def main():
     with open(save_arg(), encoding="utf-8") as f:
         save = json.load(f)
     script = save.get("LuaScript") or ""
-    lua = os.path.join(REPO, "TTS", "Global.lua")
-    if save_arg() == SAVE and os.path.exists(lua):     # the repo's save: Global.lua as Card sync writes it in
+    lua = sys.argv[2] if len(sys.argv) > 2 else os.path.join(REPO, "TTS", "Global.lua")
+    if len(sys.argv) > 2 or save_arg() == SAVE:         # the repo's save: Global.lua, as Card sync writes it in
         with open(lua, encoding="utf-8") as f:
-            text = f.read()
-        now, mine = LUA_TABLE.search(script), LUA_TABLE.search(text)
-        script = text[:mine.start(2)] + now.group(2) + text[mine.end(2):] if now and mine else text
-    if len(sys.argv) > 2:
-        with open(sys.argv[2], encoding="utf-8") as f:
             script = f.read()
     with open(os.path.join(REPO, "TTS", "Rulebook", "pages.json"), encoding="utf-8") as f:
         pages_text = f.read()
@@ -892,13 +897,6 @@ def main():
         hits = [m.group(0) for m in re.finditer(pattern, code)]
         check(not hits, f"Lua 5.2: no {what}" + (f" (found {hits[:3]})" if hits else ""))
     check(not any("\\u{" in s for s in strings), "Lua 5.2: no \\u{} escapes")
-    m = LUA_TABLE.search(script)
-    rows = LUA_ROW.findall(m.group(2)) if m else []
-    lines = [x for x in m.group(2).split("\n") if x.strip()] if m else []
-    check(bool(m) and rows and len(rows) == len(lines) and not any("--" in x for x in lines),
-          f"resizeTargets in the updater's shape ({len(rows)} rows)")
-    targets = [k.replace('\\"', '"').replace("\\\\", "\\") for _, k, _ in rows]
-
     zones = [(o["GUID"], o.get("FogColor")) for o in walk(save.get("ObjectStates")) if o.get("Name") == "HandTrigger"]
     zones.append(("w00001", "White"))                       # a seat on no side: its zone never moves
     homes = dict(zones)
@@ -935,9 +933,18 @@ def main():
           f"onLoad: players told which zones they hold {w.told}")
     check(not w.ui.builds, "loading builds no panels")
     urls, pdf = [u for u, _ in w.web], pdf_ref(save)
-    refs = [m.group(1) for u in urls if (m := PAGES_LINK.fullmatch(u))]
-    check(len(urls) == 2 and f"{SITE_URL}/data/tts.json" in urls and len(refs) == 1 and refs[0] in ("main", pdf),
-          f"fetches tts.json and pages.json, at main or pinned with the Rulebooks PDF ({pdf}): {urls}")
+    check(pdf and sorted(urls) == sorted([f"{SITE_URL}/data/tts.json", f"{RAW}{pdf}/TTS/Rulebook/pages.json"]),
+          f"fetches tts.json, and pages.json at the commit of the Rulebooks bag's PDF ({pdf}): {urls}")
+    rulebooks = next(o for o in save["ObjectStates"] if o.get("Nickname") == "Rulebooks")
+    def book(url):
+        return {"Name": "Custom_PDF", "Nickname": "Rulebook", "GUID": "bk0001", "CustomPDF": {"PDFUrl": url}}
+    for what, objs, ref in [("on the table", [rulebooks, book(f"{RAW}{'a' * 40}/TTS/Rulebook/Rulebook.pdf")], "a" * 40),
+                            ("only in the bag, another PDF on the table", [book("https://example.org/Rulebook.pdf"), rulebooks], pdf),
+                            ("nowhere", [{**rulebooks, "ContainedObjects": []}], "main")]:
+        at = World(script, {"ObjectStates": objs}, [])
+        at.run(at.g.onLoad, "", what="onLoad")
+        got = [u for u, _ in at.web if u.endswith("pages.json")]
+        check(got == [f"{RAW}{ref}/TTS/Rulebook/pages.json"], f"the rulebook PDF {what}: its pages.json at {ref[:8]} {got}")
     check("Find a card" in w.table_menu, "right-click the table: Find a card")
     bag = next((o for o in w.objects if o.type == "Bag" and o.getName() == "Rulebooks"), None)
     check(bag is not None and [x[0] for x in w.menus.get(bag, [])] == ["Contents and search"],
@@ -1000,41 +1007,50 @@ def main():
     # ---- onObjectLeaveContainer: large cards, menus ----
     w.seat("Red", "Blue")
     deck = Obj(w, "Deck", "Minions", "deck01")
-    for i, name in enumerate(targets):
+    def card_of(path, guid, name="CardCustom", scale=2.0):
+        return Obj.of(w, {"Name": name, "Nickname": "Any name", "GUID": guid, "CardID": 100, "CustomDeck": {"1": {"FaceURL": f"{RAW}main/{quote(path)}"}},
+                          "Transform": {"scaleX": scale, "scaleY": 1.0, "scaleZ": scale}})
+    scaled = lambda: [e for e in w.log if e[0] == "scale"]
+    creature, aux = "Creatures/Other/2 Stars/Stubborn_Queen.png", "Auxiliary/Creatures/Militron_(No_Armor).png"
+    for path, name in ((creature, "CardCustom"), (aux, "CardCustom"), (aux, "Card")):
         w.log.clear()
-        card = Obj(w, "CardCustom", name, f"c{i:05}")
-        w.g.onObjectLeaveContainer(deck, card)
-        early = [e for e in w.log if e[0] == "scale"]
+        w.g.onObjectLeaveContainer(deck, card_of(path, "large1", name))
+        early = scaled()
         w.wait.flush()
-        check(not early and w.log == [("wait.frames", 3), ("scale", card.getGUID(), (3, 1, 3))], f"{name!r} resized")
-    if targets:
+        check(not early and w.log == [("wait.frames", 3), ("scale", "large1", (3, 1, 3))], f"{path} ({name}) resized three frames after leaving")
+    for path, name, scale in [("Auxiliary/Minions/Offensive/1 Stars/Creatures.png", "CardCustom", 2.0), ("Items/Heal/2 Stars/A.png", "CardCustom", 2.0),
+                              (creature, "CardCustom", 3.0), (creature, "Deck", 2.0), (creature, "Custom_Tile", 2.0)]:
         w.log.clear()
-        card = Obj(w, "CardCustom", targets[0], "again1")
-        w.call("onObjectLeaveContainer", deck, card)
-        w.call("onObjectLeaveContainer", deck, card)
-        check([e for e in w.log if e[0] == "scale"] == [("scale", "again1", (3, 1, 3))] * 2, "resized every time it leaves")
-        check([x[0] for x in w.menus.get(card, [])] == ["Card details"], "Card details added once per card")
-        w.log.clear()
-        card = Obj(w, "CardCustom", targets[0], "gone01")
-        w.g.onObjectLeaveContainer(deck, card)
-        card.destroyed = True
-        w.run(lambda: None, what="destroyed before the wait")
-        check(not any(e[0] == "scale" for e in w.log), "destroyed before the wait: no resize")
-        for obj, what in [(Obj(w, "CardCustom", "Ditto", "ditto1"), "non-target card"),
-                          (Obj(w, "CardCustom", targets[0].lower(), "lower1"), "lower-case name"),
-                          (Obj(w, "Deck", targets[0], "deck02"), "deck named like a target"),
-                          (Obj(w, "Custom_Tile", targets[0], "tile01"), "tile named like a target")]:
-            w.log.clear()
-            w.call("onObjectLeaveContainer", deck, obj)
-            check(not w.log, f"{what}: not resized")
-        w.log.clear()
-        a = Obj(w, "CardCustom", targets[-1], "same01")
-        w.g.onObjectLeaveContainer(bag, a)
-        a.destroyed = True
-        b = Obj(w, "CardCustom", targets[-1], "same01")
-        w.run(w.g.onObjectLeaveContainer, bag, b, what="re-enter then leave again")
-        check([e for e in w.log if e[0] == "scale"] == [("scale", "same01", (3, 1, 3))],
-              "re-enter then leave again (same GUID): new object resized once, old skipped")
+        w.call("onObjectLeaveContainer", deck, card_of(path, "other1", name, scale))
+        check(not scaled(), f"{path} ({name}, scale {scale}): not resized")
+    want, got = set(), set()                                # every card of the save as it leaves its deck or bag, at that deck's size
+    def leave(objs, scale=None):
+        for d in objs or []:
+            if d.get("Name") in ("Card", "CardCustom") and scale:
+                o = Obj.of(w, d)
+                o.scale = scale
+                w.log.clear()
+                w.call("onObjectLeaveContainer", deck, o)
+                if (face_path(d) or "").startswith(LARGE) and scale[0] != 3:
+                    want.add(d.get("Nickname"))
+                got.update([d.get("Nickname")] * len(scaled()))
+            t = d.get("Transform") or {}
+            leave(d.get("ContainedObjects"), (t["scaleX"], t["scaleY"], t["scaleZ"]) if d.get("Name") == "Deck" else (1.0, 1.0, 1.0))
+    leave(save["ObjectStates"])
+    check(got == want and got, f"the save's cards resized out of their decks: the creatures in smaller ones, no other {sorted(got)}")
+    w.log.clear()
+    card = card_of(aux, "again1")
+    w.call("onObjectLeaveContainer", deck, card)
+    card.scale = (2.0, 1.0, 2.0)
+    w.call("onObjectLeaveContainer", deck, card)
+    check(scaled() == [("scale", "again1", (3, 1, 3))] * 2, "resized every time it leaves")
+    check([x[0] for x in w.menus.get(card, [])] == ["Card details"], "Card details added once per card")
+    w.log.clear()
+    a, b = card_of(aux, "same01"), card_of(aux, "same01")
+    w.g.onObjectLeaveContainer(bag, a)
+    a.destroyed = True
+    w.run(w.g.onObjectLeaveContainer, bag, b, what="re-enter then leave again")
+    check(scaled() == [("scale", "same01", (3, 1, 3))], "re-enter then leave again (same GUID): new object resized once, old skipped")
 
     # ---- turn markers ----
     markers = [o for o in w.objects if o.getName() in ("Has not taken its turn", "Is taking its turn", "Has taken its turn")]
@@ -1071,7 +1087,8 @@ def main():
     w.call("onObjectLeaveContainer", deck, target)
     menu = dict(w.menus.get(target, []))
     w.run(menu["Card details"], "Red", what="Card details before the data")
-    check(("Red", "Card details are still loading.") in w.told and not w.ui.builds, "before the data: 'still loading'")
+    check(w.told[-1:] == [("Red", "The card list is still loading. If Tabletop Simulator asks about internet access, the host needs to "
+                           "allow it (Settings > Mod Permissions).")] and not w.ui.builds, f"before the data: why nothing opens {w.told[-1:]}")
     w.respond(details_raw, pages_text)
     ui = w.ui
     check(len(ui.builds) == 1 and "Red_d1" in ui.ids and "Blue_d1" in ui.ids and not any(i.startswith("Orange_") for i in ui.ids),
@@ -1639,7 +1656,7 @@ def main():
             if b:
                 w5.call("spawnNamed", red5, None, b)
             if not b or spawn_label(ui5, b) != f"+ {name}" or len(w5.spawns) != 1 \
-                    or face_path(w5.spawns[0]["data"]) != path:
+                    or face_path(w5.spawns[0]["data"]) != path or path.startswith(LARGE) and w5.spawns[0]["scale"] != [3, 1, 3]:
                 bad.append((c["n"], f"+ {name}"))
         w5.call("closeDetails", red5, None, "Red_d1_close")
     check(not bad and cut, f"every card's details at each size ({len(cards)} cards): the text the kind line, stats and ability "
@@ -1648,21 +1665,46 @@ def main():
           f"line by line, drawn as one text would (type words in their colours: {inked_n}), each hover its rule ({len(bad)} wrong) {bad[:5]}; "
           f"{termed} terms with their definition, {len(without)} card sizes without all of theirs {without[:5]}")
 
-    # ---- the website offline ----
+    # ---- a download refused or failed ----
+    told_cards = "The card list couldn't be downloaded, so Card details and Find a card won't open. "
+    told_pages = "The rulebook's page list couldn't be downloaded, so the rulebook's Contents and search and the Rules buttons won't open. "
+    host_can = "If Tabletop Simulator blocked it, the host can allow it in Settings > Mod Permissions, then load this table again."
     w3 = World(script, save, zones)
-    w3.seat("Red")
-    w3.run(w3.g.onLoad, "", what="onLoad (offline)")
-    w3.respond(None, None)
-    w3.run(w3.g.showDetails, "Red", Obj.of(w3, cards[0]), what="Card details offline")
-    w3.run(w3.g.openRulebook, "Red", what="rulebook offline")
-    check(("Red", "Card details are still loading.") in w3.told and any("not loaded" in x for x in w3.logs)
-          and not w3.ui.builds, "website offline: 'still loading', logged, no panels")
+    w3.seat("Red", "Blue")
+    w3.players["Blue"].host = True
+    w3.run(w3.g.onLoad, "", what="onLoad (refused)")
+    w3.told.clear(), w3.shout.clear()
+    for _, cb in w3.web:
+        cb(w3.to_lua({"is_error": True, "error": "blocked", "text": ""}))
+    w3.wait.flush()
+    check(w3.told == [("Blue", told_cards + told_pages + "If Tabletop Simulator blocked it, allow it in Settings > Mod Permissions, then "
+                       "load this table again.")] and not w3.shout, f"both downloads refused: the host told once {w3.told} {w3.shout}")
+    w3.told.clear()
+    w3.run(w3.g.showDetails, "Red", Obj.of(w3, cards[0]), what="Card details (refused)")
+    w3.run(w3.g.openFinder, "Red", what="Find a card (refused)")
+    w3.run(w3.g.openRulebook, "Red", what="rulebook (refused)")
+    check(w3.told == [("Red", told_cards + host_can)] * 2 + [("Red", told_pages + host_can)] and not w3.ui.builds,
+          f"a click then: why nothing opens {w3.told}")
+    for what, answer in [("a 404", {"is_error": False, "response_code": 404, "text": "404: Not Found"}),
+                         ("not JSON", {"is_error": False, "response_code": 200, "text": "<html>"})]:
+        w7 = World(script, {"ObjectStates": []}, [])       # no host at the table: everyone is told
+        w7.seat("Red")
+        w7.run(w7.g.onLoad, "", what="onLoad")
+        w7.shout.clear()
+        for url, cb in w7.web:
+            w7.run(cb, w7.to_lua(answer if "tts.json" in url else {"is_error": False, "response_code": 200, "text": pages_text}), what=url)
+        check(len(w7.shout) == 1 and w7.shout[0].startswith(told_cards + "If "), f"tts.json {what}, the pages in: told of the card list only {w7.shout}")
+    w8 = World(script, {"ObjectStates": []}, [])
+    w8.g.WebRequest = w8.lua.eval("{get = function() error('no network access') end}")
+    w8.run(w8.g.onLoad, "", what="onLoad (WebRequest.get fails)")
+    check(len(w8.shout) == 1 and told_cards + told_pages in w8.shout[0], f"WebRequest.get itself failing: told the same {w8.shout}")
 
     for world in (w, w2, w3, w4, w5):
         hits = list(world.lua.eval("PATTERN_HITS").values())
         check(not hits, f"no Lua patterns {hits[:3]}")
         check(not world.ui.unknown, f"every UI id set exists {world.ui.unknown[:3]}")
         check(not world.prints, f"no prints {world.prints[:3]}")
+        check(world is w3 or not world.logs, f"the data in: nothing logged {world.logs[:3]}")
 
 
 try:

@@ -4,9 +4,9 @@
 python3 drift.py [save.json] [baseline.json | TTSCardMaker-ref]   (default ref 954a31fc, the last hand edit of the save)
 Allowed: repo link refs, links to a moved file (the old path gone from main, the new one on it), card Nicknames, card
 CustomDeck keys and CardIDs, deck DeckIDs/CustomDeck, cards added to or
-removed from decks, the Rulebooks bag's contents, the resizeTargets rows, and the global script as TTS/Global.lua holds
-it (since 2026-10-30 the updater writes it; a mismatch fails). Everything else is listed and fails: a card's
-Description, GMNotes, Memo, Tags and scripts are the team's (2026-10-22).
+removed from decks, the Rulebooks bag's contents, and the global script, TTS/Global.lua byte for byte (the updater writes
+it; a mismatch fails). Everything else is listed and fails: a card's Description, GMNotes, Memo, Tags and scripts are the
+team's (2026-10-22).
 """
 import json
 import os
@@ -26,7 +26,6 @@ CARDS = ("Card", "CardCustom")
 CARD_FREE = {"Nickname", "CardID", "CustomDeck"}
 DECK_FREE = {"DeckIDs", "CustomDeck", "ContainedObjects"}
 PATHS = re.compile(r"https://raw\.githubusercontent\.com/MichaelJSr/TTSCardMaker/REF/([^\"\\\s]+)")   # in norm()'s text
-LUA_TABLE = re.compile(r"(resizeTargets\s*=\s*\{\n)(.*?)(\n\})", re.S)
 RULEBOOKS = "Rulebooks"     # tts_save fills this bag with the rulebook's pages (AutoCroissant tts_save._rulebook)
 
 fails, notes = [], []
@@ -141,23 +140,11 @@ def kids(la, lb, where, stats, deck, pages=False):
             fails.append(f"{where}: added card {o.get('GUID')} not at the bottom")
 
 
-def lua_rest(text):
-    return LUA_TABLE.sub(r"\1\3", text or "")
-
-
-def from_file(name):
-    """TTS/<name> at REF, or None"""
-    data = file_at(REF, f"TTS/{name}")
-    return data.decode("utf-8").replace("\r\n", "\n") if data is not None else None
-
-
 def main(path, base_arg):
     cur = json.load(open(path, encoding="utf-8"))
     base = load_base(base_arg)
-    lua = from_file("Global.lua")
-    # the updater writes the script: the file is the baseline
-    if norm(lua_rest(lua)) != norm(lua_rest(cur.get("LuaScript"))):
-        fails.append("LuaScript differs from TTS/Global.lua outside resizeTargets (the next save update writes it)")
+    if (file_at(REF, "TTS/Global.lua") or b"").decode("utf-8") != cur.get("LuaScript"):    # the updater writes the file in
+        fails.append("LuaScript is not TTS/Global.lua byte for byte (the next save update writes it)")
     base["LuaScript"] = cur.get("LuaScript")
     for k in (set(base) | set(cur)) - {"ObjectStates", "LuaScript"}:
         if norm(base.get(k)) != norm(cur.get(k)):

@@ -1,25 +1,12 @@
 -- Impossibility Simulator: seat teams, hand zones shared on a side, large cards resized out of containers, card details,
 -- turn markers.
--- The save's global script: edit this file (TTS/Global.lua), never the save; Card sync writes it into the save.
+-- The save's global script: edit this file (TTS/Global.lua), never the save; Card sync writes it into the save as it is
+-- (Tabletop Simulator 2.0 asks each host again about a script that changed).
 
 -- Seat -> TTS team; other seats get "None"
 local TEAMS = {
     Red  = "Hearts", Orange = "Hearts", Green = "Hearts",
     Blue = "Clubs",  Purple = "Clubs",  Pink  = "Clubs",
-}
-
-local LARGE_CARD_SCALE = {x=3, y=1, z=3}
-
--- Large cards by Nickname: the save updater (AutoCroissant tts_save) fills these rows from Auxiliary/Creatures and
--- the creatures a minions deck includes
-local resizeTargets = {
-    ["Azamoth The Possessed Vessel"] = true,
-    ["Igor Roballtowski"]            = true,
-    ["Mettaton EX"]                  = true,
-    ["Mettaton NEO"]                 = true,
-    ["Militron (No Armor)"]          = true,
-    ["Morpho Knight"]                = true,
-    ["Shadow Queen"]                 = true,
 }
 
 -- Hand zones shared on a side: a zone belongs to its own seat's colour while someone sits there; a free seat's zones go
@@ -86,15 +73,6 @@ function onLoad(saved)
     loadCardDetails()
 end
 
-function onObjectLeaveContainer(container, obj)
-    cardMenu(obj)                                      -- Card details on a card taken out of a deck or bag
-    if obj.type ~= "Card" or not resizeTargets[obj.getName()] then return end
-    -- after the take has placed it
-    Wait.frames(function()
-        if not obj.isDestroyed() then obj.setScale(LARGE_CARD_SCALE) end
-    end, 3)
-end
-
 -- Card details: right-click a card > Card details, in hand too (right-click the table > Find a card: any card). Cards
 -- spawned from the panels go into the player's hand. Panels only that player sees (up to three at once): drag one by its
 -- title bar, A- / A+
@@ -111,6 +89,7 @@ end
 -- players' panels are built (a player seated later: a moment after sitting). No Lua patterns over long text (MoonSharp's
 -- are limited): plain finds only.
 local DETAILS_URL = "https://michaeljsr.github.io/TTSCardMaker/data/tts.json"
+-- main's page list, for a table without the rulebook PDF (pagesUrl)
 local PAGES_URL = "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/main/TTS/Rulebook/pages.json"
 local RAW_PREFIX = "https://raw.githubusercontent.com/"
 local RAW_MAIN = "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/main/"
@@ -133,6 +112,41 @@ local sizeOf, shown, opened, menued, cardIndex = {}, {}, 0, setmetatable({}, {__
 local function decode(text)
     local ok, data = pcall(JSON.decode, text or "")
     return ok and type(data) == "table" and data or nil
+end
+
+-- %XX escapes decoded (no patterns)
+local function unescape(s)
+    local out, i = {}, 1
+    while true do
+        local j = s:find("%", i, true)
+        if not j then table.insert(out, s:sub(i)) break end
+        table.insert(out, s:sub(i, j - 1))
+        local code = tonumber(s:sub(j + 1, j + 2), 16)
+        table.insert(out, code and string.char(code) or "%")
+        i = code and j + 3 or j + 1
+    end
+    return table.concat(out)
+end
+
+-- a repo link's path (raw.githubusercontent.com/owner/repo/ref/<path>), or nil
+local function pathOf(url)
+    if not url or url:sub(1, #RAW_PREFIX) ~= RAW_PREFIX then return nil end
+    local at = #RAW_PREFIX + 1
+    for _ = 1, 3 do
+        local slash = url:find("/", at, true)
+        if not slash then return nil end
+        at = slash + 1
+    end
+    return unescape(url:sub(at))
+end
+
+-- a card's PNG path by its picture, or nil
+local function facePath(obj)
+    local url = (obj.getCustomObject() or {}).face
+    if not url then
+        for _, deck in pairs(obj.getData().CustomDeck or {}) do url = deck.FaceURL break end
+    end
+    return pathOf(url)
 end
 
 local BUTTON = "#c7d2fe|#e0e7ff|#a5b4fc|#c7d2fe80"     -- light lavender (normal|hover|pressed|disabled), dark text
@@ -321,6 +335,48 @@ local function typedMinus(s)
     return table.concat(out)
 end
 
+-- the two downloads: what each is and what needs it. One refused (Tabletop Simulator 2.0 asks the host before a script
+-- uses the internet) or failed is told to the host once, both in one message; a click that needs it says why nothing opens
+local DOWNLOADS = {cards = {"The card list", "Card details and Find a card"},
+    pages = {"The rulebook's page list", "the rulebook's Contents and search and the Rules buttons"}}
+local failed, hostTold = {}, false
+local function lost(what)
+    return DOWNLOADS[what][1] .. " couldn't be downloaded, so " .. DOWNLOADS[what][2] .. " won't open. "
+end
+
+local function downloadFailed(what, reason)
+    log(DOWNLOADS[what][1] .. ": " .. tostring(reason))
+    failed[what] = true
+    if hostTold then return end
+    hostTold = true
+    Wait.time(function()                               -- a moment later: the other one's answer is in too
+        local text = (failed.cards and lost("cards") or "") .. (failed.pages and lost("pages") or "")
+            .. "If Tabletop Simulator blocked it, allow it in Settings > Mod Permissions, then load this table again."
+        local told = false
+        for _, p in ipairs(Player.getPlayers()) do
+            if p.host then p.broadcast(text, {1, 0.6, 0.6}) told = true end
+        end
+        if not told then broadcastToAll(text, {1, 0.6, 0.6}) end   -- a dedicated server: no host at the table
+    end, 2)
+end
+
+local function notReady(what, color)                   -- why a click opens nothing
+    broadcastToColor(failed[what] and lost(what)
+        .. "If Tabletop Simulator blocked it, the host can allow it in Settings > Mod Permissions, then load this table again."
+        or DOWNLOADS[what][1] .. " is still loading. If Tabletop Simulator asks about internet access, the host needs to allow it "
+        .. "(Settings > Mod Permissions).", color, {1, 0.6, 0.6})
+end
+
+local function fetch(what, url, done)
+    local ok, err = pcall(function()
+        WebRequest.get(url, function(r)
+            local code = tonumber(r.response_code) or 200    -- a 404 is no is_error
+            if r.is_error then downloadFailed(what, r.error) elseif code >= 400 then downloadFailed(what, "HTTP " .. code) else done(r.text) end
+        end)
+    end)
+    if not ok then downloadFailed(what, err) end
+end
+
 -- the fetched data, decoded once it is in (prepare) or when first needed
 local detailsRaw, pagesRaw = nil, nil
 local function ensureData()
@@ -331,12 +387,13 @@ local function ensureData()
             for tag in pairs(data.tags or {}) do tagCase[tag:upper()] = tag end
             details = data
         else
-            log("Card details: data/tts.json not readable")
+            downloadFailed("cards", "not readable")
         end
     end
     if pagesRaw then
         local book = decode(pagesRaw)
         pagesRaw = nil
+        if not (book and book.pages) then downloadFailed("pages", "not readable") end
         for i, page in ipairs(book and book.pages or {}) do
             local num = tonumber(page.num)
             if num and num == math.floor(num) and chapterPage[num] == nil then chapterPage[num] = i - 1 end
@@ -360,17 +417,36 @@ local function addMenu(obj)
     end
 end
 
+-- the page list beside the rulebook PDF the table has (on it, else in the Rulebooks bag), by the PDF's own link: that
+-- commit's, so its pages are the PDF's; else main's
+local PDF_PATH = "TTS/Rulebook/Rulebook.pdf"
+local function pagesUrl()
+    local function beside(d)                           -- a PDF's data
+        local url = d.Name == "Custom_PDF" and (d.CustomPDF or {}).PDFUrl or nil
+        if pathOf(url) == PDF_PATH then return url:sub(1, #url - #"Rulebook.pdf") .. "pages.json" end
+    end
+    local inBag
+    for _, o in ipairs(getObjects()) do
+        if o.name == "Custom_PDF" then
+            local url = beside(o.getData())
+            if url then return url end
+        elseif o.type == "Bag" and o.getName() == "Rulebooks" then
+            for _, d in ipairs(o.getData().ContainedObjects or {}) do inBag = inBag or beside(d) end
+        end
+    end
+    return inBag or PAGES_URL
+end
+
 function loadCardDetails()
     Wait.time(function()                               -- a moment after the load: the menus and the downloads only
         baseXml = UI.getXmlTable() or {}
         for _, obj in ipairs(getObjects()) do addMenu(obj) end
         addContextMenuItem("Find a card", function(color, at) openFinder(color, at) end)   -- right-click the table
-        WebRequest.get(DETAILS_URL, function(r)
-            if r.is_error then log("Card details: not loaded (" .. tostring(r.error) .. ")") return end
-            detailsRaw = r.text
+        fetch("cards", DETAILS_URL, function(text)
+            detailsRaw = text
             Wait.time(prepare, 2)
         end)
-        WebRequest.get(PAGES_URL, function(r) if not r.is_error then pagesRaw = r.text end end)
+        fetch("pages", pagesUrl(), function(text) pagesRaw = text end)
     end, 3)
 end
 
@@ -389,35 +465,24 @@ function seatPanels(color)                             -- a player seated after 
     end
 end
 
+-- large cards, by their picture's folder: played at creature size, whatever deck or bag they come out of (a few are in
+-- the Minions decks, smaller)
+local LARGE_CARD_SCALE = {3, 1, 3}
+local function isLarge(path)
+    return path ~= nil and (path:find("Creatures/", 1, true) == 1 or path:find("Auxiliary/Creatures/", 1, true) == 1)
+end
+
+function onObjectLeaveContainer(_, obj)
+    addMenu(obj)                                       -- Card details on a card taken out of a deck or bag
+    if obj.type ~= "Card" then return end
+    Wait.frames(function()                             -- after the take has placed it
+        if obj.isDestroyed() or obj.getScale().x == LARGE_CARD_SCALE[1] then return end
+        if isLarge(facePath(obj)) then obj.setScale(LARGE_CARD_SCALE) end
+    end, 3)
+end
+
 function onObjectSpawn(obj) addMenu(obj) end
-function cardMenu(obj) addMenu(obj) end                -- for the handlers above this section
 function onObjectEnterZone(zone, obj) if zone.type == "Hand" then addMenu(obj) end end   -- cards drawn into a hand
-
--- %XX escapes decoded (no patterns)
-local function unescape(s)
-    local out, i = {}, 1
-    while true do
-        local j = s:find("%", i, true)
-        if not j then table.insert(out, s:sub(i)) break end
-        table.insert(out, s:sub(i, j - 1))
-        local code = tonumber(s:sub(j + 1, j + 2), 16)
-        table.insert(out, code and string.char(code) or "%")
-        i = code and j + 3 or j + 1
-    end
-    return table.concat(out)
-end
-
--- a repo link's path (raw.githubusercontent.com/owner/repo/ref/<path>), or nil
-local function pathOf(url)
-    if not url or url:sub(1, #RAW_PREFIX) ~= RAW_PREFIX then return nil end
-    local at = #RAW_PREFIX + 1
-    for _ = 1, 3 do
-        local slash = url:find("/", at, true)
-        if not slash then return nil end
-        at = slash + 1
-    end
-    return unescape(url:sub(at))
-end
 
 local function handOf(c)                               -- objects in all of a seat's hand zones ({} for none)
     local out = {}
@@ -446,11 +511,7 @@ local function cardPath(obj, color)
             end
         end
     end
-    local url = (obj.getCustomObject() or {}).face
-    if not url then
-        for _, deck in pairs(obj.getData().CustomDeck or {}) do url = deck.FaceURL break end
-    end
-    return pathOf(url)
+    return facePath(obj)
 end
 
 -- text shown as it is: rich text has no escape, so each "<" gets an empty <b></b> after it (never the start of a tag)
@@ -1108,7 +1169,7 @@ end
 -- in the panel already showing this card, else a closed one, else the one opened longest ago
 function showDetails(color, obj)
     ensureData()
-    if not details then broadcastToColor("Card details are still loading.", color, {1, 0.6, 0.6}) return end
+    if not details then notReady("cards", color) return end
     local path = cardPath(obj, color)
     local card = path and (details.cards[path] or byName(obj.getName()))   -- renamed since this copy: by its name
     if not card then broadcastToColor("No details for this card.", color, {1, 0.6, 0.6}) return end
@@ -1168,7 +1229,8 @@ function openRules(player, _, id)
     local chapter = open and n and open.rules and details.chapters[open.rules[n]]
     if not chapter then return end
     local page = chapterPage[tonumber(chapter.num)] or pageOfTitle[chapter.title]
-    if not page then broadcastToColor("The rulebook's pages aren't loaded yet.", color, {1, 0.6, 0.6}) return end
+    if #bookPages == 0 then notReady("pages", color) return end
+    if not page then broadcastToColor("The rulebook has no page for " .. chapter.title .. ".", color, {1, 0.6, 0.6}) return end
     withRulebook(color, function(book)
         book.Book.setPage(page)
         broadcastToColor("Rulebook: " .. chapter.title .. " (page " .. (page + 1) .. ")", color, {1, 1, 1})
@@ -1291,12 +1353,9 @@ local function spawnCard(path, name, pos, spin, color)
     local known = cardIndex[path]
     local data = known and known.data or madeCard(path, details.cards[path] or {n = name})
     local face = faceOf(data)
-    local scale = known and known.scale or scaleOfBack[pathOf(face.BackURL) or ""] or {1, 1, 1}
+    local scale = isLarge(path) and LARGE_CARD_SCALE or known and known.scale or scaleOfBack[pathOf(face.BackURL) or ""] or {1, 1, 1}
     data.GUID = nil
-    spawnObjectData({data = data, position = pos, rotation = {0, spin or 0, hand and 180 or 0}, scale = scale,
-        callback_function = function(o)
-            if resizeTargets[o.getName()] then o.setScale(LARGE_CARD_SCALE) end
-        end})
+    spawnObjectData({data = data, position = pos, rotation = {0, spin or 0, hand and 180 or 0}, scale = scale})
 end
 
 function spawnNamed(player, _, id)                     -- beside the card the panel is about, fanned out
@@ -1517,7 +1576,7 @@ end
 
 function openRulebook(color)
     ensureData()
-    if #bookPages == 0 then broadcastToColor("The rulebook's pages are still loading.", color, {1, 0.6, 0.6}) return end
+    if #bookPages == 0 then notReady("pages", color) return end
     ensurePanels(color, function()
         rbOpen[color] = ""
         listPages(color, "")
@@ -1657,7 +1716,7 @@ end
 
 function openFinder(color, at)
     ensureData()
-    if not details then broadcastToColor("Card details are still loading.", color, {1, 0.6, 0.6}) return end
+    if not details then notReady("cards", color) return end
     ensurePanels(color, function()
         local was = fcOpen[color]
         fcOpen[color] = {query = was and was.query or "", at = at or (was and was.at), spawned = 0}
