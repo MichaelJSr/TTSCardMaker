@@ -422,7 +422,7 @@ class World:
         g.printToColor = lambda msg, who, color=None: self.prints.append(msg)
         g.print = lambda *a: self.prints.append(" ".join(map(str, a)))
         g.log = lambda *a: self.logs.append(" ".join(map(str, a)))
-        g.getSeatedPlayers = lambda: self.lua.table_from([c for c in SEATS if self.players[c].seated])
+        g.getSeatedPlayers = lambda: self.lua.table_from([c for c, p in self.players.items() if p.seated and c not in ("Grey", "Black")])
         g.getObjects = lambda: self.lua.table_from(self.objects)
         g.getObjectFromGUID = lambda guid: next((o for o in self.objects + self.zones if o.getGUID() == guid), None)
         g.addContextMenuItem = lambda label, fn: self.table_menu.__setitem__(label, fn)
@@ -1579,6 +1579,14 @@ def main():
         w6.run(w6.g.showDetails, "Red", Obj.of(w6, cards[0]), what="Card details: terms")
         got = {"".join(c[0] for c in drawn(t)): tip for _, els, _ in ability_lines(w6.ui, "Red_d1") for t, tip in els if tip}
         check(got == want, f"a term its definition on hover {got}")
+    w7 = World(script, save, zones)                         # a seat only Tabletop Simulator 2.0 has
+    w7.players["Navy"] = Player(w7, "Navy")
+    w7.seat("Navy")
+    w7.g.onLoad("")
+    w7.wait.flush()
+    w7.respond(json.dumps(details), pages_text)
+    w7.run(w7.g.showDetails, "Navy", Obj.of(w7, cards[0]), what="Card details: a seat of 2.0's")
+    check(w7.ui.on("Navy_d1") and bool(w7.ui.values.get("Navy_d1_title")), "Card details open at a seat only 2.0 has")
     inks = {}
     for _, els, _ in laid:
         for t, _ in els:
