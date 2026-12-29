@@ -435,6 +435,7 @@ export function colourize(paras, text, colors, field, statuses = null, base = nu
 }
 const INK_CELLS = 600000;                            // typedAt's alignment at most this many cells
 const LINE_INK = [15, 0.75];                          // psd_edit.LINE_INK: a line's own colour, this many of its letters and share
+const TYPED_ON = /^(?:[\p{L}\p{N}]|[./]\d|['\u2019][\p{L}\p{N}]|%)/u;   // psd_edit.TYPED_ON: letters typed onto a word
 /** The longest common letters of was and now as [[a0, a1, b0, b1, kept]] (typedAt's); null past INK_CELLS. */
 function align(was, now) {
   const n = was.length, m = now.length;
@@ -456,11 +457,13 @@ function align(was, now) {
  *  of the letters it replaces (no blanks, icons, badges or status words: statuses, the status names); typed-in text the
  *  nearest letter's before it on its line, else after; between two colours of a line of several (its letters outside
  *  status words in any case, typed()'s) the line's own where it holds LINE_INK of them, else the body's (the commonest
- *  outside status words); a paragraph the edit moved its own, letter for letter where kept, else its commonest; a kept
- *  status word's letters the nearest letter's on their line (the chart's goes on after); whole lines typed right under
- *  a header (heads: psd_details' header lines' text, psd_edit header_looks) the next line's first letter's. Its runs
- *  ([] none). */
-export function bakeInk(was, list, now, statuses = null, heads = null) {
+ *  outside status words), beside a coloured word but inside the plain run (its space) only the line's own; letters
+ *  typed onto a word (TYPED_ON) that word's; a paragraph the edit moved its own, letter for letter where kept, else its
+ *  commonest; a kept status word's letters the nearest letter's on their line (the chart's goes on after); whole lines
+ *  typed right under a header (heads: psd_details' header lines' text, psd_edit header_looks) the next line's first
+ *  letter's. title: a title's changed stretch as the text engine sets it, the first letter's it replaces, else the
+ *  character's before it. Its runs ([] none). */
+export function bakeInk(was, list, now, statuses = null, heads = null, title = false) {
   was = String(was ?? ""); now = String(now ?? "");
   const n = was.length, m = now.length;
   if (!list?.length) return [];
@@ -472,13 +475,17 @@ export function bakeInk(was, list, now, statuses = null, heads = null) {
   const letter = i => !/\s/.test(was[i]) && !drawn[i] && !status[i];
   const commonest = (lo, hi, ok) => { const count = new Map(); for (let k = lo; k < hi; k++) if (ok(k)) count.set(col[k], (count.get(col[k]) || 0) + 1); return count.size ? [[...count].reduce((x, y) => (y[1] > x[1] ? y : x))[0]] : null; };
   const body = commonest(0, n, k => !status[k])?.[0] ?? null;   // body_fill
+  const main = commonest(0, n, k => !/\s/.test(was[k]))?.[0];
   const lineOf = (lo, hi) => [was.lastIndexOf("\n", lo - 1) + 1, (k => (k < 0 ? n : k))(was.indexOf("\n", hi))];
   const near = (lo, hi) => {
-    const [top, bottom] = lineOf(lo, hi), seen = new Map();
-    for (let k = top; k < bottom; k++) if (letter(k) && !quiet[k]) seen.set(col[k], (seen.get(col[k]) || 0) + 1);
-    if (seen.size > 1 && !(lo > top && hi < bottom && col[lo - 1] === col[hi])) {   // typed between two colours
-      const [c, k] = [...seen].reduce((x, y) => (y[1] > x[1] ? y : x)), all = [...seen.values()].reduce((x, y) => x + y);
-      return k >= LINE_INK[0] && k >= LINE_INK[1] * all ? c : body;   // the line's own, else the body's
+    const [top, bottom] = lineOf(lo, hi), seen = new Map(), lit = [];
+    for (let k = top; k < bottom; k++) if (letter(k) && !quiet[k]) { lit.push(k); seen.set(col[k], (seen.get(col[k]) || 0) + 1); }
+    const p = lit.filter(k => k < lo).pop() ?? -1, q = lit.find(k => k >= hi) ?? -1;
+    const inside = lo > top && hi < bottom && col[lo - 1] === col[hi] && !!drawn[lo - 1] === !!drawn[hi];   // a badge's run is its own
+    if (seen.size > 1 && !(inside && (p < 0 || q < 0 || col[p] === col[q]))) {   // typed between two colours, or beside a coloured word
+      const [c, k] = [...seen].reduce((x, y) => (y[1] > x[1] ? y : x));
+      if (k >= LINE_INK[0] && k >= LINE_INK[1] * lit.length) return c;   // the line's own
+      if (!inside || /\s/.test(was[hi]) && col[p] !== main) return body;   // a blank's own run: psd_details joins it to the word
     }
     for (let k = lo - 1; k >= top; k--) if (letter(k)) return col[k];
     for (let k = hi; k < bottom; k++) if (letter(k)) return col[k];
@@ -490,10 +497,19 @@ export function bakeInk(was, list, now, statuses = null, heads = null) {
     if (kept) { for (let k = 0; k < b1 - b0; k++) out[b0 + k] = status[a0 + k] ? beside(a0 + k) : col[a0 + k]; continue; }
     if (b1 <= b0) continue;
     changed.fill(true, b0, b1);
+    if (title) {
+      let p = 0, s = 0; const most = Math.min(a1 - a0, b1 - b0);   // the letters its ends keep: their own
+      while (p < most && was[a0 + p] === now[b0 + p]) p++;
+      while (s < most - p && was[a1 - 1 - s] === now[b1 - 1 - s]) s++;
+      const at = a0 + p, c = col[a1 - s > at || !at ? at : at - 1];
+      for (let k = b0; k < b1; k++) out[k] = k < b0 + p ? col[a0 + k - b0] : k >= b1 - s ? col[a1 + k - b1] : c;
+      continue;
+    }
     const c = commonest(a0, a1, letter), bare = !was.slice(a0, a1).split("").some((x, k) => !/\s/.test(x) && !status[a0 + k]);
+    if (!c && bare && a0 && was[a0 - 1] === now[b0 - 1] && letter(a0 - 1) && !quiet[a0 - 1] && /[\p{L}\p{N}]/u.test(was[a0 - 1]) && TYPED_ON.test(now.slice(b0, b1))) { out.fill(col[a0 - 1], b0, b1); continue; }   // onto a word: its colour
     out.fill(c ? c[0] : bare ? near(a0, a1) : null, b0, b1);   // replacing only blanks and status words: as typed
   }
-  for (const [[s0, e0], [t0, t1], kl] of taMoves(was, now)) {   // a moved paragraph: its own colours
+  for (const [[s0, e0], [t0, t1], kl] of title ? [] : taMoves(was, now)) {   // a moved paragraph: its own colours
     const c = commonest(s0, e0, letter);
     if (!c) continue;
     const from = new Map();
@@ -622,18 +638,27 @@ function glyphy(t, fam) {
   const pk = PICKED.get(fam);
   return (NOTDEFS.has(fam) && STOOD.test(t)) || (!!pk?.size && [...String(t)].some(c => pk.has(c) || (typeof AS[c] === "string" && [...AS[c]].some(d => pk.has(d)))));
 }
+/** A layer's own colours over old, its part's text: [{start, end, color}] from its record entry t's runs, the blanks'
+ *  too, as the bake reads them; the main ink's left out (the card's measured fill). null: t holds another text or one run, or an overlay paints it. */
+export function layerInk(rec, t, old) {
+  const all = String(t?.text ?? ""), core = String(old ?? "").trim();
+  if (!core || all.trim() !== core || !(t.runs?.length > 1) || !Array.isArray(t.colors) || oneColour(rec, t.layer, OVERLAY, t)) return null;
+  const d = all.indexOf(core) - old.indexOf(core), main = String(mainInk(rec, t));
+  return t.runs.map(([s, e, k]) => ({ start: Math.max(0, s - d), end: Math.min(old.length, e - d), color: t.colors[k] })).filter(r => r.end > r.start && hexRgb(r.color) && String(hexRgb(r.color)) !== main);
+}
 /** The card's own colours on a redrawn text, as the bake gives them (bakeInk; statuses: the status names, heads: the
  *  header lines, an Ability's):
- *  the field's; a part's (old: its layer's text) the field's colours where that text is in the field, followed to the
- *  new; null without any. */
-export function baseInk(card, field, text, old = null, statuses = null, heads = null) {
+ *  the field's; a part's (old: its layer's text) its layer's (own: layerInk), else the field's colours where that text
+ *  is in the field, followed to the new; null without any. */
+export function baseInk(card, field, text, old = null, statuses = null, heads = null, own = null) {
+  const some = r => (r.length ? r : null), title = field === "name";
+  if (old != null && own) return some(bakeInk(old, own, text, statuses, heads, title));
   const was = String(card?.ink?.built?.[field] ?? card?.[field] ?? ""), list = inkOf(card, field, was) || [];
-  const some = r => (r.length ? r : null);
-  if (old == null) return some(bakeInk(was, list, text, statuses, heads));
+  if (old == null) return some(bakeInk(was, list, text, statuses, heads, title));
   const at = old ? was.indexOf(old) : -1;
   if (at < 0) return null;
-  const own = list.filter(r => r.end > at && r.start < at + old.length).map(r => ({ ...r, start: Math.max(0, r.start - at), end: Math.min(old.length, r.end - at) }));
-  return some(bakeInk(old, own, text, statuses, heads));
+  const share = list.filter(r => r.end > at && r.start < at + old.length).map(r => ({ ...r, start: Math.max(0, r.start - at), end: Math.min(old.length, r.end - at) }));
+  return some(bakeInk(old, share, text, statuses, heads, title));
 }
 /** [start, end] of each badge tokenize finds in text, in order. */
 const badgeAt = text => {
@@ -1764,7 +1789,7 @@ export async function draw(canvas, { card, src, rec, edit, psd, icons, getFonts,
     const area = own ? { box: own, seed: [own[1], own[3]] } : role === "name" ? { box: scaled(tpl.name), seed: null } : textArea(shape, W, H, barsBottom);
     const colors = part ? shared : todo.colors;  // one box per layer: its share of the field's
     const one = role === "ability" && oneColour(rec, layer?.layer, OVERLAY, layer) && (abilityOff(rec, layer, colors) || unsure(rec, layer) ? "badges" : true);
-    const ink = text == null || added ? null : baseInk(card, role, text, part ? old : null, role === "ability" ? statuses : null, role === "ability" ? layer?.heads : null);    // the card's own colours on what is unchanged
+    const ink = text == null || added ? null : baseInk(card, role, text, part ? old : null, role === "ability" ? statuses : null, role === "ability" ? layer?.heads : null, part ? layerInk(rec, layer, old) : null);    // the card's own colours on what is unchanged
     if (added && layer?.added && own) { jobs.push({ role, text, label, area: { box: own, seed: null }, fam, layer, measure, icons, colors, statuses, kc, look: true }); continue; }   // as the bake sets it
     if (added) {                                      // top: at the top of the bake's area, as tall as its lines
       jobs.push({ role, text, label, area: { box: own || area.box, seed: null }, fam, layer, measure, icons, one, colors, statuses, boxed: true, top: !!own });
