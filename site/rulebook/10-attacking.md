@@ -5,7 +5,8 @@
 - Attacks deal ATK - DEF in damage.
 - Attacks can only hit the PRIMARY FIELD by default. (See: [FIELDS](#/rules/the-field))
 - Damage from abilities and item effects cannot trigger counter damage as retaliation. Attacks from abilities cannot trigger counter items.
-- Creatures with 0 ATK cannot declare an attack (of any type).
+- On-hit effect (on attack effect): anything a card says its attack does besides damage, such as inflicting a status effect or stealing.
+- Hitting everything, or all enemies, targets each of them, so it misses a creature that cannot be targeted.
 
 ## COMBO DAMAGE
 If an attacking creature has TWICE THE SPEED VALUE of the creature being attacked, then the final damage is multiplied by 1.5. If an attacking creature has TRIPLE THE SPEED VALUE, then the final damage is doubled.
@@ -73,6 +74,7 @@ Creatures have the option to perform a "sneak attack" in place of a normal attac
 - Redirections & Interceptions are instances where an attack's target may be forcefully changed.
 - **Redirections** change the attack's target to a creature of choice.
 - **Interceptions** change the target of an attack to be the creature which is intercepting.
+- You can only intercept what the enemy aims at your own team, unless the card says otherwise.
 - When a creature moves to intercept an attack, it cancels (and stays out of) defense mode first.
 
 ![](kirby-sleepy.webp){.end width=9}
@@ -80,7 +82,7 @@ Creatures have the option to perform a "sneak attack" in place of a normal attac
 ## INFLICTIONS ![](krabs-infliction.webp){height=1.6em}
 - If a creature attacks or is attacked, any debuffs or stat changes inflicted on offense or defense are inflicted before the attack strikes, allowing those effects to alter the result of the attack.
 - Inflictions that occur from a creature's attack cannot be separated from the attack itself, and cannot be independently Negated/Reflected/Redirected/Intercepted whereas separate inflictions (from items and abilities that aren't “on attack”) can be.
-- Only attack actions can proc any “on attack” effects.
+- Only attack actions can proc any “on attack” effects. An attack that an ability or item makes a creature perform counts as an attack action here. An ability that only deals DMG does not.
 
 ## ROUNDING
 In the case that damage isn't a .5 multiple, damage rounds up, for example 3.25 DMG rounds to 3.5 DMG

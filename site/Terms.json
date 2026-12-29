@@ -32,7 +32,7 @@
     "Protective minion": {"see":"minions/types"},
     "Purchase cost": {"text":"An N.M.E. item's purchase cost is written on its card. It is only what the item costs in the shop: in order to play an item, you must spend SP equal to the star level of an item."},
     "Redirect": {"see":"attacking/redirections","also":["redirected","redirection"]},
-    "Resolve": {"text":"When you react to something, the reaction happens before whatever you reacted to. Once both players stop reactively using items, they then resolve and all the effects take place.","also":["resolved","resolving"]},
+    "Resolve": {"text":"When you react to something, the reaction happens before whatever you reacted to. Once both players stop reactively using items, they then resolve and all the effects take place. If whatever was originally being reacted to deals damage, it will always be resolved at the very end.","also":["resolved","resolving"]},
     "Revive": {"see":"death/revives","also":["revived","revival"]},
     "Secondary field": {"see":"the-field/secondary-field","also":["SF"]},
     "Shockwave": {"see":"damage-types/shockwave"},
@@ -41,6 +41,6 @@
     "Status effect": {"text":"A status effect is either a buff or debuff that has an effect on a creature. \"5T1 Poison\" means 5 turns of 1 stack of Poison. The duration of any status effect counts down in phase 4. When a status effect is stacked/upgraded/reapplied, set the duration to the longest lasting of the applications.","also":["debuff","buff","de-buff"]},
     "Summon": {"text":"If something just says “summon”, it means onto the creature that the ability is from. A summoner can occasionally summon minions onto other creatures. “On Summon” abilities happen whenever a creature is summoned onto the field, and can happen an unlimited number of times. You must immediately summon a creature into an empty slot if possible.","also":["summoned","summoning","resummon"]},
     "True damage": {"see":"damage-types/true-damage","also":["True DMG"]},
-    "True negation": {"text":"Negation that can negate negation-immune creatures. 5+ star creatures are immune to negation. True negation immunity: complete immunity to any possible sources of negation, including true negation.","also":["true negate","true negated"]}
+    "True negation": {"text":"Negation that can negate negation-immune creatures. 5+ star creatures are immune to negation. “Cannot be negated” on a card is immunity to negation, but not to true negation. True negation immunity: complete immunity to any possible sources of negation, including true negation.","also":["true negate","true negated"]}
   }
 }

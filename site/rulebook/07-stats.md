@@ -3,6 +3,7 @@
 ## HEALTH {.hp}
 ![The stat bars, health lit: 8 bars, 16 HP](bars-hp.webp)
 - Each bar of health represents 2 HP. For example, this creature with 8 bars of health has 16 HP.
+- Four numbers on a card, such as (5/4/9/7), are bars, in the card's order: HP, DEF, ATK, SPD.
 - When attacked, HP goes down by ATK value after DEF. When a creature's HP reaches 0, it dies and, unless it is revived on the spot, goes to the graveyard. (See: [“ATTACKING”](#/rules/attacking))
 
 - A creature's MAX HP is the HP a creature starts with. They cannot be healed above this amount naturally.
@@ -33,6 +34,7 @@ Heal 3 HP (can go above max): if this goes below 16, it can only heal up to 16 a
 
 For instance, a stat-stealing creature steals 1 bar (2 MAX HP) of HP. This creature would fall from 16 HP to 14 HP. If the creature was damaged and only at 10 HP, it would not lose HP, but would not be able to heal past 14.
 - A decrease to the Max HP of a creature does not count as damage.
+- HP that is sacrificed, paid, stolen or reduced is not damage. A creature can't pay HP it doesn't have.
 
 ::: row 5 2
 ::: stack
@@ -65,7 +67,7 @@ Decreases to MAX HP are indicated with these markers.
 ::: small {.center}
 ![The 0.5 chip and the DEF down markers](stats-def-markers.webp)
 
-Decreases to DEF are indicated with these markers. For increments of 0.5, use a marker turned to its side.
+Decreases to DEF are indicated with these markers. Each marker is 0.5 DEF.
 :::
 :::
 
@@ -116,6 +118,8 @@ Increases to SPD are indicated with these markers. For increments of 0.5, use a 
 
 ## ROUNDING + STAT CHANGES
 - A creature's base stats are the stats printed on its card, before any changes. Stat changes affect its current stats, not its base stats, unless an effect says it changes a base stat.
+- A stat change with no end given lasts until the creature is defeated or revived, the same as “permanently”.
+- When a card compares stats (highest, lowest), compare bars.
 - Stats are rounded to the nearest half in the positive direction, *after* reductions or gains are applied. For example, inflicting [[Chilled]] (-25% SPD) on a 5 SPD creature (5 SPD - 1.25 SPD = 3.75 SPD) rounds to 4 SPD, and inflicting [[Enraged]] on a 5 ATK creature (5 ATK + 1.25 ATK = 6.25 ATK) rounds to 6.5 ATK.
 
 - When calculating stat changes or damage dealt, Additives are applied first and multiplicatives second.

@@ -12,7 +12,7 @@
 
 ## PRIMARY FIELD
 - By default, creatures are placed onto the primary field. This is the only field opponents can target by default, and the only field creatures can act in. Usually, this is the only field to exist in a slot.
-- If something targets “everything in the Primary Field”, it is referring to all 3 slots.
+- “Everything on the PF” and “all creatures on the PF” mean both sides, your own included. A card that only hits the other side says “enemies” or “enemy creatures”.
 - Active items are on the primary field, so something that hits everything on the PF hits them too. Something that hits all enemy creatures on the PF does not. “All enemies on the PF” means enemy creatures and active items. (See: [“ITEM TYPES”](#/rules/item-types))
 
 ## SECONDARY FIELD

@@ -45,6 +45,6 @@ Immune to [[Corruption]]
 Once per game on your turn may permanently change this type into another creature type.
 
 ## GIRL {icon=girl}
-Gain 1 additional point (OD)
+Gain 1 additional point when defeated
 
 This may only be an innate type in special cases, but may still be added to creatures through effects.

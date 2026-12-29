@@ -1650,7 +1650,7 @@ def main():
             for b in ["smaller"] * 3 if size == 1 else ["bigger"]:
                 w5.call("detailsSize", red5, None, f"Red_d1_{b}")
             shown = [ui5.text(b) for b in (at("r", i, 3) for i in range(1, 6)) if b]
-            if shown != [f"Rules: {details['chapters'][r]['title']}" for r in rules]:
+            if shown != [f"Rules: {details['chapters'][r]['title']}" for r in rules[:5]]:   # RULE_BUTTONS
                 bad.append((c["n"], size, shown))
             for kind, n, rows in (("rules", 5, 3), ("cards", 6, 2), ("decks", 8, 3)):
                 for r in range(1, rows + 1):

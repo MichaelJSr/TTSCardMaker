@@ -12,7 +12,7 @@
 :::
 
 Although (OYT) and (AAT) do not often appear on their own, they are the basis of when an ability can activate.
-1. This ability can activate “on your turn” (OYT). Meaning you have to wait until the creature with this ability's turn to use it.
+1. This ability can activate “on your turn” (OYT). Meaning you have to wait until the creature with this ability's turn to use it. On an item or a field card, (OYT) means the turn of any of your slots.
 2. This ability can be used “at any time” meaning at any point you may use this. These can be used reactively (See: [REACTIONS](#/rules/reactions)). This ability can be used to heal a creature that is about to die from an attack reactively .
 
 ![A fox pointing with its sword](fox-pointing.webp){.end width=20}
@@ -46,7 +46,7 @@ Although (OYT) and (AAT) do not often appear on their own, they are the basis of
 These abilities are non-optional and assumed to happen automatically.
 1. (BOGT) “Beginning of Global turn” abilities happen before anything else in the global turn, right after SP are set to 7. This creature gains SPD, which will likely affect turn order.
 2. (BOT) “Beginning of Turn” abilities happen when a creature begins taking its turn, before it does anything else. Here, it gains 1 ATK, so it's strengthened right before every turn it takes.
-3. (ENDT) “End of Turn” Effects happen when a creature finishes its turn, after everything else it can do. Here, this effect lasts until “End of Global Turn”, meaning once the global turn finishes, the gained DEF goes away. The SPD from the earlier ability means it'll get this ability earlier and earlier into the global turn, meaning it'll have its defense for longer and longer.
+3. (ENDT) “End of Turn” Effects happen when a creature finishes its turn, after everything else it can do. Here, this effect lasts until “End of Global Turn”, meaning once the global turn finishes, the gained DEF goes away. The SPD from the earlier ability means it'll get this ability earlier and earlier into the global turn, meaning it'll have its defense for longer and longer. “Until (ENDT)” lasts until the end of the affected creature's own turn.
 
 ---
 
@@ -85,7 +85,7 @@ These abilities are non-optional and assumed to happen automatically.
 3. (OD) Deal 5 damage to everything on the PF.
 :::
 
-1. (OFS) “On First Summon” abilities activate when a creature first comes out of the hand onto the field. These abilities cannot be negated or true negated, and are forced to happen. They also inherently count as (1PG) abilities.
+1. (OFS) “On First Summon” abilities activate when a creature first comes out of the hand onto the field. These abilities cannot be negated or true negated, and are forced to happen. They also inherently count as (1PG) abilities. (OFS)/(BOGT) happens only once in the global turn the card is first summoned or played.
 2. (P) “Perpetual” abilities inherently activate at (OS) and (BOGT), and inherently wear off at (ENDGT) and at (OS), before being immediately reactivated again. Like in the example, they put the creature in a certain state, and ensure it can enter that state even if it was not on the field at the beginning of the global turn. (OS) “On Summon” abilities happen whenever a creature is summoned onto the field, and can happen an unlimited number of times.
 3. (OD) “On Death” abilities activate when a creature dies. This is also forced.
 
@@ -114,16 +114,17 @@ These abilities are non-optional and assumed to happen automatically.
 ## CONFLICTION
 - If both teams can set the value of the same thing, (such as setting the value of RNG outcomes), it remains random.
 
-- In the case of multiple revives proccing at the same time that set  HP to a specific amount, the HP is combined. (Cannot go above Max)
+- In the case of multiple revives proccing at the same time that set  HP to a specific amount, the HP is combined. (Cannot go above Max unless the card says so)
   Example: Two [[Life Shroom|Life Shrooms]] would revive a creature with 10 HP.
 
 - If two simultaneous effects have directly conflicting effects, such as reviving in your base form or a distinct revive form at the same time, the player can choose.
-  Example: Azamoth with a [[Life Shroom]] can revive as [[Azamoth the Possessed Vessel|Azamoth The Possessed Vessel]], or in its base form as [[Azamoth the Forgotten King|Azamoth The Forgotten King]], but if it chooses its base form, the Life Shroom will be wasted.
+  Example: a [[Life Shroom]] revives the creature's current form. [[Azamoth the Forgotten King|Azamoth The Forgotten King]] with a Life Shroom can revive as The Forgotten King (the Life Shroom) or as [[Azamoth the Possessed Vessel|Azamoth The Possessed Vessel]] (its own ability). The Possessed Vessel with a Life Shroom revives as The Possessed Vessel.
 
 > [!kirby-sleepy] Here are some specific common abilities in the game and some specifics about them.
 
 ## ABILITY COPYING/STEALING/SWAPPING
 - Stolen/Swapped abilities start as brand new per creature, if the creature loses that ability then gains it back, it's not reset but instead gains 1 turn of charge.
+- “Cannot be copied” and “cannot be stolen” mean the same: no other creature can gain this ability in any way.
 - The first time a creature gains an on first summon ability (or if this is the first opportunity that an OFS ability can be procced), proc it now.
 
 ::: row 1 3

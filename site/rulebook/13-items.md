@@ -9,6 +9,7 @@ Items are your main resource besides creatures. You start with only 10 of them, 
 - At the start of every global turn, before any (BOGT) abilities, you are set to 7 SP.
 - Once an item is played, the item is put into the discard pile after it resolves; unless it's a multi-use item, then it goes back facedown or to the hand, and each use costs its SP again.
 - An item you generate, draw, buy or steal goes to your hand, unless the card says otherwise. Playing it costs its SP as usual.
+- A known item is one both teams have seen: in a shop, in play, or revealed.
 - You have 3 “facedown” slots. Items in these slots can be played at any time!
 - You may only swap items between your hand and the facedown slots on your turn. Plan carefully!
 ![A fox pointing with its sword](fox-pointing.webp) {.right width=16.5}

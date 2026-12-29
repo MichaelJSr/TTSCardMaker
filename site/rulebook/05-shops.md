@@ -8,7 +8,7 @@
 2) Reveal all the items while setting up.
 3) Items in the shop cost 4x their star level in points. (Ex: a 2 star item would cost 8 points)
 4) Once per global turn, each team may reshuffle this shop for 1 point by returning all items to the deck and redrawing.
-5) After an item is bought, restock the slot with an item of the same star level.
+5) After an item is bought or stolen, restock the slot with an item of the same star level.
 
 ## FIELD SHOP
 ![The field card shop: two field cards for each star level](shop-field.webp)

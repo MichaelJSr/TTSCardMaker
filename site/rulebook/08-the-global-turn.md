@@ -79,10 +79,13 @@ Last, E and F have the same speed and no health missing, so the creature with th
 [*C > B > A > D > E > F*]{.big}
 :::
 
+## TURNS ON CARDS
+A “turn” on a card is a turn of the creature or slot the effect is on, counted down in phase 4 like a status effect. On a field card, or an item that is not in a slot, it is a global turn.
+
 ## TURN MANIPULATION
 Turn order may be manipulated through speed changes by (AAT) abilities and facedown items when deciding which *slot* goes next.
-When a slot's turn is about to start, the creature may swap out for 2 points. This cannot change turn order. A creature in the hand keeps its lost HP, stat changes, status effects, charge and equips.
+When a slot's turn is about to start, the creature may swap out for 2 points. This cannot change turn order. “Swap out” and “switch out” are the same, and a creature that can't swap out can't be forced to. A creature in the hand keeps its lost HP, stat changes, status effects, charge and equips.
 If a change of turn order occurs while a creature is in the middle of its turn, that creature gets to finish its turn regardless.
 
 ## NO STALLING
-During a full global turn, if none of a team's creatures attack, those creatures take 1 TRUE DAMAGE at the end of the global turn.
+During a full global turn, if none of a team's creatures attack, those creatures take 1 TRUE DAMAGE at the end of the global turn. An ability that deals damage counts as an attack here.

@@ -27,7 +27,7 @@ These items inflict a status effect and count as an infliction.
 === page ===
 
 ::: center {.small}
-These item types do not get discarded immediately after being played.
+These item types do not get discarded immediately after being played. A destroyed item goes to the discard pile.
 :::
 
 ## [equip] EQUIP
@@ -35,6 +35,7 @@ These item types do not get discarded immediately after being played.
 - Creatures do not inherit the abilities of equip items, they are only affected by them. A creature's innate abilities and its equip's abilities are separate: a creature with [[Sword of Aeons]] equipped does not have innate lifesteal, the equip grants lifesteal to whatever it is equipped to.
 - May be unequipped and returned to your hand during your turn.
 - If an equip has a negative effect, it cannot be unequipped until the start of the global turn after it was equipped.
+- A negative effect is one that lowers a stat, deals damage to the creature, inflicts a debuff or takes something from its team.
 - If equipped creature dies, return equip to your hand.
 
 Equip items stay equipped onto creatures swapped into the hand, and may be unequipped from creatures in your hand on your turn.
@@ -45,7 +46,7 @@ Equip items stay equipped onto creatures swapped into the hand, and may be unequ
 These items are the same as equips but cannot be unequipped by any means and are discarded when the creature they are on dies.
 
 ## [active] ACTIVE
-These items are placed in a slot and stay there on the field with a constant effect until they are destroyed, whether or not they affect that slot. They are considered on the primary field. They have health and defense, although they are not creatures, cannot have items equipped to them, cannot have healing items used on them and cannot be inflicted with status effects. When HP reaches zero, they are discarded.
+These items are placed in a slot and stay there on the field with a constant effect until they are destroyed, whether or not they affect that slot. They are considered on the primary field. They have health and defense, although they are not creatures, cannot have items equipped to them, cannot have healing items used on them and cannot be inflicted with status effects. When HP reaches zero, they are discarded. An active item protects its slot only if its text says so.
 
 ## [deploy] DEPLOY
 These items stay on a chosen slot (doesn't count as being used on the creature in that slot) with a constant effect. They cannot be attacked, but wear off through other means.

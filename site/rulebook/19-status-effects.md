@@ -22,6 +22,9 @@ This [[Panda]] was just inflicted with both 2 turns of [[Softened]] (-0.5 DEF), 
 - If multiple debuffs have conflicting effects, the effect of the debuff with the highest star level takes precedence. (A debuff's star level is on its own card.)
 - If a creature started the global turn with a status effect and the global turn ends without the creature having ended its turn, then the effect ticks at the end of the global turn, even if the creature is in hand.
 
+- Cleanse: remove a status effect with all of its stacks.
+- When a creature becomes immune to a debuff it already has, that debuff is cleansed.
+
 === page ===
 
 ## SYNTAX
@@ -43,12 +46,12 @@ This buff can be applied many times, stacking up to gain a lot of speed. 10 stac
 ![[Withering]]
 
 ::: small
-This debuff cannot be applied more than once.
+This debuff cannot be stacked. Applying it again only sets its duration to the longest one.
 :::
 :::
 
 ## DURATION
-When a status effect is stacked/upgraded/reapplied, set the duration to the longest lasting of the applications.
+When a status effect is stacked/upgraded/reapplied, set the duration to the longest lasting of the applications. Frozen made by an upgrade always lasts 1 turn.
 
 ## UPGRADABLE [debuffupgrade]
 Certain status effects upgrade themselves when applied, Ex:

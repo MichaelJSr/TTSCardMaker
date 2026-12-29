@@ -9,6 +9,7 @@
 - Minions cannot mine for BRICKS.
 - If the parent creature is defeated, all minions in the slot die (excluding persistent minions)
 - 5 star minions cannot be targeted by minion effects.
+- A minion can only be resummoned if it isn't on the field. It comes back at full HP, unless the card says otherwise.
 - If something just says “summon”, it means onto the creature that the ability is from.
 
 ## TYPES

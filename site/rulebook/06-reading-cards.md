@@ -1,5 +1,7 @@
 # Reading Cards
 
+If a card and this book disagree, the card wins.
+
 ## READING CREATURES
 ![A creature card and its counters, numbered](reading-creatures.webp)
 1. TYPES: Special markers that give creatures certain effects. (See: [Creature Types](#/rules/creature-types))
