@@ -1869,7 +1869,7 @@ function renderDeck(r) {
         <button type="button" data-action="deck-copy-text">Copy as text</button>
         <button type="button" data-action="deck-tts" title="Tabletop Simulator saved object">Download for TTS</button>
         <button type="button" data-action="deck-print">Print proxies</button></div>
-        <p class="muted">TTS: save the .json to Documents/My Games/Tabletop Simulator/Saves/Saved Objects, then load it from Objects → Saved Objects.</p></div>
+        <p class="muted">TTS: save the .json to Tabletop Simulator/Saves/Saved Objects, then load it from Objects → Saved Objects. The Tabletop Simulator folder is in Documents/My Games on Windows, ~/Library on a Mac (Finder: Go → Go to Folder) and ~/.local/share on Linux.</p></div>
       ${readOnly ? "" : `<div class="panel"><h3>Import</h3><textarea id="deck-import" placeholder="One card name per line (“Field: name” for the field card)"></textarea>
         <div class="actions"><button type="button" data-action="deck-import">Import as new deck</button></div></div>
       <div class="panel"><h3>My decks</h3><div class="deck-list">${S.decks.map(x => { const n = x.cards.length + (x.field ? 1 : 0);
