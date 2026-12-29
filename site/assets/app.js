@@ -1879,11 +1879,14 @@ function renderDeck(r) {
         <button type="button" class="danger" data-action="deck-delete" ${S.decks.length < 2 ? "disabled" : ""}>Delete</button></div></div>`}
       <p class="muted">Published decks${publishedCount()} · <a href="#/decks">Browse</a></p>
     </aside></div>`;
-  const nameInput = $("#deck-name");
-  if (nameInput) nameInput.addEventListener("change", () => {   // by id: another tab's hand change reloads S.decks
+  // the name changes in place: a redraw, or a row that grows a line, would move the button being pressed
+  const nameInput = $("#deck-name"), row = $(".deck-row .on", view), typed = () => nameInput.value.trim() || "Untitled hand";
+  nameInput?.addEventListener("input", () => { row.firstChild.data = `${typed()} `; });
+  nameInput?.addEventListener("change", () => {          // by id: another tab's hand change reloads S.decks
     const h = S.decks.find(x => x.id === d.id);
-    if (h) { h.name = nameInput.value.trim() || "Untitled hand"; D.saveDecks(S.decks); }
-    renderDeck(parseHash());
+    if (h) { h.name = typed(); D.saveDecks(S.decks); }
+    if (h !== d) { renderDeck(parseHash()); return; }    // the other tab's hands: not on the page yet (refresh)
+    nameInput.value = h.name; nameInput.blur();          // Enter: out of the box (a phone's keyboard closes)
   });
 }
 function openPicker(tier) {                              // the shared picker (pick.js) on one tier, in a dialog
