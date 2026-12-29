@@ -14,6 +14,7 @@ import { KIND_LABEL, FIELD_LABEL, PSD_TIP, pendingList, stars, isDesc, AUX_KINDS
 import { artHtml } from "./art.js";
 import { CARD_FLAGS, flagged, flagsHtml, hasFlag } from "./flags.js";
 import { setImmunities } from "./immune.js";
+import { termNamed } from "./terms.js";
 import { statusNames, anchorInks, wordColors } from "./textcolor.js";
 
 // pin <base> so share URLs (c/<id>/, d/) in the address bar don't move asset paths
@@ -1570,7 +1571,7 @@ function renderRules(r) {
       <div class="toc-tools"><a class="ghost" href="${esc(pdfUrl())}" target="_blank" rel="noopener" title="The rulebook as a PDF (the Tabletop Simulator save's)">PDF</a><a class="ghost" href="#/rules/print" title="The PDF's pages, as the next save update prints them">TTS pages</a><a class="ghost" href="game.txt" target="_blank" rel="noopener" title="Every card and rulebook chapter as one text file">game.txt</a>
         ${appReadOnly() ? "" : `<button type="button" class="ghost" data-action="rb-new" title="${can ? "Write a new chapter" : "Sign in to write a chapter"}">New chapter</button>`}</div></nav>
     <div class="rb rb-book">
-      ${q ? `<p class="muted">${d ? `“${esc(d.word)}” is not printed in the rulebook; its rule [X]T[Y] (${esc(d.says)})${d.found ? ` and “${esc(d.said)}” are` : " is"} in ${found}${d.said && !d.found ? ` (no chapter mentions “${esc(d.said)}”)` : ""}.` : !x ? `${mention} “${esc(r.params.get("q"))}”${a ? ` (${esc(a.meaning)})` : ""}.` : x.printed ? `${mention} “${esc(x.tag)}” (its row ${esc(x.row.toUpperCase())}, with ${esc(x.says)}).` : `“${esc(x.tag)}” is not printed in the rulebook; its row ${esc(x.row.toUpperCase())}, with ${esc(x.says)}, is in ${found}.`}</p>` : `<img class="rb-cover" src="${esc(ctx.imgUrl("cover"))}"${coverSet(ctx)} alt="Impossibility Simulator" width="260" height="462">`}
+      ${q ? `${bookTerm(r.params.get("q"), chapters)}<p class="muted">${d ? `“${esc(d.word)}” is not printed in the rulebook; its rule [X]T[Y] (${esc(d.says)})${d.found ? ` and “${esc(d.said)}” are` : " is"} in ${found}${d.said && !d.found ? ` (no chapter mentions “${esc(d.said)}”)` : ""}.` : !x ? `${mention} “${esc(r.params.get("q"))}”${a ? ` (${esc(a.meaning)})` : ""}.` : x.printed ? `${mention} “${esc(x.tag)}” (its row ${esc(x.row.toUpperCase())}, with ${esc(x.says)}).` : `“${esc(x.tag)}” is not printed in the rulebook; its row ${esc(x.row.toUpperCase())}, with ${esc(x.says)}, is in ${found}.`}</p>` : `<img class="rb-cover" src="${esc(ctx.imgUrl("cover"))}"${coverSet(ctx)} alt="Impossibility Simulator" width="260" height="462">`}
       ${S.book.sent ? `<p class="muted">Your published rulebook edit shows here until the site rebuilds (a few minutes).</p>` : ""}
       ${shown.map(c => `<article class="rb-chapter" id="${c.id}"><div class="rb-tools">${appReadOnly() ? "" : `<button type="button" class="ghost" data-action="rb-edit" data-id="${c.id}" title="${can ? "Edit this chapter" : "Sign in to edit this chapter"}">Edit</button>`}<button type="button" class="ghost" data-action="rb-history" data-path="site/rulebook/${esc(c.file)}" data-title="${esc(c.title)}" title="Every change to this chapter, as a diff">History</button></div>${chapterHtml(c, ctx)}</article>`).join("")
         || (bans ? "" : `<div class="empty">No rulebook chapter mentions that.${fix ? ` Did you mean <a href="#/rules?q=${encodeURIComponent(fix.q)}">${esc(fix.q)}</a> (${fix.n} chapter${fix.n === 1 ? "" : "s"})?` : ""}</div>`)}
@@ -1751,6 +1752,12 @@ function bookAbbr(q, chapters) {
     return { meaning: meaning.trim(), re: `(?<![a-z])(?:${words.join("|")})(?![a-z])` };
   }
   return null;
+}
+// a search that is a term of the terms index or one of its spellings: its words, and where they are from (the bot's _term)
+function bookTerm(q, chapters) {
+  const name = termNamed(q, S.terms), t = name && S.terms[name], c = t?.see && chapters.find(c => c.id === t.see.split("/")[0]);
+  return t ? `<div class="rb-panel"><p><b>${esc(name)}</b>:${/^- /.test(t.x) ? "<br>" : " "}${S.renderer.render(t.x, { links: false })}</p>
+    <p>${c ? `<a href="#/rules/${esc(t.see)}">Rulebook: ${esc(c.title)}</a> · ` : ""}<a href="#/terms/${encodeURIComponent(name)}">Terms index</a></p></div>` : "";
 }
 // an old Photoshop page's name ("11 Abilities4", "08 Global Turn": the bot's 10-25 changelog links): the chapter of that
 // number and title (spaces and a first "The" aside), a page number after it

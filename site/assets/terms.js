@@ -16,6 +16,12 @@ export function termIndex(terms) {
   const words = [...of.keys()].sort((a, b) => b.length - a.length || (a < b ? -1 : 1)).map(k => k.split(" ").map(ESC).join("(?:[^\\S\\n]+|-)"));
   return { of, re: new RegExp(`(?<![A-Za-z0-9_'\u2019])(?:${words.join("|")})(?![A-Za-z0-9_])`, "gi") };
 }
+/** The term text is, all of it: its name or a spelling as termIndex takes them, capitals or not, either apostrophe; "" for
+ *  none (the bot's term_words). */
+export function termNamed(text, terms) {
+  const key = s => termKey(s).replace(/[‘’]/g, "'"), k = key(text);
+  return (k && Object.entries(terms || {}).find(([name, t]) => t?.x && [name, ...(t.also || [])].some(w => forms(w).some(f => key(f) === k)))?.[0]) || "";
+}
 /** [[start, end, term's name]] in text, in order. */
 export function termSpans(text, index) {
   const out = [];

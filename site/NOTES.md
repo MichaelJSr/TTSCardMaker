@@ -2030,5 +2030,7 @@ reloaded"), on with or without the first screen (§31). Not the first screen: ed
   tells editors.
 - `assets/termspage.js` (its own chunk): the page, the form, `termsFile`. edit.js: `stage.terms` {name: entry or null}.
 - The rulebook draws them in the book view only (`bookCtx` `terms`): the TTS pages (`#/rules/print`) and a search stay as they were.
+- A Rulebook search that is a term or one of its spellings (terms.js `termNamed`) shows its words and section's link above the
+  chapters (app.js `bookTerm`); the bot's /query and /query_rulebook read the same from cards.json `terms` (`term_words`).
 - TTS: Global.lua `abilitySpots` merges a card's `w` into its coloured pieces; when the hover rows are too few the last terms go without, never a
   status, tag or type.
