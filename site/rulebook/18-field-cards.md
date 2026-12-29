@@ -10,7 +10,7 @@ These are cards that when on the playing field have a constant effect.
 
 ::: row 3 2
 ## PLAYING
-- When these are obtained, they may immediately be put into play on your teams field card slot, for no extra cost.
+- When these are obtained, they may immediately be put into play on your team's field card slot, for no extra cost.
 - You may take these out of play and put them in your hand.
 - If you want to put a field card from your hand into play, it'll cost SP equal to the card's star level, just like a regular item.
 - You may have only 1 of these out at a time.

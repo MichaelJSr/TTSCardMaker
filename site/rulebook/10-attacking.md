@@ -1,7 +1,7 @@
 # Attacking
 
 ## ATTACKS
-- Attacks occur when creatures use an action to perform an attack, when an attack item is used, or an ability deals damage (DMG) separate from the ATK stat of a creature.
+- Attacks occur when creatures use an action to perform an attack, when an attack item is used, or an ability deals damage (DMG) separate from the ATK stat of a creature. Damage dealt by something when it dies is counter damage, not an attack. (See: [“DAMAGE TYPES”](#/rules/damage-types))
 - Attacks deal ATK - DEF in damage.
 - Attacks can only hit the PRIMARY FIELD by default. (See: [FIELDS](#/rules/the-field))
 - Damage from abilities and item effects cannot trigger counter damage as retaliation. Attacks from abilities cannot trigger counter items.
@@ -70,7 +70,7 @@ Creatures have the option to perform a "sneak attack" in place of a normal attac
 - When a creature uses an ability or item to attack multiple enemy creatures at once, the attacks happen left-to-right from the attacker's perspective and on death effects happen after all instances of the attack are resolved.
 
 ## REDIRECTIONS
-- Redirections & Interceptions, are instances where an attack's target may be forecfully changed.
+- Redirections & Interceptions are instances where an attack's target may be forcefully changed.
 - **Redirections** change the attack's target to a creature of choice.
 - **Interceptions** change the target of an attack to be the creature which is intercepting.
 - When a creature moves to intercept an attack, it cancels (and stays out of) defense mode first.
@@ -79,7 +79,7 @@ Creatures have the option to perform a "sneak attack" in place of a normal attac
 
 ## INFLICTIONS ![](krabs-infliction.webp){height=1.6em}
 - If a creature attacks or is attacked, any debuffs or stat changes inflicted on offense or defense are inflicted before the attack strikes, allowing those effects to alter the result of the attack.
-- Inflictions that occur from a creatures' attack cannot be separated from the attack itself, and cannot be independently Negated/Reflected/Redirected/Intercepted whereas separate inflictions (from items and non-on attack abilities) can be.
+- Inflictions that occur from a creature's attack cannot be separated from the attack itself, and cannot be independently Negated/Reflected/Redirected/Intercepted whereas separate inflictions (from items and abilities that aren't “on attack”) can be.
 - Only attack actions can proc any “on attack” effects.
 
 ## ROUNDING

@@ -7,13 +7,13 @@
 
 ## WHEN ABILITIES CAN BE USED
 ::: ability
-1. (OYT) Spend 3 points to cure a tier 2 debuff.
+1. (OYT) Spend 3 points to cleanse a 2 star debuff.
 2. [(AAT) Spend a point to heal this creature by]{.yellow} [1 HP.]{.green}
 :::
 
 Although (OYT) and (AAT) do not often appear on their own, they are the basis of when an ability can activate.
 1. This ability can activate “on your turn” (OYT). Meaning you have to wait until the creature with this ability's turn to use it.
-2. This ability can be used “at any time” meaning at any point you may use this. These are able to be use reactively (See: [REACTIONS](#/rules/reactions)). This ability can be used to heal a creature that is about to die from an attack reactively .
+2. This ability can be used “at any time” meaning at any point you may use this. These can be used reactively (See: [REACTIONS](#/rules/reactions)). This ability can be used to heal a creature that is about to die from an attack reactively .
 
 ![A fox pointing with its sword](fox-pointing.webp){.end width=20}
 
@@ -44,9 +44,9 @@ Although (OYT) and (AAT) do not often appear on their own, they are the basis of
 :::
 
 These abilities are non-optional and assumed to happen automatically.
-1. (BOGT) “Beginning of Global turn” abilities happen before anything else in the global turn, right after SP are set to 7. This creature gains SPD, which will likely effect turn order.
-2. (BOT) “Beginning of Turn: abilities happen when a creature begins taking it's turn, before it does anything else. Here, gains an ATK, so it's strengthened right before every turn it takes.
-3. (ENDT) “End of Turn” Effects happen when a creature finishes its turn, after everything else it can do. Here, this effect lasts until “End of Global Turn”, meaning once the global turn finishes, the gained DEF goes away. The SPD from the earlier ability means it'll get this ability earlier and earlier into the global turn, meaning it'll have it's defense for longer and longer.
+1. (BOGT) “Beginning of Global turn” abilities happen before anything else in the global turn, right after SP are set to 7. This creature gains SPD, which will likely affect turn order.
+2. (BOT) “Beginning of Turn” abilities happen when a creature begins taking its turn, before it does anything else. Here, it gains 1 ATK, so it's strengthened right before every turn it takes.
+3. (ENDT) “End of Turn” Effects happen when a creature finishes its turn, after everything else it can do. Here, this effect lasts until “End of Global Turn”, meaning once the global turn finishes, the gained DEF goes away. The SPD from the earlier ability means it'll get this ability earlier and earlier into the global turn, meaning it'll have its defense for longer and longer.
 
 ---
 
@@ -73,7 +73,7 @@ These abilities are non-optional and assumed to happen automatically.
 ::: stack
 > [!sonic top] If you forget to use your time based ability, it's saved so you can use it on the next turn, but its cooldown doesn't reset until it's used!
 
-> [!professor] Abilties do not count time passing while in the hand.
+> [!professor] Abilities do not count time passing while in the hand.
 :::
 ![A confused fox](fox-confused.webp){width=80}
 :::
@@ -81,7 +81,7 @@ These abilities are non-optional and assumed to happen automatically.
 ## LIFE AND DEATH
 ::: ability
 1. (OFS) Summon a Koopa.
-2. [(P) Declare which slot this creature will be attacking and it will attack all targets in that lane.]{.yellow}
+2. [(P) Declare which slot this creature will be attacking and it will attack all targets in the PF of that slot.]{.yellow}
 3. (OD) Deal 5 damage to everything on the PF.
 :::
 
@@ -109,16 +109,16 @@ These abilities are non-optional and assumed to happen automatically.
 
 - If one team has conflicting active item or field card effects on its own side, owner chooses order. (active items still go first).
 
-- If multiple abilities conflict on a singular creature(such as multiple on death abilities), the owner may choose the order/which abilities activate.
+- If multiple abilities conflict on a single creature (such as multiple on death abilities), the owner may choose the order/which abilities activate.
 
 ## CONFLICTION
 - If both teams can set the value of the same thing, (such as setting the value of RNG outcomes), it remains random.
 
-- In the case of multiple revives procing at the same time that set  HP to a specific amount, the HP is combined. (Cannot go above Max)
-  Example: Two [[Life Shroom|Life shrooms]] would revive a creature with 10 HP.
+- In the case of multiple revives proccing at the same time that set  HP to a specific amount, the HP is combined. (Cannot go above Max)
+  Example: Two [[Life Shroom|Life Shrooms]] would revive a creature with 10 HP.
 
 - If two simultaneous effects have directly conflicting effects, such as reviving in your base form or a distinct revive form at the same time, the player can choose.
-  Example: Azamoth with lifeshroom can revive as [[Azamoth the Possessed Vessel|Azamoth The Possessed]], or in it's base form as [[Azamoth the Forgotten King|The Forgotten king]], but it it chooses it's baseform the life shroom will be wasted.
+  Example: Azamoth with a [[Life Shroom]] can revive as [[Azamoth the Possessed Vessel|Azamoth The Possessed Vessel]], or in its base form as [[Azamoth the Forgotten King|Azamoth The Forgotten King]], but if it chooses its base form, the Life Shroom will be wasted.
 
 > [!kirby-sleepy] Here are some specific common abilities in the game and some specifics about them.
 
@@ -138,7 +138,7 @@ These abilities are non-optional and assumed to happen automatically.
 ::: row
 ::: ability {.small}
 (WOF) Friendly creatures gain [+1 DEF]{.blue}.
-This creature attacks inflict [[[Burning]]]{.orange}.
+This creature's attacks inflict [[[Burning]]]{.orange}.
 :::
 ::: ability {.small}
 This creature is immune to [[[Poison]]]{.green}.
@@ -147,4 +147,4 @@ This creature has 2 innate actions.
 :::
 
 Passive abilities are abilities that happen automatically, without the player actively choosing to use it.
-Most of these are in constant effect (WOF) “while the creature is on the field”. “(WOF)” is often only included when the ability affects other creatures as to signify that it goes away when the creature exits the field.
+Most of these are in constant effect (WOF) “while the creature is on the field”. “(WOF)” is often only included when the ability affects other creatures, to signify that it goes away when the creature exits the field.

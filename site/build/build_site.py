@@ -4806,10 +4806,10 @@ def term_spans(text, index):
     return [(*m.span(), t[0]) for m, t in hits if t and (not t[1] or t[1] == m[0])]
 
 
-def tts_terms(text, index, icons, links):
+def tts_terms(text, index, icons, links, typed=None):
     """tts.json `w`: where Global.lua gives an ability's terms their hover, each term once, [piece, term] in order, a piece the nth find
     of its text after the last one when [piece, term, n] (as tts_words'). None in an icon's word, a timing tag or a card's
-    name, as on the site."""
+    name, as on the site, nor in a type's word Global.lua explains itself (typed, its typeWordList: "offensive minion")."""
     drawn = lambda m: m[1] is None or tag_info(m[1], {})
     flat = re.sub(r"\[[^\[\]\n]{1,52}\]|" + TAG_IN_TEXT.pattern, lambda m: "\0" * len(m[0]) if drawn(m) else m[0], text or "")
     spans = [s for s in term_spans(flat, index) if all(b <= s[0] or s[1] <= a for a, b, _ in links(text, spans=True))]
@@ -4817,7 +4817,8 @@ def tts_terms(text, index, icons, links):
     shown = game_words(text, icons, at) if spans else ""
     place = {j: i for i, j in enumerate(at) if j is not None}
     for a, b, name in spans:
-        if name in told or a not in place or b - 1 not in place:
+        if name in told or a not in place or b - 1 not in place \
+                or typed and any(m.start() <= place[b - 1] and place[a] < m.end() for m in typed.finditer(shown)):
             continue
         told.add(name)
         start, piece = place[a], shown[place[a]:place[b - 1] + 1]
@@ -4928,6 +4929,8 @@ def tts_details(cards, chapters, icons, tag_table, palette=None, terms=None):
             t["ic"] = ink
     links = name_links(shown, icons, tag_table)       # the cards a text names, as the site links them
     index, used_terms = term_index(terms or {}), {}
+    typed = {w for k, t in types.items() if t["c"] in ("creature-types", "minions") for w in (k, t["n"].lower())}
+    typed = re.compile(rf"(?<![A-Za-z])(?:{'|'.join(map(re.escape, sorted(typed, key=len, reverse=True)))})(?![A-Za-z])") if typed else None
     for c in shown:
         if c.get("type") in ("buff", "debuff") and c.get("ability") and not c.get("dup"):
             colour, words = tts_seen(palette["statuses"].get(c["name"])), tts_words(c["ability"], palette, icons, marks, links)
@@ -4967,7 +4970,7 @@ def tts_details(cards, chapters, icons, tag_table, palette=None, terms=None):
         except Exception as error:                # an odd card never fails the build
             warn(f"{c['png']}: no TTS colours ({type(error).__name__}: {error})")
             colours = []
-        said = tts_terms(text, index, icons, links) if index else []
+        said = tts_terms(text, index, icons, links, typed) if index else []
         used_terms.update((w[1], game_words(terms[w[1]]["x"], icons)) for w in said)
         own = {(types.get(t) or {}).get("c") for t in map(norm, c.get("types") or [])}   # its types' chapters
         name = str(c["name"]).lower()

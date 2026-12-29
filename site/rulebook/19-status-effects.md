@@ -19,7 +19,7 @@ This [[Panda]] was just inflicted with both 2 turns of [[Softened]] (-0.5 DEF), 
 - DMG dealing status effects count as one instance of damage per unique stack. (5 stacks of [[Poison]] is one instance of 5 damage.)
 - Per unique status effect in phase 4, the owner of the creature chooses the order in which to resolve these effects. (May choose if Regeneration heals before Smoldering does damage first)
 - If a status effect deals DMG it is piercing, and doesn't count as an attack.
-- If multiple debuffs have conflicting effects, the effect of the debuff with the highest star level takes precedence.
+- If multiple debuffs have conflicting effects, the effect of the debuff with the highest star level takes precedence. (A debuff's star level is on its own card.)
 - If a creature started the global turn with a status effect and the global turn ends without the creature having ended its turn, then the effect ticks at the end of the global turn, even if the creature is in hand.
 
 === page ===
@@ -37,7 +37,7 @@ Stacking status effects can have any number of themselves applied. [buffstack] [
 ![[Peppy]]
 
 ::: small
-This buff can be applied many times to gain as many stacks of it to gain a lot of speed. 10 stacks = +10 SPD.
+This buff can be applied many times, stacking up to gain a lot of speed. 10 stacks = +10 SPD.
 :::
 
 ![[Withering]]
@@ -57,7 +57,7 @@ Smoldering/Burning + Burning -> Blazing
 Chilled + Chilled -> Frostbite
 Chilled/Frostbite + Frostbite -> 1 turn of Frozen
 Sickness + Sickness -> Plague
-A creature already inflicted by Frozen/Blazing/Plague can't have the prior debuffs reapplied onto them, except to refresh the duration (need to upgrade to refresh duration).
+A creature already inflicted with Frozen/Blazing/Plague can't have the prior debuffs reapplied onto them, except to refresh the duration (need to upgrade to refresh duration).
 
 ---
 

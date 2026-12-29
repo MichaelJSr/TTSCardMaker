@@ -774,16 +774,21 @@ def laid_wrong(ui, panel, card, d, wide, f=None, width=None):   # an ability wit
             or "".join(c[0] for c in want).split() != "".join(c[0] for c in got).split():
         wrong.append("ability drawn differently")
     flat = lambda t: re.sub(r"\s+", " ", t).strip()
+    once, had = {n for _, _, n, _ in card.get("told") or []}, set()   # a term has one hover: its colour alone ("3 points" after "2 points") none
     for _, els, _ in lines:
         for t, tip in els:
-            found = hovers(drawn(t), card, d)
-            ok = {flat(r) for _, _, r in found} | {flat("\n".join(f"{n}: {r}" for _, n, r in found))}
+            every = hovers(drawn(t), card, d)               # a term's piece may be two texts ("(2", "points)"), each with it
+            found = [h for h in every if h[1] not in had]
+            ok = {flat(r) for _, _, r in every} | {flat("\n".join(f"{n}: {r}" for _, n, r in hs)) for hs in (every, found)}
+            if tip:
+                had |= {n for _, n, r in found if n in once and flat(r) in flat(tip)}
             if tip and flat(tip) not in ok:
                 wrong.append(f"tooltip {tip!r} on {t!r}")
             if found and not tip:
                 wrong.append(f"no tooltip on {t!r}")
             if tip and width and f and any(" " in x and width(x, f) > wide for x in tip.split("\n")):
                 wrong.append(f"tooltip wider than the text {tip!r}")
+    wrong += [f"the term {n} has no hover" for n in sorted(once - had)]
     ys = [y for y, _, _ in lines]
     if any(b - a <= 0 for a, b in zip(ys, ys[1:])):
         wrong.append(f"lines overlap {ys}")

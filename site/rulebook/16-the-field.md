@@ -3,6 +3,8 @@
 ## THE FIELD
 - The place that creatures are placed on is called the field, which is organized into 6 slots, 3 for each team.
 - **Prime creatures** are the creatures that fill the slots: every creature that isn't a minion. A card with several forms or made of multiple creatures (like [[Mantis Lords]]) is one prime creature. Prime creatures yield points when defeated. (See: [“DEATH”](#/rules/death))
+- A friendly creature is any creature on your side, minions included. It includes the creature with the ability, unless the card says “other”.
+- “On the field” and “on any field” mean both the primary and the secondary field. Only “on the PF” means the primary field alone.
 - Every slot must be filled if possible. You must immediately summon a creature into an empty slot if possible.
 - Each slot containing creature(s) takes one turn during each global turn.
 - Each slot is split into two fields, the PRIMARY FIELD and the SECONDARY FIELD
@@ -11,7 +13,7 @@
 ## PRIMARY FIELD
 - By default, creatures are placed onto the primary field. This is the only field opponents can target by default, and the only field creatures can act in. Usually, this is the only field to exist in a slot.
 - If something targets “everything in the Primary Field”, it is referring to all 3 slots.
-- Active items are on the primary field, so something that hits everything on the PF hits them too. Something that hits all enemy creatures on the PF does not. (See: [“ITEM TYPES”](#/rules/item-types))
+- Active items are on the primary field, so something that hits everything on the PF hits them too. Something that hits all enemy creatures on the PF does not. “All enemies on the PF” means enemy creatures and active items. (See: [“ITEM TYPES”](#/rules/item-types))
 
 ## SECONDARY FIELD
 - Behind the primary field is the secondary field. This is created by something pushing a creature back into it, either a protective minion or a protective active item designated by this symbol: [defensive_minion]
@@ -35,7 +37,7 @@
 
 ## DIFFERENT TYPES OF MINIONS AT ONCE
 - Offensive minions are always in the same slot as the parent creature.
-- All protectors in a field together, which is the field that the parent creature is not in regardless of summoner.
+- All protective minions are in a field together, which is the field that the parent creature is not in, regardless of summoner.
 - Minions that are summoned by other minions are automatically attached to the parent prime creature of the slot. Protective minions are placed in the same field as other protective minions, and offensive minions are placed in the same field as the parent creature, regardless of summon origin.
 
 ---

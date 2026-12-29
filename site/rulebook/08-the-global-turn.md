@@ -1,7 +1,7 @@
 # The Global Turn
 
 ::: panel {.light}
-Each slot on the playing field takes it's turn one at a time. When every slot has taken its turn once, that is called a GLOBAL TURN. When the global turn resets, each team is set to 7 SP, before any (BOGT) abilities.
+Each slot on the playing field takes its turn one at a time. When every slot has taken its turn once, that is called a GLOBAL TURN. When the global turn resets, each team is set to 7 SP, before any (BOGT) abilities.
 At the end of each GLOBAL TURN, each team gains 1 BRICK.
 :::
 
@@ -81,7 +81,7 @@ Last, E and F have the same speed and no health missing, so the creature with th
 
 ## TURN MANIPULATION
 Turn order may be manipulated through speed changes by (AAT) abilities and facedown items when deciding which *slot* goes next.
-When a slots turn is about to start, the creature may swap out for 2 points. This cannot change turn order.
+When a slot's turn is about to start, the creature may swap out for 2 points. This cannot change turn order. A creature in the hand keeps its lost HP, stat changes, status effects, charge and equips.
 If a change of turn order occurs while a creature is in the middle of its turn, that creature gets to finish its turn regardless.
 
 ## NO STALLING

@@ -42,7 +42,7 @@ Immune to [[Blindness]]
 Immune to [[Corruption]]
 
 ## UNKNOWN {icon=unknown}
-Once per game on your turn may permanently change this type into other creature type.
+Once per game on your turn may permanently change this type into another creature type.
 
 ## GIRL {icon=girl}
 Gain 1 additional point (OD)

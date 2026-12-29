@@ -5,9 +5,9 @@
 - Minions are always attached to their parent creature, and stick with them even if the parent creature is moved or swapped into the hand.
 - A minion's parent creature is the creature it is on, not always its summoner. A summoner can occasionally summon minions onto other creatures. Minions are tied to their parent creature, not their summoner.
 - For most purposes, Minions are considered creatures, and have their own action, but they do not yield points when defeated. They do go to the graveyard when defeated.
-- Every minion and parent creature in the primary field may use their actions (See: [“THE FIELD”](#/rules/the-field)) in whatever order the player choses.
+- Every minion and parent creature in the primary field may use their actions (See: [“THE FIELD”](#/rules/the-field)) in whatever order the player chooses.
 - Minions cannot mine for BRICKS.
-- If Parent creature is defeated, all minions in the slot die (excluding persistent minions)
+- If the parent creature is defeated, all minions in the slot die (excluding persistent minions)
 - 5 star minions cannot be targeted by minion effects.
 - If something just says “summon”, it means onto the creature that the ability is from.
 
