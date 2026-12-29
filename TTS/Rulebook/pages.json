@@ -1,8 +1,8 @@
 {
  "about": "The rulebook's TTS PDF, printed from the website's #/rules/print by AutoCroissant commands/rulebook_pages.py (Card sync); the chapters are site/rulebook. sha: each page's pixels (the PDF is printed again when one changes). tts_save puts the PDF in the save's Rulebooks bag.",
  "pdf": "Rulebook.pdf",
- "key": "9854ee254b4178831ff7339754e9d799930a997aa8956069511b1c623d0dd0bd",
- "pre": "8e656ee883d4863f18c26df8f051527ae08df1ba41c622d385b48165a48dedf3",
+ "key": "69b3a939e187212660ebd9ae4ce47aa8ae9a45f66cbe2df06dc36b80f454cf5b",
+ "pre": "d000874869405d34167072e943eadba80c58616072a7447277c5ba8b341e38ac",
  "pages": [
   {
    "name": "Cover",
@@ -385,7 +385,7 @@
   {
    "name": "Status Effects 2",
    "num": "19.2",
-   "sha": "4a8b6bd3f56232f390eee9b518ecbc30cc105d158db8dc0ea5afe2d86c316681",
+   "sha": "a229dfd4163f4bdea856fce5328cc9d9a05cdcc0b8b6bb0568ee123eea93c85e",
    "t": "STATUS EFFECTS 2 SYNTAX Statuses are formatted like \"[X]T[Y] [Status]\", where X is duration and Y is stacks. For example, \"5T1 Poison\" means 5 turns of 1 stack of Poison. TYPES Standard status effects can only have one instance of themselves applied to a single creature. [buff] [debuff] Stacking status effects can have any number of themselves applied. [buffstack] [debuffstack] Peppy This buff can be applied many times, stacking up to gain a lot of speed. 10 stacks = +10 SPD. Withering This debuff cannot be stacked. Applying it again only sets its duration to the longest one. DURATION When a status effect is stacked/upgraded/reapplied, set the duration to the longest lasting of the applications. Frozen made by an upgrade always lasts 1 turn. UPGRADABLE [DEBUFFUPGRADE] Certain status effects upgrade themselves when applied, Ex: Smoldering + Smoldering -> Burning Smoldering/Burning + Burning -> Blazing Chilled + Chilled -> Frostbite Chilled/Frostbite + Frostbite -> 1 turn of Frozen Sickness + Sickness -> Plague A creature already inflicted with Frozen/Blazing/Plague can't have the prior debuffs reapplied onto them, except to refresh the duration (need to upgrade to refresh duration). Smoldering → Burning → Blazing Chilled → Frostbite → Frozen Sickness → Plague 19.2",
    "h": [
     "SYNTAX",
