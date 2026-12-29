@@ -140,7 +140,7 @@
   ]
  },
  "Auxiliary/Creatures/Militron_(No_Armor).psd": {
-  "blob": "14a469203ba71bdbf5831a725a3391b850037780",
+  "blob": "6a8b7f0a4f79f63da21e133ef9d853c94112c86a",
   "links": [
    {
     "drawn": "b5235b3a93adf8d6714d7bd166171b54a0368a33",
@@ -192,7 +192,7 @@
   ]
  },
  "Auxiliary/Creatures/Shadow_Queen.psd": {
-  "blob": "6c64d6ec5779ecd86e39dbc5788f36b4d256b040",
+  "blob": "2c3fba820aa16e5737724d34ea49b83034b2a2d4",
   "links": [
    {
     "drawn": "05521da168000d6e545fe1cbf3f01cc1b769fe2b",
@@ -927,7 +927,7 @@
   ]
  },
  "Auxiliary/Items/Magnum_Opus.psd": {
-  "blob": "e5b37811b655cb098a236d598dd1033f1b35702a",
+  "blob": "96bdc2815019af258d739a14a4f25d0241b3a71a",
   "links": [
    {
     "drawn": "34f5a6f58d252c99b888f374970d7d3afd2b9e59",
@@ -1084,7 +1084,7 @@
   ]
  },
  "Auxiliary/Items/Party!.psd": {
-  "blob": "528230395f8fb47f64665ce5a9b3c502a1700a44",
+  "blob": "8dbaf389324c2dc652ca389ad350dbe9374a64ab",
   "links": [
    {
     "drawn": "56a9d98f586565bf927650a6fb3b0fe66b0d6554",
@@ -1322,7 +1322,7 @@
   ]
  },
  "Auxiliary/Items/Shell_Shield.psd": {
-  "blob": "75207304e5eb39a35661c9301981e21c76542884",
+  "blob": "f53a3e465d3c27ca980546eaaa81bbc7bbc69b1c",
   "links": [
    {
     "drawn": "7e255c618226ca4dedae971ead5617114dd2eae0",
@@ -3900,7 +3900,7 @@
   ]
  },
  "Auxiliary/Minions/PoD09DDT.psd": {
-  "blob": "4e56217a5eeb5a351b0ae1c40998dcc343d4fc5e",
+  "blob": "3e18bd9d276f91a05e23dbcee7a51fb5f76f2bfd",
   "links": [
    {
     "drawn": "03f73fad2e67a1abd16332f5ad0b213643756423",
@@ -5473,7 +5473,7 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/2 Stars/Paralyzed.psd": {
-  "blob": "7f8a7361e581f4d7931922c842a8a5870688ee2e",
+  "blob": "8cd13a23295a9d21d75b70dc075f52c0ea5becf8",
   "links": [
    {
     "drawn": null,
@@ -5769,7 +5769,7 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/3 Stars/Shell_Shock.psd": {
-  "blob": "0c7fd5712111157f740b4edf58202fd8e1191f1b",
+  "blob": "692c403ca3a4bc61b54ac7c2b323774412d486e2",
   "links": [
    {
     "drawn": null,
@@ -5929,7 +5929,7 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/4 Stars/Infected.psd": {
-  "blob": "ac9d6c1a1d745d6295a3a029f162c6cdf220dbff",
+  "blob": "2d90db628a8ff07798bcb896a4050235133699dc",
   "links": [
    {
     "drawn": null,
@@ -5975,7 +5975,7 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/4 Stars/Recursion.psd": {
-  "blob": "a56f92641b6d607f1773c60ffcd6227bfafb04af",
+  "blob": "8427cb03d42d3a6c5ebdc9aa35a34299282d2a97",
   "links": [
    {
     "drawn": null,
@@ -6288,7 +6288,7 @@
   ]
  },
  "Creatures/DST/3 Stars/Moose_Goose.psd": {
-  "blob": "fa8c044ad0ac934e2c692f34da2bda59889d245e",
+  "blob": "017cd5fc6afa4da287c798e86af5ece0a6bfa2c8",
   "links": [
    {
     "drawn": "be2a964552d0a0a61d22f804f13f839477fd02cb",
@@ -6616,7 +6616,7 @@
   ]
  },
  "Creatures/FTL/2 Stars/Mantis.psd": {
-  "blob": "47600fb6ecae2a270c794e4e1cbd0f01a438c056",
+  "blob": "a72be1087f9fda77f90463efd53b30cddf66fc0a",
   "links": [
    {
     "drawn": "1f26ddeeae02185ba27620ad4f09945bafc4836c",
@@ -7032,7 +7032,7 @@
   ]
  },
  "Creatures/Fnaf/4 Stars/Old_Bonnie.psd": {
-  "blob": "0e66540c1accd4965789d87b5b7aed8136ecf8d0",
+  "blob": "36ec87ff4435f3150ee9f444232e27566d9c2b7e",
   "links": [
    {
     "drawn": "769c40a6a924d96cbac7fc8c6ff11f068a618fc9",
@@ -7079,7 +7079,7 @@
   ]
  },
  "Creatures/Fnaf/4 Stars/Old_Chica.psd": {
-  "blob": "a4b03e5f8fbd30331fb013540e34415bda2c6698",
+  "blob": "53350b0d7b1d228bc87fda5de0aaef97d6490328",
   "links": [
    {
     "drawn": null,
@@ -7126,7 +7126,7 @@
   ]
  },
  "Creatures/Fnaf/4 Stars/Old_Foxy.psd": {
-  "blob": "11e0b300a97dd7d487332c4232e4dc485b169a33",
+  "blob": "8477d55db0bf6d9e90a7a51e38911fdc0fb95276",
   "links": [
    {
     "drawn": "17ac034030a398c8eb0e1d5c6a5d86fd91817471",
@@ -7173,7 +7173,7 @@
   ]
  },
  "Creatures/Fnaf/4 Stars/Old_Freddy.psd": {
-  "blob": "7f99937100d376711076e4e251a2dd9d06bef2d9",
+  "blob": "c0fd14b0101fb996c89c140cc806ddb10d681f6f",
   "links": [
    {
     "drawn": "769c40a6a924d96cbac7fc8c6ff11f068a618fc9",
@@ -9003,7 +9003,7 @@
   ]
  },
  "Creatures/Kirby/3 Stars/Kabula.psd": {
-  "blob": "27d3cfa1bd9c662cc53e0cf621445f3d5036bd1f",
+  "blob": "822b8bb8cafb435cbef117ffaad880a4d8a41136",
   "links": [
    {
     "drawn": "0d94548b123497ed7d06168b63a96b7256d2bdc1",
@@ -9120,7 +9120,7 @@
   ]
  },
  "Creatures/Kirby/3 Stars/Master_Hand.psd": {
-  "blob": "20238965b4dfce5b2f919654eed94238153a719c",
+  "blob": "df0d687128eafeaefab0002fee50e671d3fcc8d7",
   "links": [
    {
     "drawn": "e87b04d0c185553631fca1b1a4ae64ad2176a440",
@@ -9219,7 +9219,7 @@
   ]
  },
  "Creatures/Kirby/3 Stars/Miracle_Matter.psd": {
-  "blob": "fd991139a7a2dbbac31bb38cbadb57067ee66059",
+  "blob": "4cf91052bba6ececc3da322d383d921d012a193f",
   "links": [
    {
     "drawn": "df22addd68895b428f7acb50b628bd7e638b8f6c",
@@ -9897,7 +9897,7 @@
   ]
  },
  "Creatures/Kirby/4 Stars/Meta_Knight.psd": {
-  "blob": "54f48b9ab4dda758b1d9cfcc3dae639c2be1be9a",
+  "blob": "7d055e666168584d99f2ef6e7fa70441e2c11f6c",
   "links": [
    {
     "drawn": "83d0e68b372b305d09bb0d082a15dc6005b210de",
@@ -9926,7 +9926,7 @@
   ]
  },
  "Creatures/Kirby/4 Stars/NME_Salesman.psd": {
-  "blob": "363995189ab04aad97a9da389ecb3e6af60e9ad0",
+  "blob": "cdb1bba2421879ae9955780d0eb61341ab51963c",
   "links": [
    {
     "drawn": "9fe63b84281a9cf50100f3ab8cdba553dca442c5",
@@ -10237,7 +10237,7 @@
   ]
  },
  "Creatures/Kirby/5 Stars/Necrodeus.psd": {
-  "blob": "cd81ee9322742c846d198b57149ebf1be5342755",
+  "blob": "4a30d8b543d7877783ad44dd13bff08e786b5337",
   "links": [
    {
     "drawn": null,
@@ -10743,7 +10743,7 @@
   ]
  },
  "Creatures/Mario/2 Stars/Koops.psd": {
-  "blob": "2a415a609f0dea82a6ea7698907810133a999ded",
+  "blob": "d337404eaa3aaa2414d5e36a723bec097eb46e5d",
   "links": [
    {
     "drawn": "0826eb25bceb43d3db059693499be817a7dacb98",
@@ -10945,7 +10945,7 @@
   ]
  },
  "Creatures/Mario/3 Stars/Lord_Crump.psd": {
-  "blob": "8bdb6a91ead4d42800558911060b27e5e3dc0606",
+  "blob": "d23d200a73a912d5b76314276d5c86feb672e990",
   "links": [
    {
     "drawn": "e7a3ac186e9138bc0656274583dacc170eaea271",
@@ -11454,7 +11454,7 @@
   ]
  },
  "Creatures/Mario/4 Stars/Smorg.psd": {
-  "blob": "04213294c99534adcee51b76b2fc352e1647ac2c",
+  "blob": "fe2c31141e2280274f1207ea12a7a162cca18b69",
   "links": [
    {
     "drawn": "18070d5961d8de2afe3e832bdfdf03f5e7b46529",
@@ -12739,7 +12739,7 @@
   ]
  },
  "Creatures/Omori/5 Stars/Omori.psd": {
-  "blob": "13645bb8cbecf9edfe5172ef527a5b5363962db6",
+  "blob": "1f0e0ae2332b2aa5e8968089bac4be1be5dcea52",
   "links": [
    {
     "drawn": null,
@@ -13275,7 +13275,7 @@
   ]
  },
  "Creatures/Other/3 Stars/Niko.psd": {
-  "blob": "75f783fad638c37aa667a48b0bfab8c49f2a956a",
+  "blob": "d53dfd4a53e52d75bb9867407e1bc66535f60fe6",
   "links": [
    {
     "drawn": "eceabfff26225f57db3f3b0567098dc8204c80aa",
@@ -14332,7 +14332,7 @@
   ]
  },
  "Creatures/Other/5 Stars/Koro-Sensei.psd": {
-  "blob": "6824d9dcbe5aee8bf602fbbffa4bd66335a7bb11",
+  "blob": "9391db5e0fd969478ca0db170fdf964ba0993be7",
   "links": [
    {
     "drawn": "fe802672da9441392cb036e5e85cd6f2896eeb38",
@@ -14384,7 +14384,7 @@
   ]
  },
  "Creatures/Other/5 Stars/Leshy.psd": {
-  "blob": "713127835a896fb7dd764d1b7597f35cdf040a11",
+  "blob": "17914ae633b05f19575f82d4ae20289cb5c4cc93",
   "links": [
    {
     "drawn": null,
@@ -14882,7 +14882,7 @@
   ]
  },
  "Creatures/Pandas/2 Stars/Peter_Panda.psd": {
-  "blob": "b80903f1d93075e21554253705a9a76745e25096",
+  "blob": "0c05937858210448a94aca8849ae2abff36c157a",
   "links": [
    {
     "drawn": null,
@@ -16040,7 +16040,7 @@
   ]
  },
  "Creatures/Undertale/5 Stars/Sans.psd": {
-  "blob": "b3b86fbe6e2ff85a85d73196af955e6a2ab8c657",
+  "blob": "be4ff37c4951686a7a0ce69ca452858e9db8025e",
   "links": [
    {
     "drawn": "10d46c1d3468f69cae4c07546a403b1234c33f62",
@@ -16163,7 +16163,7 @@
   ]
  },
  "Creatures/World Of Warcraft/3 Stars/Leeroy_Jenkins.psd": {
-  "blob": "7e9266f1c6ab8a861598c912cc3500fbc36d9961",
+  "blob": "058858abdd31047cea7c336c28a90d6a9db219e7",
   "links": [
    {
     "drawn": "709aac619071ea7831922d2e262582f1be974ed9",
@@ -18777,7 +18777,7 @@
   ]
  },
  "Items/Deploy/2 Stars/Ominous_Red_Circle.psd": {
-  "blob": "e2f25005d9fe1c781c56afc5ebb3ada4e787ca9d",
+  "blob": "76dbd53798ac0cfc083b8f9f51cbdfe889b5973f",
   "links": [
    {
     "drawn": "6f0b0a85deaf14a6fef9b15b9a610116a1b48460",
@@ -18921,7 +18921,7 @@
   ]
  },
  "Items/Equip/1 Stars/Lazy_Worm.psd": {
-  "blob": "2eb5a0e884d0a5b616db496c38474be3dbf51cfa",
+  "blob": "2554ab6177150df1f17bf1eb2817ea89ed39c088",
   "links": [
    {
     "drawn": "647f1c08c69db7a8b3f77ab1b43b09f7b6eb9000",
@@ -21381,7 +21381,7 @@
   ]
  },
  "Items/Heal/3 Stars/Life_Shroom.psd": {
-  "blob": "427bc951f104ff78619f58cc2e1fc61e48c0c197",
+  "blob": "04f73875fd225681a4ee921e5748d599b04be59d",
   "links": [
    {
     "drawn": null,
@@ -22489,7 +22489,7 @@
   ]
  },
  "Items/Support/3 Stars/Scapular.psd": {
-  "blob": "023a8a7392d5a77890f7f463f63261ec00d13d6f",
+  "blob": "a2c7b6683875c0a72cd62ddbcb79e2e60e0876a9",
   "links": [
    {
     "drawn": "bdda87910f4788d9535ee54b70256f2cf3cc3097",
@@ -27943,7 +27943,7 @@
   ]
  },
  "N.M.E/Metronome_Lite.psd": {
-  "blob": "2092c5e1b3408b6023cd1b38ea524231ad129a29",
+  "blob": "f1c8d4e811dadcd85ea823f2e1a705bbb0e6da71",
   "links": [
    {
     "drawn": null,
@@ -27984,7 +27984,7 @@
   ]
  },
  "N.M.E/Michael's_Blessing.psd": {
-  "blob": "34427a6b85b7f7fe6f35561277c86e6089e89940",
+  "blob": "bde2ec7d66ead3afd39bf2d17b1c12068e441cac",
   "links": [
    {
     "drawn": "48c557e432828fe86beba544a4ff432ee6238028",
@@ -28149,7 +28149,7 @@
   ]
  },
  "N.M.E/Remote_Detonator.psd": {
-  "blob": "ef3c40f187bd53b72ba27d3a344481771dfb240a",
+  "blob": "c55f54e8fe6e5e8541b5c524d80c555bdd81f18e",
   "links": [
    {
     "drawn": "74f287c956cdf731cec0e248e08d3ae7c2fb680a",
@@ -31968,7 +31968,7 @@
   }
  },
  "pacman.psd": {
-  "blob": "5637a5e017e666fdd4950a1a4f8bab3c6fe17f9f",
+  "blob": "beeb7a7dff0d3c3a771047b5130b71f16eddd806",
   "links": [
    {
     "drawn": null,
