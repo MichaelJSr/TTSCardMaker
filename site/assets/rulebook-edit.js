@@ -1189,7 +1189,7 @@ async function publish() {
     writeDraft(M.key, null);
     api.published({ at: Date.now(), sha, chapters, images: [...M.uploads.keys()].filter(n => source.includes(n)) });
     close();
-    api.toast(sha ? "Published: the site rebuilds in a few minutes, the TTS pages with the next save update" : "Nothing changed");
+    api.toast(sha ? "Published: the site rebuilds in about a minute, the TTS pages with the next save update" : "Nothing changed");
     location.hash = `#/rules/${slug}`;
   } catch (err) {
     btn.disabled = false; btn.textContent = "Publish";
@@ -1205,7 +1205,7 @@ async function remove() {
     writeDraft(M.key, null);
     api.published({ at: Date.now(), sha, chapters: api.book.chapters.filter(c => c !== ch).map(({ ast: _a, text: _t, ...c }) => c), images: [] });
     close();
-    api.toast("Deleted: the site rebuilds in a few minutes");
+    api.toast("Deleted: the site rebuilds in about a minute");
   } catch (err) { api.toast(`Couldn't delete (${err.message})`); }
 }
 
@@ -1277,6 +1277,6 @@ async function publishBans(btn) {
     const sha = await api.editor.commit({ [api.path]: text }, "Website edit: constructed ban list");
     api.published({ notes, groups: groups.map(g => ({ title: g.title, entries: g.entries.map(e => ({ ...e, id: B.find(e.name)?.id || null })) })) });
     B = null; api.closeModal();
-    api.toast(sha ? "Published: the deck builder and the site follow after the rebuild (a few minutes)" : "Nothing changed");
+    api.toast(sha ? "Published: the deck builder and the site follow after the rebuild (about a minute)" : "Nothing changed");
   } catch (err) { btn.disabled = false; btn.textContent = "Publish"; api.toast(`Couldn't publish (${err.message})`); }
 }

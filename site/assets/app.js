@@ -1583,7 +1583,7 @@ function renderRules(r) {
         ${appReadOnly() ? "" : `<button type="button" class="ghost" data-action="rb-new" title="${can ? "Write a new chapter" : "Sign in to write a chapter"}">New chapter</button>`}</div></nav>
     <div class="rb rb-book">
       ${q ? `${bookTerm(r.params.get("q"), chapters)}<p class="muted">${d ? `“${esc(d.word)}” is not printed in the rulebook; its rule [X]T[Y] (${esc(d.says)})${d.found ? ` and “${esc(d.said)}” are` : " is"} in ${found}${d.said && !d.found ? ` (no chapter mentions “${esc(d.said)}”)` : ""}.` : !x ? `${mention} “${esc(r.params.get("q"))}”${a ? ` (${esc(a.meaning)})` : ""}.` : x.printed ? `${mention} “${esc(x.tag)}” (its row ${esc(x.row.toUpperCase())}, with ${esc(x.says)}).` : `“${esc(x.tag)}” is not printed in the rulebook; its row ${esc(x.row.toUpperCase())}, with ${esc(x.says)}, is in ${found}.`}</p>` : `<img class="rb-cover" src="${esc(ctx.imgUrl("cover"))}"${coverSet(ctx)} alt="Impossibility Simulator" width="260" height="462">`}
-      ${S.book.sent ? `<p class="muted">Your published rulebook edit shows here until the site rebuilds (a few minutes).</p>` : ""}
+      ${S.book.sent ? `<p class="muted">Your published rulebook edit shows here until the site rebuilds (about a minute).</p>` : ""}
       ${shown.map(c => `<article class="rb-chapter" id="${c.id}"><div class="rb-tools">${appReadOnly() ? "" : `<button type="button" class="ghost" data-action="rb-edit" data-id="${c.id}" title="${can ? "Edit this chapter" : "Sign in to edit this chapter"}">Edit</button>`}<button type="button" class="ghost" data-action="rb-history" data-path="site/rulebook/${esc(c.file)}" data-title="${esc(c.title)}" title="Every change to this chapter, as a diff">History</button></div>${chapterHtml(c, ctx)}</article>`).join("")
         || (bans ? "" : `<div class="empty">No rulebook chapter mentions that.${fix ? ` Did you mean <a href="#/rules?q=${encodeURIComponent(fix.q)}">${esc(fix.q)}</a> (${fix.n} chapter${fix.n === 1 ? "" : "s"})?` : ""}</div>`)}
       ${bans ? `<article class="rb-chapter rb-extra" id="banlist"><div class="rb-tools">${appReadOnly() ? "" : `<button type="button" class="ghost" data-action="rb-bans" title="${editor.me?.admin ? "Edit the ban list" : "Admins edit the ban list (sign in)"}">Edit</button>`}<button type="button" class="ghost" data-action="rb-history" data-path="${esc(S.data.files.banlist)}" data-title="Constructed ban list" title="Every change to the ban list, as a diff">History</button></div><header class="rb-head"><h2>Constructed ban list</h2></header>
@@ -2415,7 +2415,7 @@ function bookRevert(path, title) {
         bookChapters();
       }
       rerender();
-      toast("Reverted: the site rebuilds in a few minutes");
+      toast("Reverted: the site rebuilds in about a minute");
       return true;
     } catch (e) { toast(`Couldn't revert (${e.message})`); return false; }
   };

@@ -1731,7 +1731,7 @@ export function createEditor(app) {
     if (!confirm(lines.join("\n"))) return null;
     const sha = await commitFiles(Object.fromEntries(plan.map(f => [f.path, { sha: f.b }])), `${c.name} reverted to its ${dayOf(ts)} version`);
     if (sha) soon();                                   // reloads when its build is live (fresh.js)
-    app.toast(sha ? "Reverted: the site rebuilds in a few minutes" : "Nothing changed");
+    app.toast(sha ? "Reverted: the site rebuilds in about a minute" : "Nothing changed");
     return sha;
   }
 
@@ -1765,7 +1765,7 @@ export function createEditor(app) {
     if (!bar) { bar = document.createElement("div"); bar.id = "edit-bar"; bar.className = "edit-bar"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Unpublished edits"); document.body.append(bar); }
     if (!n) {
       bar.className = "edit-bar";
-      bar.innerHTML = `<div class="bar-head"><span class="muted">Published edits show here until the site rebuilds (a few minutes).</span><button type="button" class="ghost" data-action="edit-dismiss-sent">OK</button></div>`;
+      bar.innerHTML = `<div class="bar-head"><span class="muted">Published edits show here until the site rebuilds (about a minute).</span><button type="button" class="ghost" data-action="edit-dismiss-sent">OK</button></div>`;
       return;
     }
     const list = barItems(stage, items), m = list.length, open = barOpen || m <= 3, seen = new Set();
@@ -1798,7 +1798,7 @@ export function createEditor(app) {
         <div class="actions"><button type="button" class="ghost" data-action="edit-discard-deck" data-key="${esc(key)}">Discard</button></div></div>`; }).join("")}
       ${count() ? `<label class="muted" for="edit-msg">Commit message (optional)</label><input id="edit-msg" class="wide" placeholder="Website edits">
         <div class="actions"><button type="button" class="primary" data-action="edit-publish">Publish ${count()} change${count() > 1 ? "s" : ""}</button></div>
-        <p class="muted">One commit to ${esc(S.data.repo)} (${esc(S.data.branch)}). The site rebuilds in a few minutes; the card sync brings it to the bot within minutes and to the PSDs a few minutes later.</p>` : `<p class="muted">Nothing to publish.</p>`}
+        <p class="muted">One commit to ${esc(S.data.repo)} (${esc(S.data.branch)}). The website shows it in about a minute, the new card picture a minute or two after; the bot has it within minutes.</p>` : `<p class="muted">Nothing to publish.</p>`}
       <p class="muted" id="edit-status" aria-live="polite">${esc(note)}</p>`;
   }
   let forgot = false;                              // Forgot password: after the token sign-in, set a new one
@@ -1969,7 +1969,7 @@ export function createEditor(app) {
       el.disabled = true; status.textContent = "Publishing…";
       try {
         const sha = await publish(msg);
-        app.showDialog((sha ? `<h3>Published</h3><p>Commit <a href="https://github.com/${esc(S.data.repo)}/commit/${sha}" target="_blank" rel="noopener">${sha.slice(0, 7)}</a>. The website rebuilds in a few minutes; the card sync brings it to the bot within minutes and to the PSDs a few minutes later.</p>`
+        app.showDialog((sha ? `<h3>Published</h3><p>Commit <a href="https://github.com/${esc(S.data.repo)}/commit/${sha}" target="_blank" rel="noopener">${sha.slice(0, 7)}</a>. The website shows it in about a minute, the new card picture a minute or two after; the bot has it within minutes.</p>`
           : "<h3>Nothing to publish</h3><p>GitHub already has these edits: nothing changed.</p>"));
         app.rerender();
       } catch (err) { el.disabled = false; status.textContent = `Not published: ${err.message}`; }

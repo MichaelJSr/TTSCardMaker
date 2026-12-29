@@ -323,7 +323,7 @@ export function renderedParts(e, v) {
   const scopeNote = scopeOk(v.scopes) === false ? `<p class="muted pv-note">Your token has only the public_repo scope; starting a preview needs the repo scope (or a fine-grained token with Actions: Read and write).</p>` : "";
   const words = (text, spin = false) => ({ stage: `<span class="iv-label">${spin ? `<span class="pv-spin" aria-hidden="true"></span> ` : ""}${esc(text)}</span>`, dim: true });
   if (!e) {
-    return { ...words("Not previewed yet"), caption: `<p class="muted">${v.n ? "A dry run of the bake, in a few minutes: open other cards meanwhile. Anyone can see a previewed edit." : "No changes on the card image to preview."}</p>
+    return { ...words("Not previewed yet"), caption: `<p class="muted">${v.n ? "A dry run of the bake, in about 20 seconds. Anyone can see a previewed edit." : "No changes on the card image to preview."}</p>
       ${scopeNote}<div class="actions">${button("Preview image", "primary")}</div>` };
   }
   const r = e.result || {}, stale = DONE.includes(e.state) ? staleWhy(e, v.card, v.hash) : [];
@@ -337,7 +337,7 @@ export function renderedParts(e, v) {
   const again = stale.length ? "" : button("Preview again", "ghost");
   const state = words(STATE_TEXT[e.state] || e.state);
   if (e.state === "starting" || e.state === "running") {
-    return { ...words(STATE_TEXT[e.state], true), caption: `${head}<p class="muted">The Action is drawing it, usually in about a minute; checked in the background for up to ${Math.round((e.wait || MAX_WAIT_MS) / 60000)} min.${runLink}</p>` };
+    return { ...words(STATE_TEXT[e.state], true), caption: `${head}<p class="muted">The Action is drawing it, usually in about 20 seconds; checked in the background for up to ${Math.round((e.wait || MAX_WAIT_MS) / 60000)} min.${runLink}</p>` };
   }
   if (e.state === "expired") return { ...state, caption: `${head}<p>Its image is gone: previews are kept about a week.</p>${outcomes}<div class="actions">${button("Preview again", "ghost")}</div>` };
   const shot = alt => {                               // the preview in the stage; Diff swaps in the red differences
@@ -533,7 +533,7 @@ export function createPreviews(app) {
       await posted;
       const named = !!inputs.lane && lanesOk;
       set(patch(store, request, { state: "running", ...(named ? { lane } : {}) }));
-      app.toast(`Preview started for ${c.name}: it takes a few minutes`);
+      app.toast(`Preview started for ${c.name}: about 20 seconds`);
     } catch (e) {
       const why = startProblem(e.status || 0, String(e.message || "").replace(/^GitHub \d+: ?/, ""), { scopes: ed.scopes });
       set(patch(store, request, { state: "error", error: why, seen: true }));   // said at once: no badge
