@@ -4,14 +4,14 @@
   "details_version": 15,
   "parser_version": 7
  },
- "built_at": "2026-12-29T06:31:26Z",
- "card_commit": "6aa988f5b238d79aa6f6a8f7b6387b9975680937",
+ "built_at": "2026-12-29T06:32:07Z",
+ "card_commit": "b303c57e7b7c70a0f153a6b6e14eaaea7cf8ce18",
  "card_repo": "MichaelJSr/TTSCardMaker",
  "files": {
   "old_stats.json": "f8de13b9abca36665ad11e6ad44035a371306ee9bf3878b46e6fb66d07815cd5",
-  "psd_details.json": "54ce7f5f9b1ba19a8062293c3149fb3b78ba729155a82383e4c378c79d971bce",
+  "psd_details.json": "67293b26abb586a241c98e837bd312c0e5b4b6ce6d8d2123bf23085ee3e3c941",
   "rulebook.json": "a312ff84afa725032e4a8e1bebd6ea5b5fc89e53cf25a0f4286085811219778b",
-  "stats.json": "478b982adb769091027023e46ad5af523f51f14c75741bc15574b54c260d2e19"
+  "stats.json": "ebd914e2967314e2cf4c278c60154a6a5bcd98db6ea2e91993cd7845e2b3c31f"
  },
  "fonts": {
   "checked": 772,

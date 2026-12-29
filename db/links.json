@@ -2276,7 +2276,7 @@
   ]
  },
  "Auxiliary/Minions/Dead_Tainted_Lazarus.psd": {
-  "blob": "5d0784d07126e17294912fb15a05f5d6b77a15ff",
+  "blob": "b1b98abd27e4e61d0069b1ecc3f8e5e527aec776",
   "links": [
    {
     "drawn": null,
@@ -2295,6 +2295,12 @@
     "name": "undead.png",
     "path": "Types/undead.png",
     "size": 195840
+   },
+   {
+    "drawn": "b79573053a0600ec75bea7c45542c6636828d5eb",
+    "name": "Defensive_Minion.png",
+    "path": "Types/Defensive_Minion.png",
+    "size": 25788
    }
   ]
  },
@@ -5912,7 +5918,7 @@
   ]
  },
  "Auxiliary/Status Effects/Debuffs/4 Stars/Frozen_In_Time.psd": {
-  "blob": "af31c51c398de1f40fef7fc5bc7e844620603dad",
+  "blob": "7dfecb30fd2d25dea83d7a76b39b362f38dc289e",
   "links": [
    {
     "drawn": null,
@@ -8606,7 +8612,7 @@
   ]
  },
  "Creatures/Kirby/3 Stars/Dark_Matter_Swordsman.psd": {
-  "blob": "8072611fd368dbda831a2cef30283760a766dd11",
+  "blob": "69e6a0163e4dae4ca7ec219ce855a0cd5d2844d0",
   "links": [
    {
     "drawn": null,
@@ -13995,7 +14001,7 @@
   ]
  },
  "Creatures/Other/5 Stars/Beholster.psd": {
-  "blob": "52515e6eb8356ad61ed1fa7496d23c1250253f08",
+  "blob": "e14134122cd89ea0de45f24a66c2422df16b68c3",
   "links": [
    {
     "drawn": null,
@@ -27804,7 +27810,7 @@
   ]
  },
  "N.M.E/Duel_Flag.psd": {
-  "blob": "ae63b57d2505701a918e360da37929b8010b84e2",
+  "blob": "b141722c8b88a472a6b9015aecfb859f3e82ff92",
   "links": [
    {
     "drawn": null,
