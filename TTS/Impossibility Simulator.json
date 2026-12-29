@@ -69278,8 +69278,7 @@
         156200,
         156300,
         157000,
-        172400,
-        173600
+        172400
       ],
       "CustomDeck": {
         "779": {
@@ -70202,15 +70201,6 @@
         },
         "1724": {
           "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/96c3608eaf920065cc2fe4a67a18c262ed3d80a9/Creatures/Isaac/3%20Stars/Tainted_Lilith.png",
-          "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
-          "NumWidth": 1,
-          "NumHeight": 1,
-          "BackIsHidden": true,
-          "UniqueBack": false,
-          "Type": 0
-        },
-        "1736": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/ab0ae687c5178e2f6cfe8ca4a9ef968652686cf9/Creatures/Isaac/3%20Stars/Dead_Tainted_Lazarus.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -76185,64 +76175,6 @@
           "CustomDeck": {
             "1724": {
               "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/96c3608eaf920065cc2fe4a67a18c262ed3d80a9/Creatures/Isaac/3%20Stars/Tainted_Lilith.png",
-              "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
-              "NumWidth": 1,
-              "NumHeight": 1,
-              "BackIsHidden": true,
-              "UniqueBack": false,
-              "Type": 0
-            }
-          },
-          "LuaScript": "",
-          "LuaScriptState": "",
-          "XmlUI": ""
-        },
-        {
-          "GUID": "2f768f",
-          "Name": "CardCustom",
-          "Transform": {
-            "posX": -93.4125443,
-            "posY": 2.84836078,
-            "posZ": 19.0147915,
-            "rotX": 0.08018933,
-            "rotY": 90.00961,
-            "rotZ": 359.9841,
-            "scaleX": 3.0,
-            "scaleY": 1.0,
-            "scaleZ": 3.0
-          },
-          "Nickname": "Dead Tainted Lazarus",
-          "Description": "",
-          "GMNotes": "",
-          "AltLookAngle": {
-            "x": 0.0,
-            "y": 0.0,
-            "z": 0.0
-          },
-          "ColorDiffuse": {
-            "r": 0.713235259,
-            "g": 0.713235259,
-            "b": 0.713235259
-          },
-          "LayoutGroupSortIndex": 0,
-          "Value": 0,
-          "Locked": false,
-          "Grid": true,
-          "Snap": true,
-          "IgnoreFoW": false,
-          "MeasureMovement": false,
-          "DragSelectable": true,
-          "Autoraise": true,
-          "Sticky": true,
-          "Tooltip": true,
-          "GridProjection": false,
-          "HideWhenFaceDown": true,
-          "Hands": true,
-          "CardID": 173600,
-          "SidewaysCard": false,
-          "CustomDeck": {
-            "1736": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/ab0ae687c5178e2f6cfe8ca4a9ef968652686cf9/Creatures/Isaac/3%20Stars/Dead_Tainted_Lazarus.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -97082,8 +97014,7 @@
         156200,
         156300,
         157000,
-        172400,
-        173600
+        172400
       ],
       "CustomDeck": {
         "779": {
@@ -98006,15 +97937,6 @@
         },
         "1724": {
           "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/96c3608eaf920065cc2fe4a67a18c262ed3d80a9/Creatures/Isaac/3%20Stars/Tainted_Lilith.png",
-          "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
-          "NumWidth": 1,
-          "NumHeight": 1,
-          "BackIsHidden": true,
-          "UniqueBack": false,
-          "Type": 0
-        },
-        "1736": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/ab0ae687c5178e2f6cfe8ca4a9ef968652686cf9/Creatures/Isaac/3%20Stars/Dead_Tainted_Lazarus.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -103989,64 +103911,6 @@
           "CustomDeck": {
             "1724": {
               "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/96c3608eaf920065cc2fe4a67a18c262ed3d80a9/Creatures/Isaac/3%20Stars/Tainted_Lilith.png",
-              "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
-              "NumWidth": 1,
-              "NumHeight": 1,
-              "BackIsHidden": true,
-              "UniqueBack": false,
-              "Type": 0
-            }
-          },
-          "LuaScript": "",
-          "LuaScriptState": "",
-          "XmlUI": ""
-        },
-        {
-          "GUID": "922c91",
-          "Name": "CardCustom",
-          "Transform": {
-            "posX": -93.4125443,
-            "posY": 2.84836078,
-            "posZ": 19.0147915,
-            "rotX": 0.08018933,
-            "rotY": 90.00961,
-            "rotZ": 359.9841,
-            "scaleX": 3.0,
-            "scaleY": 1.0,
-            "scaleZ": 3.0
-          },
-          "Nickname": "Dead Tainted Lazarus",
-          "Description": "",
-          "GMNotes": "",
-          "AltLookAngle": {
-            "x": 0.0,
-            "y": 0.0,
-            "z": 0.0
-          },
-          "ColorDiffuse": {
-            "r": 0.713235259,
-            "g": 0.713235259,
-            "b": 0.713235259
-          },
-          "LayoutGroupSortIndex": 0,
-          "Value": 0,
-          "Locked": false,
-          "Grid": true,
-          "Snap": true,
-          "IgnoreFoW": false,
-          "MeasureMovement": false,
-          "DragSelectable": true,
-          "Autoraise": true,
-          "Sticky": true,
-          "Tooltip": true,
-          "GridProjection": false,
-          "HideWhenFaceDown": true,
-          "Hands": true,
-          "CardID": 173600,
-          "SidewaysCard": false,
-          "CustomDeck": {
-            "1736": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/ab0ae687c5178e2f6cfe8ca4a9ef968652686cf9/Creatures/Isaac/3%20Stars/Dead_Tainted_Lazarus.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -150894,7 +150758,8 @@
         157500,
         157600,
         157700,
-        172500
+        172500,
+        174000
       ],
       "CustomDeck": {
         "75": {
@@ -151790,6 +151655,15 @@
         },
         "1725": {
           "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/96c3608eaf920065cc2fe4a67a18c262ed3d80a9/Auxiliary/Minions/Tainted_Soul.png",
+          "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
+          "NumWidth": 1,
+          "NumHeight": 1,
+          "BackIsHidden": true,
+          "UniqueBack": false,
+          "Type": 0
+        },
+        "1740": {
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/f8a84ae0835b9551d1feecfbb9348c8d3809f216/Auxiliary/Minions/Dead_Tainted_Lazarus.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -157601,6 +157475,64 @@
           "LuaScript": "",
           "LuaScriptState": "",
           "XmlUI": ""
+        },
+        {
+          "GUID": "3ff8f8",
+          "Name": "CardCustom",
+          "Transform": {
+            "posX": 81.37105,
+            "posY": 2.34305859,
+            "posZ": 18.0184326,
+            "rotX": 359.983246,
+            "rotY": 0.012273577,
+            "rotZ": 359.919769,
+            "scaleX": 2.0,
+            "scaleY": 1.0,
+            "scaleZ": 2.0
+          },
+          "Nickname": "Dead Tainted Lazarus",
+          "Description": "",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 0.713235259,
+            "g": 0.713235259,
+            "b": 0.713235259
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": true,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": true,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": true,
+          "Hands": true,
+          "CardID": 174000,
+          "SidewaysCard": false,
+          "CustomDeck": {
+            "1740": {
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/f8a84ae0835b9551d1feecfbb9348c8d3809f216/Auxiliary/Minions/Dead_Tainted_Lazarus.png",
+              "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
+              "NumWidth": 1,
+              "NumHeight": 1,
+              "BackIsHidden": true,
+              "UniqueBack": false,
+              "Type": 0
+            }
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": ""
         }
       ]
     },
@@ -157746,7 +157678,8 @@
         157500,
         157600,
         157700,
-        172500
+        172500,
+        174000
       ],
       "CustomDeck": {
         "75": {
@@ -158642,6 +158575,15 @@
         },
         "1725": {
           "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/96c3608eaf920065cc2fe4a67a18c262ed3d80a9/Auxiliary/Minions/Tainted_Soul.png",
+          "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
+          "NumWidth": 1,
+          "NumHeight": 1,
+          "BackIsHidden": true,
+          "UniqueBack": false,
+          "Type": 0
+        },
+        "1740": {
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/f8a84ae0835b9551d1feecfbb9348c8d3809f216/Auxiliary/Minions/Dead_Tainted_Lazarus.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -164453,6 +164395,64 @@
           "LuaScript": "",
           "LuaScriptState": "",
           "XmlUI": ""
+        },
+        {
+          "GUID": "0fff2c",
+          "Name": "CardCustom",
+          "Transform": {
+            "posX": 81.37105,
+            "posY": 2.34305859,
+            "posZ": 18.0184326,
+            "rotX": 359.983246,
+            "rotY": 0.012273577,
+            "rotZ": 359.919769,
+            "scaleX": 2.0,
+            "scaleY": 1.0,
+            "scaleZ": 2.0
+          },
+          "Nickname": "Dead Tainted Lazarus",
+          "Description": "",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 0.713235259,
+            "g": 0.713235259,
+            "b": 0.713235259
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": true,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": true,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": true,
+          "Hands": true,
+          "CardID": 174000,
+          "SidewaysCard": false,
+          "CustomDeck": {
+            "1740": {
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/f8a84ae0835b9551d1feecfbb9348c8d3809f216/Auxiliary/Minions/Dead_Tainted_Lazarus.png",
+              "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
+              "NumWidth": 1,
+              "NumHeight": 1,
+              "BackIsHidden": true,
+              "UniqueBack": false,
+              "Type": 0
+            }
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": ""
         }
       ]
     },
@@ -164598,7 +164598,8 @@
         157500,
         157600,
         157700,
-        172500
+        172500,
+        174000
       ],
       "CustomDeck": {
         "75": {
@@ -165494,6 +165495,15 @@
         },
         "1725": {
           "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/96c3608eaf920065cc2fe4a67a18c262ed3d80a9/Auxiliary/Minions/Tainted_Soul.png",
+          "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
+          "NumWidth": 1,
+          "NumHeight": 1,
+          "BackIsHidden": true,
+          "UniqueBack": false,
+          "Type": 0
+        },
+        "1740": {
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/f8a84ae0835b9551d1feecfbb9348c8d3809f216/Auxiliary/Minions/Dead_Tainted_Lazarus.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -171294,6 +171304,64 @@
           "CustomDeck": {
             "1725": {
               "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/96c3608eaf920065cc2fe4a67a18c262ed3d80a9/Auxiliary/Minions/Tainted_Soul.png",
+              "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
+              "NumWidth": 1,
+              "NumHeight": 1,
+              "BackIsHidden": true,
+              "UniqueBack": false,
+              "Type": 0
+            }
+          },
+          "LuaScript": "",
+          "LuaScriptState": "",
+          "XmlUI": ""
+        },
+        {
+          "GUID": "872b7b",
+          "Name": "CardCustom",
+          "Transform": {
+            "posX": 81.37105,
+            "posY": 2.34305859,
+            "posZ": 18.0184326,
+            "rotX": 359.983246,
+            "rotY": 0.012273577,
+            "rotZ": 359.919769,
+            "scaleX": 2.0,
+            "scaleY": 1.0,
+            "scaleZ": 2.0
+          },
+          "Nickname": "Dead Tainted Lazarus",
+          "Description": "",
+          "GMNotes": "",
+          "AltLookAngle": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "ColorDiffuse": {
+            "r": 0.713235259,
+            "g": 0.713235259,
+            "b": 0.713235259
+          },
+          "LayoutGroupSortIndex": 0,
+          "Value": 0,
+          "Locked": false,
+          "Grid": true,
+          "Snap": true,
+          "IgnoreFoW": false,
+          "MeasureMovement": false,
+          "DragSelectable": true,
+          "Autoraise": true,
+          "Sticky": true,
+          "Tooltip": true,
+          "GridProjection": false,
+          "HideWhenFaceDown": true,
+          "Hands": true,
+          "CardID": 174000,
+          "SidewaysCard": false,
+          "CustomDeck": {
+            "1740": {
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/f8a84ae0835b9551d1feecfbb9348c8d3809f216/Auxiliary/Minions/Dead_Tainted_Lazarus.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
