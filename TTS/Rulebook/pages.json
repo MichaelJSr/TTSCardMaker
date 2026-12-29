@@ -1,8 +1,8 @@
 {
  "about": "The rulebook's TTS PDF, printed from the website's #/rules/print by AutoCroissant commands/rulebook_pages.py (Card sync); the chapters are site/rulebook. sha: each page's pixels (the PDF is printed again when one changes). tts_save puts the PDF in the save's Rulebooks bag.",
  "pdf": "Rulebook.pdf",
- "key": "58260380b8e2bb94b2cdc44bf1622e2223dc7f156467ff6a79ed356bf3d5d65b",
- "pre": "30eaf20a458139369d86ef2919480047f2f01ad026d45abe6b56c2dc7674c315",
+ "key": "bcd2a761f5defb52f8402255c711a5102e61ea641bbf86787b9f3a93492dbc77",
+ "pre": "d7b8712aa55ed3f16daff46b90f934efc9c27455ae686dbca6f51a383b0f08ce",
  "pages": [
   {
    "name": "Cover",
