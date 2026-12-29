@@ -1209,6 +1209,12 @@ relies on:
   case, finds it as a word or its meaning's word it starts (DEF: defense), never inside others (os: most, cost), and
   says its meaning (app.js `bookAbbr`, 2026-11-22; as AutoCroissant /query_rulebook `book_abbreviation`). OS 22 -> 3
   chapters, SP 19 -> 11, OD 12 -> 5, BOT 12 -> 5, DEF 17 -> 11. No such chapter or line: as before.
+- Rulebook search: two or more words no chapter holds side by side (nor the ban list) find the lines holding them all in
+  any order, saying so, every word marked, blocks without such a line hidden (app.js `bookApart`, `bookLines`, 2026-12-29;
+  as AutoCroissant /query_rulebook `rulebook_words_apart`): `SMALL_WORDS` aside, each where a word starts, a number whole
+  and never the list's own (`unnumbered`: the page draws `<li value>`, so a chapter found by it had no block to show),
+  section titles no lines (rulebook.js `plainText(ast, false)`), not for a term (`bookTerm`), before "Did you mean".
+  198 rules questions: no chapter for 143 -> 73.
 - Rulebook search: a block's headings, lines and cells read apart when it is checked for the text (app.js `bookWords`,
   as plainText's lines, 2026-11-22). Before, `LIFE STEAL` + `DMG dealt` read `stealdmg`: DMG as a word hid that section
   and SP showed all 8 Abbreviations blocks. 795 searches: no block holding a hit hidden; 8 blocks showing none now

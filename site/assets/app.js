@@ -1567,14 +1567,17 @@ function renderRules(r) {
   const typed = bookFold((r.params.get("q") || "").trim()), chapters = S.book.chapters, x = typed && bookTag(typed, chapters);
   const d = !x && typed && bookDuration(typed, (r.params.get("q") || "").trim(), chapters);   // "2t1 stuffed": [x]t[y] or stuffed
   const a = !x && !d && typed && bookAbbr(typed, chapters);   // "os": as a word, not in "most"
-  const q = d ? (d.found ? [d.row, d.rest] : d.row) : !x ? a || typed : x.printed ? [x.tag.toLowerCase(), x.row] : x.row;   // "(1gcd)": it or (XGCD); "(2pg)": (XPG)
+  let q = d ? (d.found ? [d.row, d.rest] : d.row) : !x ? a || typed : x.printed ? [x.tag.toLowerCase(), x.row] : x.row;   // "(1gcd)": it or (XGCD); "(2pg)": (XPG)
   if (document.activeElement !== qInput) qInput.value = "";
-  const hit = q && bookRe(q), ctx = bookCtx({ editable: editing(), terms: !q }), shown = q ? chapters.filter(c => bookHit(hit, c.text)) : chapters;
-  const banned = S.data.banlist, can = editing(), top = scrollY === 0 && !S.restoring;   // before the view goes (see renderCards)
+  let hit = q && bookRe(q), shown = q ? chapters.filter(c => bookHit(hit, c.text)) : chapters;
+  const ctx = bookCtx({ editable: editing(), terms: !q }), banned = S.data.banlist, can = editing(), top = scrollY === 0 && !S.restoring;   // before the view goes (see renderCards)
   const bans = !q || banHit(q, hit, banned), label = c => `${Number(c.num) ? `${Number(c.num)}. ` : ""}${esc(c.title)}`;   // the ban list: in the results too
   const found = [shown.length || !bans ? `${shown.length} chapter${shown.length === 1 ? "" : "s"}` : "", q && bans ? "the Constructed ban list" : ""].filter(Boolean).join(" and ");
   const mention = `${found[0].toUpperCase()}${found.slice(1)} mention${shown.length + (q && bans ? 1 : 0) === 1 ? "s" : ""}`;
-  const fix = q && !x && !d && !shown.length && !bans ? bookRespell(typed, chapters, banned) : null;   // "defence": defense's chapters
+  const term = q ? bookTerm(r.params.get("q"), chapters) : "";
+  const apart = q && !x && !d && !term && !shown.length && !bans ? bookApart(typed, chapters) : null;   // "cooldown negated": the lines with both words
+  const fix = q && !x && !d && !shown.length && !bans && !apart ? bookRespell(typed, chapters, banned) : null;   // "defence": defense's chapters
+  if (apart) { q = apart.words; hit = bookRe(q); shown = apart.chapters; }
   view.innerHTML = `<div class="rules${q ? " rb-searching" : ""}">
     <nav class="toc" aria-label="Rulebook chapters"><input type="search" id="rules-q" placeholder="Search the rulebook…" value="${esc(r.params.get("q") || "")}" style="width:100%;margin-bottom:8px;padding:7px 10px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface)">
       ${chapters.map(c => `<a href="#/rules/${c.id}" data-scroll="${c.id}" data-toc="${c.id}">${label(c)}</a><div data-subs="${c.id}" hidden>${RB.sectionsOf(c).map(x => `<a class="sub" href="#/rules/${c.id}/${x.anchor.slice(c.id.length + 2)}" data-scroll="${x.anchor}">${esc(x.title)}</a>`).join("")}</div>`).join("")}
@@ -1583,7 +1586,7 @@ function renderRules(r) {
       <div class="toc-tools"><a class="ghost" href="${esc(pdfUrl())}" target="_blank" rel="noopener" title="The rulebook as a PDF (the Tabletop Simulator save's)">PDF</a><a class="ghost" href="#/rules/print" title="The PDF's pages, as the next save update prints them">TTS pages</a><a class="ghost" href="game.txt" target="_blank" rel="noopener" title="Every card and rulebook chapter as one text file">game.txt</a>
         ${appReadOnly() ? "" : `<button type="button" class="ghost" data-action="rb-new" title="${can ? "Write a new chapter" : "Sign in to write a chapter"}">New chapter</button>`}</div></nav>
     <div class="rb rb-book">
-      ${q ? `${bookTerm(r.params.get("q"), chapters)}<p class="muted">${d ? `“${esc(d.word)}” is not printed in the rulebook; its rule [X]T[Y] (${esc(d.says)})${d.found ? ` and “${esc(d.said)}” are` : " is"} in ${found}${d.said && !d.found ? ` (no chapter mentions “${esc(d.said)}”)` : ""}.` : !x ? `${mention} “${esc(r.params.get("q"))}”${a ? ` (${esc(a.meaning)})` : ""}.` : x.printed ? `${mention} “${esc(x.tag)}” (its row ${esc(x.row.toUpperCase())}, with ${esc(x.says)}).` : `“${esc(x.tag)}” is not printed in the rulebook; its row ${esc(x.row.toUpperCase())}, with ${esc(x.says)}, is in ${found}.`}</p>` : `<img class="rb-cover" src="${esc(ctx.imgUrl("cover"))}"${coverSet(ctx)} alt="Impossibility Simulator" width="260" height="462">`}
+      ${q ? `${term}<p class="muted">${apart ? `No rulebook line has “${esc(r.params.get("q"))}” together; ${apart.n} line${apart.n === 1 ? "" : "s"} of ${shown.length} rulebook chapter${shown.length === 1 ? "" : "s"} ${apart.n === 1 ? "has" : "have"} all its words.` : d ? `“${esc(d.word)}” is not printed in the rulebook; its rule [X]T[Y] (${esc(d.says)})${d.found ? ` and “${esc(d.said)}” are` : " is"} in ${found}${d.said && !d.found ? ` (no chapter mentions “${esc(d.said)}”)` : ""}.` : !x ? `${mention} “${esc(r.params.get("q"))}”${a ? ` (${esc(a.meaning)})` : ""}.` : x.printed ? `${mention} “${esc(x.tag)}” (its row ${esc(x.row.toUpperCase())}, with ${esc(x.says)}).` : `“${esc(x.tag)}” is not printed in the rulebook; its row ${esc(x.row.toUpperCase())}, with ${esc(x.says)}, is in ${found}.`}</p>` : `<img class="rb-cover" src="${esc(ctx.imgUrl("cover"))}"${coverSet(ctx)} alt="Impossibility Simulator" width="260" height="462">`}
       ${S.book.sent ? `<p class="muted">Your published rulebook edit shows here until the site rebuilds (about a minute).</p>` : ""}
       ${shown.map(c => `<article class="rb-chapter" id="${c.id}"><div class="rb-tools">${appReadOnly() ? "" : `<button type="button" class="ghost" data-action="rb-edit" data-id="${c.id}" title="${can ? "Edit this chapter" : "Sign in to edit this chapter"}">Edit</button>`}<button type="button" class="ghost" data-action="rb-history" data-path="site/rulebook/${esc(c.file)}" data-title="${esc(c.title)}" title="Every change to this chapter, as a diff">History</button></div>${chapterHtml(c, ctx)}</article>`).join("")
         || (bans ? "" : `<div class="empty">No rulebook chapter mentions that.${fix ? ` Did you mean <a href="#/rules?q=${encodeURIComponent(fix.q)}">${esc(fix.q)}</a> (${fix.n} chapter${fix.n === 1 ? "" : "s"})?` : ""}</div>`)}
@@ -1596,7 +1599,7 @@ function renderRules(r) {
   if (q) {                                               // only the blocks that hold it, highlighted
     for (const ch of $$(".rb-chapter", view)) {
       if (ch.id === "banlist" && banName(q)) continue;      // its name: all of it
-      const els = $$(":scope > :not(.rb-head):not(.rb-tools)", ch), miss = els.filter(el => !bookHit(hit, bookWords(el)));
+      const els = $$(":scope > :not(.rb-head):not(.rb-tools)", ch), miss = els.filter(el => !(apart ? bookLines(el).some(apart.holds) : bookHit(hit, bookWords(el))));
       if (miss.length < els.length) for (const el of miss) el.classList.add("rb-hit-none");   // none holds it (its title): all of it
     }
     highlight($$(".rb-chapter", view), q);
@@ -1752,6 +1755,27 @@ function bookRespell(q, chapters, banned) {
   const n = fixed ? chapters.filter(c => bookHit(hit, c.text)).length : 0;
   return n ? { q: fixed, n } : null;
 }
+// a folded line without its list's own markers: the one it starts with ("- ", "2. ", "1) ", "a. ", "2./3. "), and the numbers
+// counting on from it ("8. health 9. defense"), as the bot's _unnumbered
+function unnumbered(line) {
+  for (let own = /^(?:-|(?:\d+\.\/)*(\d+|[a-z])[.)])\s/.exec(line); own; own = /\d/.test(own[1]) && new RegExp(`(?<=\\s)(${Number(own[1]) + 1})[.)]\\s`).exec(line))
+    line = line.slice(0, own.index) + line.slice(own.index + own[0].length);
+  return line;
+}
+// a search nothing holds: the lines with all its words in any order (small ones aside), each where a word starts, an
+// abbreviation as bookAbbr (sp, never "spent"), one of 1 or 2 letters whole, a number whole and never the list's own; section titles are no lines: { words: for bookRe and highlight, holds: a folded line has
+// them, n: the lines, chapters }, or null for fewer than 2 words or no line (the bot's rulebook_words_apart)
+const SMALL_WORDS = new Set(("a an the of to in on is are be do does can how what when who which many much i my it its you "
+  + "your and or with for if there").split(" "));
+function bookApart(q, chapters) {
+  const words = [...new Set(q.split(" "))].filter(w => !SMALL_WORDS.has(w))
+    .map(w => bookAbbr(w, chapters) || (/^[a-z]{1,2}$/.test(w) ? { re: `(?<![a-z])${w}(?![a-z])` } : { re: `(?<![a-z${/^\d/.test(w) ? "\\d." : ""}])(?:${loose(w, "\\s+", true)})${/\d$/.test(w) ? "(?!\\.?\\d)" : ""}` }));
+  if (words.length < 2) return null;
+  const each = words.map(w => bookRe(w)), holds = line => { const l = unnumbered(line); return each.every(re => bookHit(re, l)); };
+  const lines = chapters.map(c => RB.plainText(c.ast, false).split("\n").filter(l => holds(bookFold(l))).length);
+  const n = lines.reduce((a, b) => a + b, 0);
+  return n ? { words, holds, n, chapters: chapters.filter((_, i) => lines[i]) } : null;
+}
 // an abbreviation the Abbreviations chapter defines ("SP = Star Points.", "(OS) = On summon."), typed alone (folded): its
 // meaning, and a regex for it whole or its meaning's word it starts ("def": defense), no letter beside; none: null (as
 // before), as the bot's book_abbreviation
@@ -1779,21 +1803,23 @@ function bookPage(q, chapters) {
     return t && Number(c.num) === Number(m[1]) && n.startsWith(t) && /^\d*$/.test(n.slice(t.length)); }) || null;
 }
 // a block's words as the chapter list reads them (plainText): badges as typed, icons as [name], card pictures by name,
-// each heading, line or cell apart (plainText's lines: "life steal" "dmg dealt", not "stealdmg")
+// each heading, line or cell apart (plainText's lines: "life steal" "dmg dealt", not "stealdmg"); bookLines: its lines,
+// a table's row one
 const BOOK_BLOCK = /^(?:P|DIV|H[1-6]|LI|UL|OL|TABLE|TR|TD|TH|SECTION|HEADER|ASIDE|FIGURE|FIGCAPTION|BLOCKQUOTE)$/;
-function bookWords(el) {
+const bookWords = el => bookFold(bookText(el)), bookLines = el => bookText(el).split("\n").map(bookFold);
+function bookText(el) {
   let s = "";
   const walk = n => { for (let c = n.firstChild; c; c = c.nextSibling) {
     if (c.nodeType === 3) s += c.nodeValue;
     else if (c.nodeType !== 1) continue;
     else if (c.matches(".badge[data-tip]")) s += badgeWords(c);
     else if (c.tagName === "IMG") s += !c.alt ? "" : c.matches(".tok, .tokv") ? `[${c.alt}]` : c.closest(".rb-card") ? c.alt : "";
-    else if (c.tagName === "BR") s += " ";
-    else if (BOOK_BLOCK.test(c.tagName)) { s += " "; walk(c); s += " "; }
+    else if (c.tagName === "BR") s += "\n";
+    else if (BOOK_BLOCK.test(c.tagName)) { const gap = /^T[DH]$/.test(c.tagName) ? " " : "\n"; s += gap; walk(c); s += gap; }
     else walk(c);
   } };
   walk(el);
-  return bookFold(s);
+  return s;
 }
 // "(OD)" (a timing tag's tip starts with it), "(2 points)" (a cost's: "2 points: ...")
 const badgeWords = b => { const t = b.dataset.tip, m = b.classList.contains("cost") ? /^[^:]+(?=:)/.exec(t) : /^\([^)]*\)/.exec(t);

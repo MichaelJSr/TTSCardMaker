@@ -189,7 +189,7 @@ function parseList(lines, i) {
 
 // ---- plain text (search, the bot, game.txt: site/build/build_site.py rulebook_text is the same) -------------------------
 /** A chapter's words without markup: pictures dropped, card pictures and links as their names, one line per line. */
-export function plainText(src) {
+export function plainText(src, titles = true) {          // titles: false leaves out the section titles
   const ast = typeof src === "string" ? parse(src) : src, out = [];
   const inl = s => String(s || "").replace(/\\([\\*[\]{}()!_`|])/g, "$1").replace(/!\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g, "$1")
     .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, n, l) => l || n).replace(/!\[[^\]]*\]\([^)]*\)(\{[^}]*\})?/g, "")
@@ -198,8 +198,8 @@ export function plainText(src) {
   const walk = list => {
     for (const b of list) {
       if (b.t === "p" || b.t === "h3") out.push(inl(b.text));
-      else if (b.t === "section") { out.push(inl(b.title)); walk(b.children); }
-      else if (b.t === "fence") { if (b.arg) out.push(inl(b.arg)); walk(b.children); }
+      else if (b.t === "section") { if (titles) out.push(inl(b.title)); walk(b.children); }
+      else if (b.t === "fence") { if (b.arg && (titles || b.kind !== "panel")) out.push(inl(b.arg)); walk(b.children); }
       else if (b.t === "say") walk(b.children);
       else if (b.t === "cards") out.push(b.names.map(n => (n.arrow ? "->" : n.label || n.name)).join(" "));
       else if (b.t === "list") b.items.forEach(it => { out.push(`${marker(b, it)} ${inl(it.text)}`); walk(it.children); });
