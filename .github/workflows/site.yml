@@ -238,7 +238,7 @@ jobs:
   # A running build is never cut off: it finishes and its deploys end (the version job's: this job waits for them, as
   # GitHub's static.yml deploys in its build). One run waits, the newest (a newer one replaces it), and reads the data
   # branch when it starts (an early build: after its Data wait). Deploys go one at a time, in order; a push's early build
-  # may deploy twice (Follow-up build).
+  # may deploy twice (Follow-up build: the guards' fixes, a website edit's bake).
   build:
     concurrency:
       group: pages-build
@@ -263,7 +263,7 @@ jobs:
       # push); none (a failed fetch) counts as a data change while Card sync has a run for it. The
       # data job dispatches no early build when it finds this run (Site build start), and its Site build none while this
       # run waits for its data (past Images start, or not started). look: site code (site/assets/, site/build/) with no
-      # file of card-sync.yml's push paths (the look job).
+      # file of card-sync.yml's push paths (the look job). edits: Card Edits.json changed (Follow-up build: its bake).
       - name: Early build
         id: early
         if: github.event_name == 'push' && github.run_attempt == '1'    # a re-run builds
@@ -284,6 +284,7 @@ jobs:
             || { why="git listed no files"; : > "$list"; }
           data='' tts='' site=''
           while IFS= read -r -d '' f; do
+            [ "$f" != "site/Card Edits.json" ] || echo "edits=true" >> "$GITHUB_OUTPUT"
             case $f in   # card-sync.yml's push paths but the three
               *.[pP][sS][dD]|*.[pP][nN][gG]|Types/*|MDW/Linked/*|MDW/Fonts/stoogedings-src/stoogedings.json|site/rulebook/*|TTS/decks.json|\
               "site/Card Edits.json"|"site/Card Authors.txt"|"site/Card Creation Dates.json") data=${data:-$f} ;;
@@ -666,7 +667,7 @@ jobs:
 
       # A push's early build (Follow-up build, below): main's head by git every 0.5 s from here; past this build's commit,
       # its card PNGs the cache lacks made in the background (build_site.py early_images, as Data wait's follow), so the
-      # guards' re-made pictures are in before that build. Follow-up build (or the cache save) stops it.
+      # guards' or the bake's pictures are in before that build. Follow-up build (or the cache save) stops it.
       - name: Landing images
         if: steps.early.outputs.after && steps.build.outcome == 'success'
         run: |
@@ -729,6 +730,10 @@ jobs:
       # landed). Then that main and data, the PSD sizes when a PSD moved, the build (Landing images made the landing's
       # pictures meanwhile) and its upload, deployed by the version job under versions 3 and 4. No fixes, none in time, or
       # a failure: the job ends as before (that Site build dispatches one).
+      # No fixes, and the push changed Card Edits.json (edits): the same for its own Card sync run's bake, "Card sync: N
+      # cards baked" the landing and Bake and save past Commit main the Landed (none on main then: over at once); the data
+      # commit is that run's Bake wait's or its after job's. Given up when a newer run waits in pages-build: it reads main
+      # and the data when it starts, so it shows the bake.
       - name: Follow-up build
         id: build2
         if: steps.early.outputs.after && steps.build.outcome == 'success'
@@ -736,6 +741,8 @@ jobs:
         timeout-minutes: 14
         env:
           GH_TOKEN: ${{ github.token }}
+          EDITS: ${{ steps.early.outputs.edits }}
+          SYNC: ${{ steps.early.outputs.after }}
           CARD_DATA_DIR: carddata/db
           HISTORY_DIR: ${{ steps.setup.outputs.history }}
           PSD_TREE: ${{ runner.temp }}/tree.json
@@ -795,21 +802,38 @@ jobs:
             [ "$decided" != true ] || break
             sleep 2
           done
-          if [ "$fixes" != true ]; then
+          what="The guards' landing" bake=''
+          if [ "$fixes" != true ] && [ "$EDITS" = true ]; then
+            what="The bake" bake=1 landed=''
+            check() {                           # as above, of Card sync's lane: past Commit main
+              timeout 10 gh api "$api/runs/$SYNC/jobs" --jq '.jobs[] | select(.name == "Bake and save")
+                | "true true \(.status == "completed" or any(.steps[]?; .name == "Commit main" and .status == "completed"))"' || echo "true true false"
+            }
+            search() {                          # the newest bake after this push
+              { git log --format='%H %an|%s' "$GITHUB_SHA..$1" || true; } \
+                | awk '!f && /^[0-9a-f]+ AutoCroissant\|Card sync: [0-9]+ cards? baked/ { f = $1 } END { print f }'
+            }
+          elif [ "$fixes" != true ]; then
             stop
-            echo "No guards' fixes with a follow-up Card sync for this push${guards:+ (guards run $guards)}: no second round."
+            echo "No guards' fixes with a follow-up Card sync for this push${guards:+ (guards run $guards)}, no website edit: no second round."
             exit 0
           fi
+          newer() {                             # a push's or a dispatched run waits for this one (not an early build)
+            n=$(timeout 10 gh api "$api/workflows/site.yml/runs?branch=main&per_page=10" --jq "[.workflow_runs[] | select(.id > $GITHUB_RUN_ID
+              and .status != \"completed\" and (.display_title | startswith(\"Card browser (after\") | not))] | length") || n=0
+            [ "${n:-0}" -gt 0 ]
+          }
           was=$(git rev-parse HEAD) seen=$(git -C carddata rev-parse HEAD 2> /dev/null) || seen=
           [ "$landed" != true ] || past
-          landing=$(search HEAD) at=$was got='' i=0
+          landing=$(search HEAD) at=$was got='' i=0 k=0
           if [ -n "$landing" ] && holds HEAD; then
             stop
-            echo "This build had the guards' landing ${landing:0:8} and its data: no second round."
+            echo "$what ${landing:0:8} and its data are in this build: no second round."
             exit 0
           fi
           while [ "$SECONDS" -lt "$end" ]; do
             look && { got=1; break; }
+            if [ -n "$bake" ] && [ $(( k++ % 8 )) = 0 ] && newer; then echo "A newer site run waits: it shows the bake."; break; fi
             if { [ -z "$landing" ] || [ -z "$since" ]; } && [ $(( i++ % 8 )) = 0 ]; then
               read -r _ _ landed <<< "$(check)"
               [ "$landed" != true ] || past
@@ -824,13 +848,13 @@ jobs:
           [ -n "$got" ] || ! look || got=1      # once more after the stop: the follow-up's Site build saw this step running
           if [ -z "$got" ]; then
             landing=${landing:0:8}
-            echo "The guards' landing ${landing:-(none)} has no data commit after $SECONDS s: no second round." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "$what ${landing:-(none)} has no data commit after $SECONDS s: no second round." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git reset -q --hard FETCH_HEAD
           git -C carddata reset -q --hard FETCH_HEAD
           head=$(git rev-parse HEAD)
-          echo "Follow-up: data $(git -C carddata rev-parse --short HEAD) on main ${head:0:8} (the guards' landing ${landing:0:8}) after $SECONDS s." \
+          echo "Follow-up: data $(git -C carddata rev-parse --short HEAD) on main ${head:0:8} ($what ${landing:0:8}) after $SECONDS s." \
             | tee -a "$GITHUB_STEP_SUMMARY"
           if [ -n "$(GIT_NO_LAZY_FETCH=1 git diff --no-renames --name-only "$was" "$head" -- ':(icase)*.psd')" ]; then
             python -S site/build/psd_sizes.py "$head" "$RUNNER_TEMP/tree.json" || echo "::warning::PSD sizes at ${head:0:8} not all read"

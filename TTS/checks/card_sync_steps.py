@@ -72,6 +72,11 @@
 12. The save's data watcher (a sandbox data branch): a data commit moving names makes the save again on it (this run's
    build: named run); the same names keep it; idle, TTS save stops the watcher at once; Re-pin takes the save's names;
    every save and Re-pin pass --baked with the Gate's main.
+13. A website edit's bake in the push's own runs (sandbox origin, faked gh): the data job's second round (Bake wait: the
+   lane's bake and its records there -> one more data commit with them merged, the after job skipped; none baked, 60 s,
+   another push between, another Card sync run: it ends, the after job goes as ever), and site.yml's Follow-up build on it
+   (the bake's data found: built; the lane past Commit main with no bake, or a newer site run waiting: over at once; the
+   guards' fixes first); the site is dispatched only when that step does not take the data.
 Exits 1 when a case gets the wrong answer.
 """
 import atexit
@@ -340,7 +345,7 @@ def plan(flow: dict, job: str, event: str = "workflow_dispatch", inputs: dict = 
     """{step id or name: outcome} of one job's run: a step that runs gets its outcome from outcomes (default success)."""
     inputs = dict(inputs or {})
     outcomes, outputs = outcomes or {}, outputs or {}
-    github = {"event_name": event, "actor": actor, "job": job}
+    github = {"event_name": event, "actor": actor, "job": job, "run_attempt": "1"}
     env: dict = {}
     ctx = {"github": github, "inputs": inputs, "vars": {}, "secrets": {}, "steps": {}, "env": env, "needs": needs or {},
            "functions": {"toJSON": json.dumps}}
@@ -441,6 +446,24 @@ def plans(flow: dict) -> None:
     p = plan(flow, "after", event="push", outputs=go, needs={"main": {"outputs": {"m": "", "records": "true"}}})
     check(p["env"]["AFTER"] == "" and {"records-in", "build"} <= runs(p) and "Site build" not in runs(p),
           "after, verdicts only: the records merged, no site build unless the data commit lands")
+    m, main_out = "m" * 40, lambda **o: {"result": "success", "outputs": {"m": "m" * 40, "baked": "true", "records": "true", **o}}  # noqa: E731
+    got = [bool(evaluate(after["if"], {"needs": {"main": n, "data": {"outputs": {"bake": b}}}, "functions": {"cancelled": lambda: False}}))
+           for b, n in ((m, main_out()), ("", main_out()), (m, main_out(m="n" * 40)), ("", main_out(m="", baked="false")),
+                        ("", main_out(m="", baked="false", records="")))]
+    check(got == [False, True, True, True, False] and after["needs"] == "[data, main]" and "bake-commit" in data["outputs"]["bake"],
+          f"after: not when the data job read this bake itself; another bake's, none, or verdicts alone: as ever ({got})")
+    second = {"bake-build", "bake-posts", "Send the bake's posts", "bake-commit", "Bake site build", "Bake card checks"}
+    done = {**go, "data-commit": {"committed": "true"}}
+    p = plan(flow, "data", event="push", outputs={**done, "bake-wait": {"go": "true", "m": m}, "bake-commit": {"committed": "true"}})
+    q = plan(flow, "data", event="push", outputs={**done, "bake-wait": {"go": "true", "m": m}}, outcomes={"bake-build": "failure"})
+    got = ["bake-wait" in runs(plan(flow, j, event=e, inputs=i, outputs=o)) for j, e, i, o in (
+        ("data", "push", {}, go), ("data", "schedule", {}, done), ("data", "workflow_dispatch", follow, done), ("after", "push", {}, done))]
+    check(second <= runs(p) and runs(q) & second == {"bake-build"} and not second & runs(plan(flow, "data", event="push", outputs=done))
+          and got == [False] * 4 and all(step(data, a)["run"] is step(data, b)["run"] for a, b in (
+              ("bake-build", "build"), ("bake-posts", "posts"), ("Send the bake's posts", "Send the posts"), ("bake-commit", "data-commit"),
+              ("Bake site build", "Site build"), ("Bake card checks", "Card checks"))),
+          f"data, the second round: the first one's scripts, only once Bake wait says go; a failed build commits nothing; "
+          f"a push's data job alone, with a data commit ({got})")
     p = plan(flow, "data", event="push", outputs=go)
     check({"records-in", "Guard events"} <= runs(p), "data: unmerged bake records and the guards' events looked up")
     p = plan(flow, "data", inputs={"dry_run": True}, outputs=go, outcomes={"build": "failure"})
@@ -844,7 +867,7 @@ def timer_cases(flow: dict) -> None:
     got = [bool(evaluate(jobs["after"]["if"], ctx("push", main=n))) for n in (a("success", "true"), a("success", "false"),
                                                                               a("success"), a("skipped"), a("failure", "true"),
                                                                               a("success", "false", "true"))]
-    check(got == [True, False, False, False, True, True] and jobs["after"]["needs"] == "main",
+    check(got == [True, False, False, False, True, True] and jobs["after"]["needs"] == "[data, main]",
           f"after: once M brought the bake's card files (a later failure too) or the bake recorded verdicts, not a save-only M ({got})")
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -2300,10 +2323,189 @@ printf '%s,%s,%s' "$code" "$FAKE_USED" "$tag"
               f"in the background; Landed joins it: its run id by the API; failed or not started, Follow up starts it ({got})")
 
 
+def _bakes(tmp: str) -> tuple:
+    """A push of Card Edits.json, its data commit and (not on main yet: refs/next/main) its lane's bake; a fake gh answering from
+    tmp/api, a sleep that moves the clock 5 s and runs tmp/api/then (the lane's push) at the 3rd nap."""
+    work, bare = origin(tmp)
+    before = git(work, "rev-parse", "HEAD")
+    push = commit(work, {"site/Card Edits.json": '{"One": 1}'}, "Website edits: 1 change", "bob")
+    git(work, "push", "-q", "origin", "main")
+    m = commit(work, {"Cards/One.psd": "baked", "Cards/One.png": "baked", "site/Card Edits.json": "{}"}, "Card sync: 1 card baked, TTS save updated", "AutoCroissant")
+    git(work, "push", "-q", "origin", "HEAD:refs/next/main")
+    db = os.path.join(tmp, "db")
+    os.makedirs(db)
+    git(db, "init", "-q", "-b", "data")
+    git(db, "remote", "add", "origin", bare)
+    commit(db, {"db/manifest.json": json.dumps({"card_commit": push}), "db/bake-records.json": '{"merged": {"5": 50}}'},
+           f"Card data: 1 edited (main {push[:8]})")
+    git(db, "push", "-q", "origin", "data")
+    api, fake = os.path.join(tmp, "api"), os.path.join(tmp, "bin")
+    write(os.path.join(fake, "gh"), "#!/bin/bash\n"
+          f'echo "$*" >> "{tmp}/calls"\n[ "$1" = api ] || exit 0\n'
+          'q=.; prev=; p=; for a in "$@"; do [ "$prev" = --jq ] && q=$a; case $a in repos/*) p=${a#repos/*/*/actions/};; esac; prev=$a; done\n'
+          f'case $p in artifacts/*/zip) cat "{api}/records.zip"; exit;; esac\n'
+          f'jq -r "$q" "{api}/$(sed "s/&.*//; s,[/?],_,g" <<< "$p").json"\n')
+    write(os.path.join(fake, "sleep"), "#!/bin/bash\n"
+          f'echo nap >> "{tmp}/naps"; SECONDS=$((SECONDS + 5))\n[ "$(grep -c . "{tmp}/naps")" != 3 ] || bash "{api}/then"\n')
+    for name in ("gh", "sleep"):
+        os.chmod(os.path.join(fake, name), 0o755)
+    write(os.path.join(api, "then"), ":\n")
+    os.makedirs(os.path.join(tmp, "runner"))
+    return work, bare, before, push, m, api, fake
+
+
+def _answers(api: str, **files) -> None:
+    for name, doc in files.items():
+        write(os.path.join(api, {"others": "workflows_card-sync.yml_runs_per_page=10", "own": "runs_9_jobs", "up": "runs_9_artifacts_name=bake-records",
+                                 "bakes": "artifacts_name=bake-records", "guards": "artifacts_name=guard-records", "site": "workflows_site.yml_runs_event=push",
+                                 "waiting": "workflows_site.yml_runs_branch=main", "check": "workflows_card-guards.yml_runs_event=push"}.get(name, name) + ".json"),
+              json.dumps(doc))
+
+
+def _lane(done: bool, status: str = "in_progress") -> dict:
+    return {"jobs": [{"name": LANE, "status": status, "steps": [{"name": "Commit main", "status": "completed" if done else "in_progress"}]}]}
+
+
+def bake_round_cases(flow: dict) -> None:
+    """The data job's second round on a website edit's push: Bake wait's looks, then Build and Commit data by their scripts;
+    and Site build (its data taken by the push's own site run or not)."""
+    data = flow["jobs"]["data"]
+    others = {"workflow_runs": [{"id": 9, "status": "in_progress", "display_title": "Website edits: 1 change"}]}
+    queued = {"workflow_runs": [*others["workflow_runs"], {"id": 10, "status": "queued", "display_title": "Card sync"}]}
+    for what, lane, listed, arrives, stop, asks in (
+            ("the lane's bake on main 3 looks later, its records merged", False, others, "bake", "", True),
+            ("the lane past Commit main with no bake", True, others, "", "the lane baked none", True),
+            ("no bake in 60 s", False, others, "", "no bake in 60 s", True),
+            ("another push between", False, others, "push", "another push came between", True),
+            ("another Card sync run queued", False, queued, "bake", "another Card sync run is unfinished", True),
+            ("a push without website edits", False, others, "bake", "", False)):
+        with tempfile.TemporaryDirectory() as tmp:
+            work, bare, before, push, m, api, fake = _bakes(tmp)
+            ws, runner = checkout(tmp, bare), os.path.join(tmp, "runner")
+            git(ws, "reset", "-q", "--hard", push)
+            subprocess.run(["git", "clone", "-q", "--depth=1", "--branch", "data", f"file://{bare}", os.path.join(ws, "carddata")], check=True)
+            os.makedirs(os.path.join(ws, "bot"))
+            if arrives == "push":
+                git(work, "reset", "-q", "--hard", push)
+                commit(work, {"Cards/Two.psd": "psd"}, "a card", "bob")
+                m = commit(work, {"Cards/One.psd": "baked"}, "Card sync: 1 card baked", "AutoCroissant")
+                git(work, "push", "-qf", "origin", "HEAD:refs/next/main")
+            if arrives:
+                write(os.path.join(api, "then"), f'git -C "{bare}" update-ref refs/heads/main refs/next/main\n')
+            mine = {"id": 7, "expired": False, "workflow_run": {"id": 9, "head_repository_id": 1, "repository_id": 1}}
+            _answers(api, others=listed, own=_lane(lane), up={"artifacts": [mine]}, bakes={"artifacts": [mine]}, guards={"artifacts": []},
+                     site={"workflow_runs": [{"id": 77, "status": "in_progress"}]})
+            with zipfile.ZipFile(os.path.join(api, "records.zip"), "w") as z:
+                z.writestr("verdicts.json", '{"cards": {"One": {"ok": 1}}}')
+                z.writestr("events.json", "[]")
+            python = os.path.join(runner, "venv/bin/python")
+            write(python, '#!/bin/bash\necho "$@" > "' + tmp + '/args"; while [ $# -gt 0 ]; do case $1 in --db) db=$2;; --head) head=$2;; '
+                  '--message) message=$2;; esac; shift; done\necho "{\\"card_commit\\": \\"$head\\"}" > "$db/manifest.json"; '
+                  'echo "Card data: 1 baked (main ${head:0:8})" > "$message"\n')
+            os.chmod(python, 0o755)
+            env = {"PATH": f"{fake}:{os.environ['PATH']}", "GITHUB_RUN_ID": "9", "GITHUB_SHA": push, "BEFORE": before if asks else push, "BUILT": push,
+                   "LANE": LANE, "RECORDS": "true", "RECORDS_SH": step(data, "bake-wait")["env"]["RECORDS_SH"], **as_functions(fake, "sleep")}
+            code, text, out = run_step(data, "bake-wait", ws, env, tmp)
+            ok = code == 0 and (f"No second round: {stop}." in text) == bool(stop) and os.path.exists(os.path.join(tmp, "calls")) == asks
+            if stop or not asks:
+                ok = ok and "go" not in out and git(ws, "rev-parse", "HEAD") == push
+            else:
+                ok = ok and out == {"go": "true", "m": m, "main": m} and _read(os.path.join(runner, "site-push")) == "77"
+                e = {"GITHUB_WORKSPACE": ws, "RECORDS": "true", "HEAD_SHA": m, "RUN_URL": "u"}
+                code, more, _ = run_step(data, "bake-build", os.path.join(ws, "bot"), e, tmp)
+                code2, more2, out = run_step(data, "bake-commit", os.path.join(ws, "carddata"), {}, tmp)
+                args = _read(os.path.join(tmp, "args"))
+                text += more + more2
+                ok = ok and code == code2 == 0 and out == {"committed": "true"} and f"--own {m}" in args and "--verdicts" in args
+                ok = ok and git(bare, "log", "--format=%s", "data").split("\n") == [f"Card data: 1 baked (main {m[:8]})", f"Card data: 1 edited (main {push[:8]})"]
+                ok = ok and json.loads(git(bare, "show", "data:db/bake-records.json")) == {"merged": {"7": 9}}
+            check(ok, f"Bake wait: {what}" + (" -> one more data commit" if out.get("committed") else " -> the after job's") + ("" if ok else f"\n{text}\n{out}"))
+    with tempfile.TemporaryDirectory() as tmp:
+        work, bare, before, push, m, api, fake = _bakes(tmp)
+        ago = lambda s: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - s))  # noqa: E731
+        site = lambda status, *steps_: {"jobs": [{"name": "build", "status": status, "steps": [  # noqa: E731
+            {"name": n, "status": "completed" if c else "in_progress", "conclusion": c, "started_at": ago(s)} for n, c, s in steps_]}]}
+        waits = ("Follow-up build", None)
+        write(os.path.join(tmp, "runner/site-start"), str(int(time.time())))
+        for what, answer, want in (("its Follow-up build waits", site("in_progress", (*waits, 5)), 0),
+                                   ("its Follow-up build waits, 85 s after the bake", site("in_progress", (*waits, 120)), 1),
+                                   ("its second round went", site("in_progress", ("Follow-up build", "success", 60), ("Follow-up upload", None, 1)), 0),
+                                   ("its Follow-up build gave up", site("in_progress", ("Follow-up build", "success", 9), ("Follow-up upload", "skipped", 9)), 1),
+                                   ("ended", site("completed"), 1)):
+            _answers(api, runs_77_jobs=answer)
+            write(os.path.join(tmp, "runner/site-push"), "77")
+            os.remove(os.path.join(tmp, "calls")) if os.path.exists(os.path.join(tmp, "calls")) else None
+            bake = m if "85 s" not in what else git(work, "commit-tree", f"{m}^{{tree}}", "-p", push, "-m", "b", env={"GIT_COMMITTER_DATE": ago(85)})
+            code, text, _ = run_step(data, "Bake site build", work, {"PATH": f"{fake}:{os.environ['PATH']}", "GITHUB_RUN_ID": "9", "BAKE": bake}, tmp)
+            asked = _read(os.path.join(tmp, "calls"))
+            ok = code == 0 and asked.count("workflow run site.yml") == want
+            check(ok, f"Site build, a bake's data, the push's site run: {what} -> {'dispatched' if want else 'it builds this data'}" + ("" if ok else f"\n{text}\n{asked}"))
+        got = []
+        for job, after_, steps_ in (("after", m, [(*waits, 5)]), ("after", m, [("Images start", "success", 9)]), ("after", "", [(*waits, 5)])):
+            _answers(api, runs_77_jobs=site("in_progress", *steps_), site={"workflow_runs": [{"id": 77, "status": "in_progress"}]})
+            for f in ("runner/site-push", "runner/site-start", "runner/card-checks-start", "calls"):
+                os.remove(os.path.join(tmp, f)) if os.path.exists(os.path.join(tmp, f)) else None
+            run_step(data, "Site build start", work, {"PATH": f"{fake}:{os.environ['PATH']}", "GITHUB_RUN_ID": "9", "GITHUB_SHA": push, "GITHUB_EVENT_NAME": "push",
+                                                      "GITHUB_JOB": job, "AFTER": after_, "GUARDS": ""}, tmp)
+            _written(os.path.join(tmp, "runner/site-start")) and _written(os.path.join(tmp, "runner/card-checks-start"))
+            got.append((_read(os.path.join(tmp, "runner/site-push")), _read(os.path.join(tmp, "calls")).count("workflow run site.yml")))
+        check(got == [("77", 0), ("", 1), ("", 1)], f"Site build start, a push's after job: no early site build while the push's Follow-up build waits for its bake ({got})")
+
+
+def site_round_cases(flow: dict) -> None:
+    """site.yml's Follow-up build on a sandbox origin: the bake's data (the guards' landing's first), or over at once."""
+    build = load(os.path.join(REPO, ".github/workflows/site.yml"))["jobs"]["build"]
+    st = lambda name, conclusion="success": {"name": name, "status": "completed", "conclusion": conclusion}  # noqa: E731
+    fixed = {"jobs": [{"name": "check", "status": "in_progress", "steps": [st("Fixes to land"), st("Start Card sync"), st("Decided")]}]}
+    clean = {"jobs": [{"name": "check", "status": "completed", "steps": [st("Fixes to land", "skipped"), st("Decided"), st("Landed")]}]}
+    ahead = {"id": 80, "status": "queued", "display_title": "another push"}
+    early = {"id": 79, "status": "queued", "display_title": "Card browser (after 9 data)"}
+    for what, edits, guards, lane, arrives, waiting, want in (
+            ("the bake and its data 3 looks later (guards with nothing to land, an early build queued)", "true", clean, False, "bake", [early], "built"),
+            ("the lane past Commit main with no bake", "true", None, True, "", [early], "The bake (none) has no data"),
+            ("a newer site run waits", "true", None, False, "bake", [ahead], "A newer site run waits"),
+            ("no website edit, no guards' fixes", "", clean, False, "bake", [], "no website edit: no second round"),
+            ("guards' fixes with website edits: the landing's data, not the bake's", "true", fixed, True, "landing", [ahead], "built")):
+        with tempfile.TemporaryDirectory() as tmp:
+            work, bare, before, push, m, api, fake = _bakes(tmp)
+            ws, db = checkout(tmp, bare), os.path.join(tmp, "db")
+            git(ws, "reset", "-q", "--hard", push)
+            subprocess.run(["git", "clone", "-q", "--depth=1", "--branch", "data", f"file://{bare}", os.path.join(ws, "carddata")], check=True)
+            if arrives == "landing":
+                git(work, "reset", "-q", "--hard", push)
+                m = commit(work, {"Cards/One.png": "small"}, f"Card guards: 1 PNG recompressed\n\nGuarded-push: {push}", "AutoCroissant")
+                git(work, "push", "-qf", "origin", "HEAD:refs/next/main")
+            commit(db, {"db/manifest.json": json.dumps({"card_commit": m})}, f"Card data: 1 baked (main {m[:8]})")
+            commit(db, {"db/card_checks.json": "{}"}, "Card checks")            # on top of it
+            git(db, "push", "-q", "origin", "HEAD:refs/next/data")
+            if arrives:
+                write(os.path.join(api, "then"), f'git -C "{bare}" update-ref refs/heads/main refs/next/main; git -C "{bare}" update-ref refs/heads/data refs/next/data\n')
+            _answers(api, own=_lane(lane), waiting={"workflow_runs": [{"id": 78, "status": "in_progress", "display_title": "x"}, *waiting]},
+                     check={"workflow_runs": [{"id": 51}] if guards else []}, runs_51_jobs=guards or {})
+            write(os.path.join(fake, "python"), '#!/bin/bash\necho "$*" >> "' + tmp + '/built"; mkdir -p site/dist; echo new > site/dist/build.txt\n')
+            for name in ("curl", "tar"):
+                write(os.path.join(fake, name), "#!/bin/bash\n")
+            for name in ("python", "curl", "tar"):
+                os.chmod(os.path.join(fake, name), 0o755)
+            env = {"PATH": f"{fake}:{os.environ['PATH']}", "GITHUB_RUN_ID": "78", "GITHUB_SHA": push, "EDITS": edits, "SYNC": "9",
+                   "SITE_URL": "u", **as_functions(fake, "sleep")}
+            code, text, out = run_step(build, "build2", ws, env, tmp)
+            built, naps = _read(os.path.join(tmp, "built")), _read(os.path.join(tmp, "naps")).count("nap")
+            ok = code == 0 and (out.get("deploy") == "true") == ("site/build/build_site.py" in built) == (want == "built")
+            ok = ok and (naps == 3 and git(ws, "rev-parse", "HEAD") == m and git(os.path.join(ws, "carddata"), "log", "-1", "--format=%s") == "Card checks"
+                         if want == "built" else want in text and naps == 0)
+            check(ok, f"site.yml's Follow-up build: {what} -> {'a second round' if out.get('deploy') else 'none, at once'}" + ("" if ok else f"\n{text}\n{naps} {built}"))
+    env = step(build, "build2")["env"]
+    check(env["EDITS"] == "${{ steps.early.outputs.edits }}" and env["SYNC"] == "${{ steps.early.outputs.after }}"
+          and '[ "$f" != "site/Card Edits.json" ] || echo "edits=true"' in step(build, "early")["run"]
+          and flow["jobs"]["main"]["name"] in step(build, "build2")["run"],
+          "site.yml: Follow-up build reads Early build's edits and Card sync run, and that run's main lane by its name")
+
+
 GROUPS = {"plans": plans, "timer": timer_cases, "gate": gate_cases, "history": history_cases, "build": build_cases,
           "tell": tell_cases, "fonts": fonts_cases, "bake": bake_cases, "main": main_cases, "save": save_cases,
           "records": records_cases, "guard": guard_cases, "chain": chain_cases, "lane": lane_cases, "pdf": pdf_start_cases,
-          "names": names_cases}
+          "names": names_cases, "bake round": bake_round_cases, "site round": site_round_cases}
 
 
 def main():

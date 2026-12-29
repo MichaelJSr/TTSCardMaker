@@ -8,7 +8,8 @@
 #   links re-pinned (a second commit). A card push's goes at once (owner, 2026-11-03: no 30-minute window any more): it
 #   syncs main's head, one lane at a time (card-main; a newer pending one replaces an older one), starting with its data
 #   job (no timer job); a push made while another lane holds card-main queues behind it. After M the after job re-reads
-#   the baked cards into `data` (no wait).
+#   the baked cards into `data` (no wait); a website edit's push: its data job does in a second round (Bake wait), when M
+#   is on main within 60 s of its own work.
 #   A linked file (Types/, MDW/Linked/) changed since its users' pictures were drawn: the Linked redraw redraws those
 #   layers and their PNGs as commit R on M, in M's push (silent; capped, Leftover work chains the rest). So do icon
 #   glyphs a stoogedings font commit changed, in the text layers that show them (the same R, one rewrite a card).
@@ -143,6 +144,7 @@ jobs:
       saved: ${{ steps.venv.outputs.wheels == 'built' || steps.history-save.outcome == 'success' }}
       committed: ${{ steps.data-commit.outputs.committed }}
       names: ${{ steps.tts-names.outputs.names }}
+      bake: ${{ steps.bake-commit.outputs.committed == 'true' && steps.bake-wait.outputs.m || '' }}   # M, read by this job
     defaults:
       run:
         shell: bash
@@ -191,7 +193,8 @@ jobs:
       # own site run (site.yml's push paths hold the data inputs) is unfinished and under 20 s old: its Early build waits
       # for this job (site-push: its id). Not listed yet, ended or older (this job queued): dispatched. A follow-up's data
       # job none while its push's site run is unfinished and an early build (Images start ran): that run's Follow-up build
-      # waits for this job's data commit once it has deployed the push's.
+      # waits for this job's data commit once it has deployed the push's. A push's after job (M or R on main) none while
+      # that step runs.
       - name: Site build start
         if: env.DRY_RUN != 'true' && (github.event_name == 'push' || inputs.guards || github.job == 'after' || inputs.cards && !inputs.full && !inputs.restore)
         env:
@@ -201,19 +204,18 @@ jobs:
           at=$(date +%s)
           api=repos/$GITHUB_REPOSITORY/actions
           own() {
-            if [ "$GITHUB_EVENT_NAME:$GITHUB_JOB" = push:data ]; then
-              run=$(timeout 10 gh api "$api/workflows/site.yml/runs?event=push&head_sha=$GITHUB_SHA" \
-                --jq '[.workflow_runs[] | select(.status != "completed" and now - (.created_at | fromdate) < 20)][0].id // empty') || return 1
-            elif [ -n "$GUARDS" ] && [ "$GITHUB_JOB" = data ]; then
-              sha=$(timeout 10 gh api "$api/runs/$GUARDS" --jq 'select(.event == "push") | .head_sha') && [ -n "$sha" ] \
-                && run=$(timeout 10 gh api "$api/workflows/site.yml/runs?event=push&head_sha=$sha" \
-                  --jq '[.workflow_runs[] | select(.status != "completed")][0].id // empty') && [ -n "$run" ] \
-                && [ "$(timeout 10 gh api "$api/runs/$run/jobs" --jq '[.jobs[] | select(.name == "build" and .status == "in_progress"
-                  and any(.steps[]?; .name == "Images start" and .conclusion == "success"))] | length')" = 1 ] || return 1
-            else
-              return 1
-            fi
-            [ -n "$run" ] && echo "$run" > "$RUNNER_TEMP/site-push"
+            past='.name == "Images start" and .conclusion == "success"'
+            case $GITHUB_EVENT_NAME:$GITHUB_JOB:${AFTER:+m}:$GUARDS in
+              push:data:*) past='' sha=$GITHUB_SHA new=' and now - (.created_at | fromdate) < 20' ;;
+              push:after:m:*) sha=$GITHUB_SHA past='.name == "Follow-up build" and .status == "in_progress"' ;;
+              *:data::?*) sha=$(timeout 10 gh api "$api/runs/$GUARDS" --jq 'select(.event == "push") | .head_sha') && [ -n "$sha" ] || return 1 ;;
+              *) return 1 ;;
+            esac
+            run=$(timeout 10 gh api "$api/workflows/site.yml/runs?event=push&head_sha=$sha" \
+              --jq "[.workflow_runs[] | select(.status != \"completed\"${new:-})][0].id // empty") && [ -n "$run" ] || return 1
+            [ -z "$past" ] || [ "$(timeout 10 gh api "$api/runs/$run/jobs" --jq "[.jobs[] | select(.name == \"build\" and .status == \"in_progress\"
+              and any(.steps[]?; $past))] | length")" = 1 ] || return 1
+            echo "$run" > "$RUNNER_TEMP/site-push"
           }
           for w in site card-checks; do
             ( { { [ "$w" = site ] && own; } || gh workflow run "$w.yml" --ref main -R "$GITHUB_REPOSITORY" -f "after=$GITHUB_RUN_ID" -f "job=$GITHUB_JOB"; } \
@@ -903,7 +905,7 @@ jobs:
           CARDS: ${{ inputs.cards }}
           ALLOW_ARCHIVE: ${{ inputs.allow_archive }}
           RESTORE: ${{ inputs.restore }}
-        run: |
+        run: &build-sh |
           if [ -n "$RECORDS" ]; then FULL=false; CARDS=; RESTORE=; ALLOW_ARCHIVE=false; fi
           db=$GITHUB_WORKSPACE/carddata/db
           mkdir -p "$db"
@@ -953,7 +955,7 @@ jobs:
         if: ${{ !cancelled() && env.GO == 'true' && steps.venv.outcome == 'success' }}
         timeout-minutes: 3
         working-directory: bot
-        run: |
+        run: &posts-sh |
           ids=()
           if curl -fsS --retry 3 -o "$RUNNER_TEMP/cards.json" "$SITE_URL/data/cards.json"; then
             ids=(--ids "$RUNNER_TEMP/cards.json")
@@ -971,7 +973,7 @@ jobs:
         working-directory: bot
         env:
           WEBHOOK: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
-        run: |
+        run: &send-sh |
           if [ -z "$WEBHOOK" ]; then echo "::warning::DISCORD_CHANGELOG_WEBHOOK is not set; nothing posted"; exit 0; fi
           posts=$RUNNER_TEMP/discord.json
           n=$(jq '.messages | length' "$posts")
@@ -995,7 +997,7 @@ jobs:
         if: ${{ !cancelled() && env.DRY_RUN != 'true' && steps.build.outcome == 'success' }}
         timeout-minutes: 3
         working-directory: carddata
-        run: |
+        run: &commit-sh |
           git add -A db
           if git diff --cached --quiet; then echo "db/ unchanged: no data commit."; exit 0; fi
           if [ ! -s "$RUNNER_TEMP/message.txt" ]; then echo "Card data: posted cursor moved" > "$RUNNER_TEMP/message.txt"; fi
@@ -1022,7 +1024,7 @@ jobs:
       - name: Collect the artifact
         if: always() && env.GO == 'true'
         timeout-minutes: 2
-        run: |
+        run: &collect-sh |
           out=$RUNNER_TEMP/card-data
           mkdir -p "$out"
           if [ -d carddata/db ]; then cp -R carddata/db "$out/db"; fi
@@ -1047,8 +1049,9 @@ jobs:
       # follow-up's push run (site-push): while its Follow-up build runs with 10 s or more of its window left (site.yml's:
       # till 90 s after the guards' Landed, 360 s from its start at most; 90 s at least; it ends only at a data commit
       # holding the guards' landing: this one's, the first) or Follow-up upload ran; later in that step or not yet in it,
-      # looked at every 2 s (90 s at most). Missing, replaced while pending in pages-build, built on its own, or ended:
-      # dispatched here.
+      # looked at every 2 s (90 s at most). A bake's data (BAKE; the after job's and Bake wait's round) the same, the
+      # window from the bake's commit. Missing, replaced while pending in pages-build, built on its own, or ended:
+      # dispatched here, 3 tries (a brief API error; a lasting one fails the job).
       - name: Site build
         if: ${{ !cancelled() && env.DRY_RUN != 'true' && (steps.data-commit.outputs.committed == 'true' || env.AFTER != '') }}
         timeout-minutes: 4
@@ -1056,12 +1059,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EARLY: Card browser (after ${{ github.run_id }} ${{ github.job }})   # site.yml's run-name
           GUARDS: ${{ inputs.guards }}
-        run: |   # 3 tries (a brief API error); a lasting one fails the job
-          if at=$(cat "$RUNNER_TEMP/site-start" 2> /dev/null) && [ $(( $(date +%s) - at )) -lt 1140 ] && [ -n "$GUARDS" ] \
+          BAKE: ${{ env.AFTER }}
+        run: &site-sh |
+          if at=$(cat "$RUNNER_TEMP/site-start" 2> /dev/null) && [ $(( $(date +%s) - at )) -lt 1140 ] && [ -n "$GUARDS$BAKE" ] \
               && run=$(cat "$RUNNER_TEMP/site-push" 2> /dev/null); then
-            landed=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GUARDS/jobs" --jq '([.jobs[] | select(.name == "check")][0] // {}) as $c
-              | [$c.steps[]? | select(.name == "Landed" and .status == "completed") | .completed_at][0] // $c.completed_at
-              | fromdate? // 0') || landed=0    # unread: 90 s from the step's start
+            if [ -z "$GUARDS" ]; then landed=$(git log -1 --format=%ct "$BAKE") || landed=0
+            else
+              landed=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GUARDS/jobs" --jq '([.jobs[] | select(.name == "check")][0] // {}) as $c
+                | [$c.steps[]? | select(.name == "Landed" and .status == "completed") | .completed_at][0] // $c.completed_at
+                | fromdate? // 0') || landed=0    # unread: 90 s from the step's start
+            fi
             for _ in $(seq 45); do
               round=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs" --jq '([.jobs[] | select(.name == "build")][0] // {}) as $b
                 | ([$b.steps[]? | {(.name): .}] | add // {}) as $s
@@ -1109,7 +1116,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EARLY: Card checks (after ${{ github.run_id }} ${{ github.job }})   # card-checks.yml's run-name
-        run: |
+        run: &checks-sh |
           if at=$(cat "$RUNNER_TEMP/card-checks-start" 2> /dev/null) && [ $(( $(date +%s) - at )) -lt 1140 ]; then
             status=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/card-checks.yml/runs?event=workflow_dispatch&per_page=50" \
               --jq "[.workflow_runs[] | select(.display_title == \"$EARLY\")][0].status // \"\"") || status=""
@@ -1140,6 +1147,143 @@ jobs:
           echo "names=$([ -n "$moved" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
           echo "TTS names this data commit moves: $(grep -c . <<< "$moved" || true)"
           [ -z "$moved" ] || head -5 <<< "$moved"
+
+      # A push that changed Card Edits.json: the lane's M read here too, in a second round (an after job's start and setup:
+      # 21-30 s). Bake wait: main by git every 0.5 s, 60 s at most, for the lane's "N cards baked" on what this job built,
+      # then this run's bake-records artifact (~1 s later). No round when the lane is past Commit main with none (nothing
+      # to bake, main moved, held for the guards), another push came between, or another Card sync run is unfinished (its
+      # data job may wait for card-data; looked at with the lane every 4th look). Then main's head and the data's, the
+      # records, and the steps above by their scripts (step ids are one a job). Whatever fails up to the data commit: the
+      # after job reads M as ever (output bake).
+      - name: Bake wait
+        id: bake-wait
+        if: github.event_name == 'push' && github.job == 'data' && github.run_attempt == '1' && steps.data-commit.outputs.committed == 'true'
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          BUILT: ${{ steps.gate.outputs.main }}
+          LANE: Bake and save       # the main job's name
+          RECORDS: "true"
+          RECORDS_SH: *records-sh
+        run: |
+          edits=$(GIT_NO_LAZY_FETCH=1 git diff --no-renames --name-only "$BEFORE" "$GITHUB_SHA" -- "site/Card Edits.json") || edits=''
+          if [ -z "$edits" ]; then echo "No website edit in this push."; exit 0; fi
+          api=repos/$GITHUB_REPOSITORY/actions t=$RUNNER_TEMP
+          look() {                              # 0: the lane's bake on what this job built, main fetched
+            new=$(timeout 5 git ls-remote origin refs/heads/main) || return 1
+            new=${new%%[[:space:]]*}
+            [ -n "$new" ] && [ "$new" != "$seen" ] || return 1
+            timeout 30 git fetch -q --no-tags --filter=blob:none origin main || return 1
+            seen=$(git rev-parse FETCH_HEAD)
+            new=$(git log --format='%H %an|%s' "$BUILT..$seen")
+            if grep -qv '^[0-9a-f]* AutoCroissant|Card sync: ' <<< "$new"; then why="another push came between"; return 1; fi
+            m=$(awk '!f && /^[0-9a-f]+ AutoCroissant\|Card sync: [0-9]+ cards? baked/ { f = $1 } END { print f }' <<< "$new")
+            [ -n "$m" ]
+          }
+          i=0 m='' seen=$BUILT why='' lane='' end=$((SECONDS + 60))
+          while :; do
+            if [ $(( i++ % 4 )) = 0 ]; then
+              n=$(timeout 10 gh api "$api/workflows/card-sync.yml/runs?per_page=10" --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID
+                and .status != \"completed\" and .display_title != \"Card sync (dry run)\")] | length") || n=0
+              [ "${n:-0}" = 0 ] || why="another Card sync run is unfinished"
+              lane=$(timeout 10 gh api "$api/runs/$GITHUB_RUN_ID/jobs" --jq ".jobs[] | select(.name == \"$LANE\") | if .status == \"completed\" then \"ended\"
+                elif any(.steps[]?; .name == \"Commit main\" and .status == \"completed\") then \"past\" else \"\" end") || lane=''
+            fi
+            if [ -n "$m" ] || look; then
+              n=$(timeout 10 gh api "$api/runs/$GITHUB_RUN_ID/artifacts?name=bake-records" --jq '.artifacts | length') || n=0
+              [ -n "$why" ] || [ "${n:-0}" = 0 ] || break
+              [ "$lane" != ended ] || why=${why:-"the bake kept no records"}
+            elif [ -n "$lane" ]; then why=${why:-"the lane baked none"}; fi
+            [ "$SECONDS" -lt "$end" ] || why=${why:-"no bake in 60 s"}
+            if [ -n "$why" ]; then echo "No second round: $why."; exit 0; fi
+            sleep 0.5
+          done
+          git reset -q --hard "$seen"
+          git -C carddata fetch -q --depth 1 origin data
+          git -C carddata reset -q --hard FETCH_HEAD
+          rm -rf "$t/guard-events.json" "$t/message.txt" "$t/discord.json" "$t/card-data"      # the first round's
+          for try in 1 2 3; do                  # the repo's list may lag the run's
+            RECORDS_BG=1 timeout 60 bash --noprofile --norc -eo pipefail -c "$RECORDS_SH"
+            if jq -e --argjson run "$GITHUB_RUN_ID" 'any(.[]; . == $run)' "$t/records-in/ids.json" > /dev/null; then break; fi
+            if [ "$try" = 3 ]; then echo "::warning::this run's bake records were not read: the after job merges them"; exit 1; fi
+            sleep 1
+          done
+          run=$(timeout 10 gh api "$api/workflows/site.yml/runs?event=push&head_sha=$GITHUB_SHA" \
+            --jq '[.workflow_runs[] | select(.status != "completed")][0].id // empty') || run=''
+          if [ -n "$run" ]; then echo "$run" > "$t/site-push"; else rm -f "$t/site-push"; fi     # Site build start may have missed it
+          { echo "go=true"; echo "m=$m"; echo "main=$seen"; } >> "$GITHUB_OUTPUT"
+          { echo "## Card data with the bake"; echo; echo "Main \`${seen:0:8}\`, the lane's bake \`${m:0:8}\`."; echo; } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Bake build
+        id: bake-build
+        if: ${{ !cancelled() && steps.bake-wait.outputs.go == 'true' }}
+        continue-on-error: true
+        timeout-minutes: 10
+        working-directory: bot
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GIT_NO_LAZY_FETCH: "1"
+          PSD_TOOLS_FONT_DIRS: ${{ github.workspace }}/MDW/Fonts
+          HEAD_SHA: ${{ steps.bake-wait.outputs.main }}
+          RECORDS: "true"
+        run: *build-sh
+
+      - name: Bake posts
+        id: bake-posts
+        if: ${{ !cancelled() && steps.bake-build.outcome == 'success' }}
+        timeout-minutes: 3
+        working-directory: bot
+        run: *posts-sh
+
+      - name: Send the bake's posts
+        if: ${{ !cancelled() && steps.bake-posts.outcome == 'success' }}
+        timeout-minutes: 3
+        working-directory: bot
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
+        run: *send-sh
+
+      - name: Commit the bake's data
+        id: bake-commit
+        if: ${{ !cancelled() && steps.bake-build.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 3
+        working-directory: carddata
+        run: *commit-sh
+
+      # No EARLY here and below: the runs started with this job were for its first round
+      - name: Bake site build
+        if: ${{ !cancelled() && steps.bake-commit.outputs.committed == 'true' }}
+        timeout-minutes: 4
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BAKE: ${{ steps.bake-wait.outputs.m }}
+        run: *site-sh
+
+      - name: Bake card checks
+        if: ${{ !cancelled() && steps.bake-commit.outputs.committed == 'true' }}
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: *checks-sh
+
+      - name: Collect the bake's artifact
+        if: ${{ !cancelled() && steps.bake-commit.outputs.committed == 'true' }}
+        timeout-minutes: 2
+        run: *collect-sh
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.bake-commit.outputs.committed == 'true' }}
+        timeout-minutes: 5
+        with:
+          name: card-data-after
+          path: ${{ runner.temp }}/card-data
+          if-no-files-found: ignore
+          retention-days: 14
+          overwrite: true
 
       # Once a UTC day (History start found no main-history-<date> entry): its fetch saved as the copy History wait races
       # a late fetch with (.github/actions/history; the caches job keeps 2). After the data's commit; no API call here.
@@ -2386,11 +2530,11 @@ jobs:
   # After M (it brought the bake's card files), R (the redrawn cards) or a bake that only recorded verdicts: the data lane
   # again, on main's head then, no wait, without the dispatch's inputs (full, cards, restore, allow_archive: the data
   # job's), with the bake's records merged in its data commit. Its site build shows the baked PNGs. Replaced while pending (card-data), or lost,
-  # the next data job merges the records.
+  # the next data job merges the records. After the data job, and not when that one read M itself (Bake wait).
   after:
     name: Card data after the bake
-    needs: main
-    if: ${{ !cancelled() && (needs.main.outputs.baked == 'true' || needs.main.outputs.redrawn == 'true' || needs.main.outputs.records == 'true') }}
+    needs: [data, main]
+    if: ${{ !cancelled() && (needs.main.outputs.baked == 'true' || needs.main.outputs.redrawn == 'true' || needs.main.outputs.records == 'true') && (!needs.main.outputs.m || needs.data.outputs.bake != needs.main.outputs.m) }}
     concurrency:
       group: ${{ inputs.dry_run && format('card-data-dry-{0}', github.run_id) || 'card-data' }}
       cancel-in-progress: false

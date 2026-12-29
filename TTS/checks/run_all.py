@@ -21,8 +21,8 @@ CHECKS = [   # file and its extra arguments
     ("links_pins.py",), ("links_http.py",),
     ("updater_idempotent.py",),
 ]
-# card_sync_steps.py in 3 parts of about 25-30 s: these two and the rest of its GROUPS
-CSS_PARTS = (("main", "save", "bake", "names"), ("plans", "timer", "gate", "history", "build", "tell"))
+# card_sync_steps.py in 4 parts of about 20-35 s: these three and the rest of its GROUPS
+CSS_PARTS = (("main", "save", "bake", "names"), ("plans", "timer", "gate", "history", "build", "tell"), ("bake round", "site round"))
 CHECKS += [("card_sync_steps.py", *p) for p in (*CSS_PARTS, tuple(g for g in GROUPS if g not in sum(CSS_PARTS, ())))]
 OUT = "/tmp/tts-checks/out"
 TIMEOUT = 600                                               # seconds per check: one that hangs fails, the rest still run
