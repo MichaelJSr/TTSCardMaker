@@ -26,6 +26,7 @@ Each team starts with:
 ★ ★
 :::
 :::
+Creatures that only enter through another card can't be in the starting hand. (Ex: [[Shadow Queen]])
 
 ![A starting hand on the table: the items and the creatures](setup-hand.webp)
 :::

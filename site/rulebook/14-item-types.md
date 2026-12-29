@@ -33,6 +33,7 @@ These item types do not get discarded immediately after being played. A destroye
 ## [equip] EQUIP
 - You may equip these items onto your own creatures. They grant a passive effect to the creature they are on, which is lost when unequipped.
 - Creatures do not inherit the abilities of equip items, they are only affected by them. A creature's innate abilities and its equip's abilities are separate: a creature with [[Sword of Aeons]] equipped does not have innate lifesteal, the equip grants lifesteal to whatever it is equipped to.
+- A creature can have any number of equips, copies of the same one included, unless the card says otherwise.
 - May be unequipped and returned to your hand during your turn.
 - If an equip has a negative effect, it cannot be unequipped until the start of the global turn after it was equipped.
 - A negative effect is one that lowers a stat, deals damage to the creature, inflicts a debuff or takes something from its team.

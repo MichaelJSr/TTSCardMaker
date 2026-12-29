@@ -1,7 +1,7 @@
 # The Global Turn
 
 ::: panel {.light}
-Each slot on the playing field takes its turn one at a time. When every slot has taken its turn once, that is called a GLOBAL TURN. When the global turn resets, each team is set to 7 SP, before any (BOGT) abilities.
+Each slot on the playing field takes its turn one at a time. When every slot has taken its turn once, that is called a GLOBAL TURN. When the global turn resets, each team is set to 7 SP, before any (BOGT) abilities. Unspent SP are lost.
 At the end of each GLOBAL TURN, each team gains 1 BRICK.
 :::
 
@@ -10,6 +10,7 @@ Turns are taken in *pair turns*: a slot from one team, then a slot from the oppo
 - The fastest creature goes first, then the opposing team's fastest creature.
 - Then the next fastest creature, then the opposing team's next fastest creature.
 - Then the fastest remaining creature, then the opposing team's fastest remaining creature.
+- A slot without creatures is skipped, so the other team's remaining slots go one after another. It still counts for pair turns.
 
 Only the PRIMARY FIELD counts. A slot's speed is its fastest creature's. That creature's HEALTH LOST and STAR LEVEL count for ties too.
 
@@ -84,7 +85,7 @@ A “turn” on a card is a turn of the creature or slot the effect is on, count
 
 ## TURN MANIPULATION
 Turn order may be manipulated through speed changes by (AAT) abilities and facedown items when deciding which *slot* goes next.
-When a slot's turn is about to start, the creature may swap out for 2 points. This cannot change turn order. “Swap out” and “switch out” are the same, and a creature that can't swap out can't be forced to. A creature in the hand keeps its lost HP, stat changes, status effects, charge and equips.
+When a slot's turn is about to start, the creature may swap out for 2 points. The new creature takes that turn. This cannot change turn order. “Swap out” and “switch out” are the same, and a creature that can't swap out can't be forced to. A creature in the hand keeps its lost HP, stat changes, status effects, charge and equips.
 If a change of turn order occurs while a creature is in the middle of its turn, that creature gets to finish its turn regardless.
 
 ## NO STALLING

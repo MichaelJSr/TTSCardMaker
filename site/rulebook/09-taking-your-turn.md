@@ -2,7 +2,7 @@
 
 It's time to put your creatures to use!
 Every creature gets one ACTION when their turn starts: its innate action. A creature summoned during its slot's turn gets one too (exceptions: [MINIONS](#/rules/minions), [DEATH](#/rules/death)). The action can be used to ATTACK, MINE, to put the creature into DEFENSE MODE, or to use an (Action) ability.
-Actions can only be used (OYT).
+Actions can only be used (OYT). An action not used on that turn is lost, unless a card stores it. (Ex: [[The Bank]])
 
 ## ATTACK
 ![A fox dashing with its sword](fox-dash.webp){.right width=15}
@@ -14,7 +14,7 @@ A creature can choose to MINE, generating BRICKS equal to its STAR LEVEL for the
 
 ## DEFENSE MODE
 ![A fox behind its shield](fox-shield.webp){.left width=13}
-A creature can use its action to go into DEFENSE MODE, doubling its defense while it is in this state. It goes out of defense mode at the beginning of its next turn. This state is signified by turning the creature 90 degrees.
+A creature can use its action to go into DEFENSE MODE, doubling its defense (DEF from equips, buffs and abilities included) while it is in this state. It goes out of defense mode at the beginning of its next turn. This state is signified by turning the creature 90 degrees.
 
 ---
 
