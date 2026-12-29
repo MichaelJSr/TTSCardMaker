@@ -1,8 +1,8 @@
 {
  "about": "The rulebook's TTS PDF, printed from the website's #/rules/print by AutoCroissant commands/rulebook_pages.py (Card sync); the chapters are site/rulebook. sha: each page's pixels (the PDF is printed again when one changes). tts_save puts the PDF in the save's Rulebooks bag.",
  "pdf": "Rulebook.pdf",
- "key": "9d7aabb091cdbdbdd633acf06bef34f743967d1f456ef8915a5b273e25083b59",
- "pre": "a3c7652726db376a365a948b6851b94dd1749624ba4faabf61defdbe88eb6c51",
+ "key": "58260380b8e2bb94b2cdc44bf1622e2223dc7f156467ff6a79ed356bf3d5d65b",
+ "pre": "30eaf20a458139369d86ef2919480047f2f01ad026d45abe6b56c2dc7674c315",
  "pages": [
   {
    "name": "Cover",
@@ -18,7 +18,7 @@
   {
    "name": "Getting Started",
    "num": "1",
-   "sha": "9b5aa17ea7e4fcdb028424c4769910cbef106dc90882a90fa607002fb49f3282",
+   "sha": "d54b3ee0a45766bc306000a85afe75fd0af84b9d60b77484335b4fef077edd66",
    "t": "GETTING STARTED WELCOME TO IMPOSSIBILITY SIM! Thank you so much for playing! We're very happy to have you with us today. This handy little book will run through the rules to get you started with our little card game. We hope you have fun! TO WIN: Defeat all of your opponent's creatures, while making sure they don't defeat all of yours! Players accomplish this by using their own CREATURES and ITEMS to attack and protect. Computer Virus Grey Prince Zote OMORI CREATURES: This game lives and breathes by them. Defeat your opponent's while protecting your own. Above all else, make sure to follow the “Don't be stupid” rule! While reading is helpful, this card game can often seem like it gets complicated, fast. Rather than trying to memorize all of the mechanics and concepts before your first game, it is both encouraged and expected to jump straight into a test match against an experienced player. Make sure to ask questions about mechanics and interactions that are unclear. This game is still in beta and is always being tested, so your feedback is highly appreciated! 1",
    "h": [
     "TO WIN:"
