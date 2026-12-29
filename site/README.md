@@ -122,7 +122,7 @@ are Pacific days everywhere (the bot's clock), Created too. The current
   picture, paste, or drop image files on the page: resized to 1080 px, WebP, published with the chapter); the Insert
   and Colour menus add blocks and colour the selection. A card box picks cards by name. Undo and redo (↶ ↷, Ctrl/Cmd+Z,
   Shift+Z or Y); Ctrl/Cmd+B, I and S (publish). A draft stays in the browser until Publish, which commits the chapter (and its new
-  pictures) straight to main. **TTS pages** (`#/rules/print`) cut the same chapters into 1080×1920
+  pictures) straight to main, asking first when the chapter changed since the draft was started. **TTS pages** (`#/rules/print`) cut the same chapters into 1080×1920
   pages (the cover, then "STATS", "STATS 2"... numbered 7, 7.2), as the Photoshop pages were; `=== page ===` starts a new
   one. Card sync's main lane prints them to `TTS/Rulebook/Rulebook.pdf` (real text: searchable, selectable, bookmarks;
   `pages.json` keeps each page's pixel hash so it is printed again only when a page changes; AutoCroissant

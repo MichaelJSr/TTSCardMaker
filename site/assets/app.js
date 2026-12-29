@@ -2454,6 +2454,7 @@ const actions = {
   },
   "close": () => {
     if ($("#edit-form", modal)) { actions["edit-cancel"](); return; }
+    if ($('.bans[data-dirty="1"]', modal)) { $("[data-bans=close]", modal).click(); return; }   // the ban list editor asks
     if (parseHash().name !== "card") { closeModal(); return; }
     if (backing) return;                                 // a twice-pressed Esc: once
     const s = history.state;

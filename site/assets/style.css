@@ -536,6 +536,7 @@ ol.rb-list[data-delim=")"] li::marker { content: counter(list-item) ") "; }
 .rb-sec-edit { margin-left: .5em; padding: 0 .35em; border: 0; background: none; color: var(--rb-ink); opacity: .35; font: calc(15 * var(--rb-px)) system-ui, sans-serif; cursor: pointer; vertical-align: .15em; }
 .rb-sec:hover .rb-sec-edit, .rb-sec-edit:focus-visible { opacity: .9; }
 @media (max-width: 900px) { .rbe-cols { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } }
+@media (max-width: 640px) { #rbe-state:not(:empty) { flex-basis: 100%; } }   /* a phone: a row of its own, not a column of single words */
 /* the ban list editor (rulebook-edit.js openBans) */
 .dialog.bans { width: min(820px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .bans-notes { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }

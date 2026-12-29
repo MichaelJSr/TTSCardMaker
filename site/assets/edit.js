@@ -1370,7 +1370,7 @@ export function createEditor(app) {
   }
   let booting = device.has();                      // the kept token's sign-in hasn't settled yet
   let pageRun = 0;                                 // profilePage calls: a newer one aborts the older
-  window.addEventListener("beforeunload", e => { if (document.querySelector('#edit-form[data-dirty="1"]')) { e.preventDefault(); e.returnValue = ""; } });
+  window.addEventListener("beforeunload", e => { if (document.querySelector(':is(#edit-form, .bans)[data-dirty="1"]')) { e.preventDefault(); e.returnValue = ""; } });
   function profileOf(login) {                      // unpublished state: {profile | null (removed), state: "staged" | "sent"}, or null
     let k = findKey(stage.profiles, login);
     if (k !== undefined) return { profile: stage.profiles[k], state: "staged" };

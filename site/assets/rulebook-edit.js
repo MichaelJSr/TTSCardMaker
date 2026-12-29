@@ -7,13 +7,34 @@
 // and its new pictures as one commit.
 import { esc } from "./text.js";
 
-const DRAFTS = "rulebook-drafts";                  // {chapter id or "new": {source, num}}
+const DRAFTS = "rulebook-drafts";                  // {chapter id or "new": {source, num, base: the text it was started from}}
 const MAKE_SPACE = "rulebook-make-space";           // "1": a picture dropped goes into the page and what's around it makes room
 const MAX_W = 1080;                                // an uploaded picture's widest (a TTS page's width)
 let M = null;                                      // the open editor's state
 
 const readDrafts = () => { try { return JSON.parse(localStorage.getItem(DRAFTS) || "{}"); } catch { return {}; } };
-const writeDraft = (key, d) => { const all = readDrafts(); if (d) all[key] = d; else delete all[key]; try { localStorage.setItem(DRAFTS, JSON.stringify(all)); } catch { /* full */ } };
+export const writeDraft = (key, d) => { const all = readDrafts(); if (d) all[key] = d; else delete all[key]; try { localStorage.setItem(DRAFTS, JSON.stringify(all)); } catch { /* full */ } };
+const tidy = s => s.replace(/\r\n?/g, "\n").replace(/\s*$/, "\n");
+/** A chapter's draft and the text it was started from: null when not known (a draft kept before drafts held their base) */
+export function draftOf(key, published) {
+  const draft = readDrafts()[key];
+  return { draft, from: !draft || tidy(draft.source) === tidy(published) ? published : draft.base ?? null };
+}
+/** m's draft kept, or dropped when it is the published chapter again (true) */
+export function keepDraft({ key, ch, source, num, base, from }) {
+  const same = source === base && (!ch || num === ch.num);
+  writeDraft(key, same ? null : { source, num, base: from });
+  return same;
+}
+/** The state line's words when the chapter isn't the text its draft was started from */
+export const movedNote = (from, published) => (from == null ? " The chapter may have changed since you started it: History shows how."
+  : tidy(from) === tidy(published) ? "" : " The chapter changed since you started it: History shows how.");
+/** Publish's question when the published text (now) isn't what the draft was started from, else "" */
+export function undoAsk(from, now, source) {
+  if (tidy(now) === tidy(source) || (from != null && tidy(from) === tidy(now))) return "";
+  const lines = t => tidy(t).split("\n").map(l => l.trimEnd()), kept = new Set(lines(`${source}\n${from ?? ""}`)), gone = lines(now).filter(l => l && !kept.has(l)).length;
+  return `${from == null ? "This chapter may have changed" : "Someone published a change to this chapter"} since you started this draft. Replace it with yours?${gone ? ` ${gone} of its lines would go.` : ""}`;
+}
 
 const NEW_TEXT = "# New chapter\n\n## SECTION\nWrite the rules here.\n";
 const HELP = [
@@ -34,10 +55,10 @@ export function open(api) {
   const { id, book, line = null } = api;
   const ch = id ? book.chapters.find(c => c.id === id) : null;
   if (id && !ch) { api.toast("That chapter is gone"); return; }
-  const key = ch ? ch.id : "new", draft = readDrafts()[key];
+  const key = ch ? ch.id : "new";
   const nextNum = String(Math.max(0, ...book.chapters.map(c => Number(c.num) || 0)) + 1).padStart(2, "0");
-  const base = ch ? ch.source : NEW_TEXT;
-  M = { api, ch, key, base, uploads: new Map(), source: draft?.source ?? base, num: draft?.num ?? (ch ? ch.num : nextNum), restored: !!draft && draft.source !== base, selLine: null, makeSpace: localStorage.getItem(MAKE_SPACE) === "1", targetEl: null, addAs: "pic" };
+  const base = ch ? ch.source : NEW_TEXT, { draft, from } = draftOf(key, base);
+  M = { api, ch, key, base, from, uploads: new Map(), source: draft?.source ?? base, num: draft?.num ?? (ch ? ch.num : nextNum), restored: !!draft && draft.source !== base, selLine: null, makeSpace: localStorage.getItem(MAKE_SPACE) === "1", targetEl: null, addAs: "pic" };
   M.hist = { list: [{ text: M.source, caret: 0, kind: "open", at: 0 }], i: 0 };
   api.modal.innerHTML = html();
   api.modal.hidden = false; document.body.style.overflow = "hidden";
@@ -878,11 +899,11 @@ function follow() {
 }
 
 function html() {
-  const { ch, num, restored } = M, pics = Object.keys(M.api.book.images).sort();
+  const { ch, num, from, restored } = M, pics = Object.keys(M.api.book.images).sort();
   return `<div class="dialog rbe" role="dialog" aria-modal="true" aria-label="Edit the rulebook">
     <header class="rbe-top"><h2>${ch ? `Edit “${esc(ch.title)}”` : "New chapter"}</h2>
       <label class="rbe-num" title="The chapter's number: the book's order">No. <input id="rbe-num" inputmode="numeric" value="${esc(num)}" maxlength="2"></label>
-      <span class="rbe-state muted" id="rbe-state">${restored ? "Your unpublished draft is back." : ""}</span>
+      <span class="rbe-state muted" id="rbe-state">${restored ? `Your unpublished draft is back.${ch ? movedNote(from, ch.source) : ""}` : ""}</span>
       <button type="button" class="ghost icon" id="rbe-undo" data-rbe="undo" title="Undo (Ctrl/Cmd+Z)" aria-label="Undo" disabled>↶</button>
       <button type="button" class="ghost icon" id="rbe-redo" data-rbe="redo" title="Redo (Ctrl/Cmd+Shift+Z)" aria-label="Redo" disabled>↷</button>
       <button type="button" class="primary" data-rbe="publish">Publish</button>
@@ -1033,8 +1054,7 @@ function patch(a, b) {
 }
 
 function saveDraft() {
-  const same = M.source === M.base && (!M.ch || M.num === M.ch.num);
-  writeDraft(M.key, same ? null : { source: M.source, num: M.num });
+  const same = keepDraft(M);
   const st = M.api.modal.querySelector("#rbe-state"); if (st) st.textContent = same ? "" : "Draft kept in this browser.";
 }
 
@@ -1171,16 +1191,16 @@ async function publish() {
   if (twin && !confirm(`Number ${Number(num)} is “${twin.title}” too: both will show as ${Number(num)}. Publish anyway?`)) return;
   const missing = [...source.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)].map(m => m[1]).filter(f => !api.book.images[f] && !M.uploads.has(f));
   if (missing.length && !confirm(`No picture named ${[...new Set(missing)].join(", ")}. Publish anyway?`)) return;
-  const edits = { [DIR + file]: source }, startedFrom = M.base;
+  const edits = { [DIR + file]: source }, startedFrom = M.from;
   if (ch && ch.file !== file) edits[DIR + ch.file] = false;   // renumbered: the old file goes
   for (const [name, u] of M.uploads) if (source.includes(name)) edits[`${DIR}img/${name}`] = { base64: u.base64 };
   if (!api.editor.me) { api.toast("Sign in first"); return; }
   const btn = api.modal.querySelector('[data-rbe="publish"]'); btn.disabled = true; btn.textContent = "Publishing…";
   try {
-    // someone else's change since this editor opened: theirs is shown first, never overwritten unasked
+    // a change published since the draft was started: never overwritten unasked
     if (ch) {
-      const now = await api.editor.readFile(DIR + ch.file, api.branch);
-      if (now != null && now.replace(/\s*$/, "\n") !== startedFrom.replace(/\s*$/, "\n") && !confirm("Someone published a change to this chapter since you opened it. Replace it with yours?")) { btn.disabled = false; btn.textContent = "Publish"; return; }
+      const now = await api.editor.readFile(DIR + ch.file, api.branch), ask = now == null ? "" : undoAsk(startedFrom, now, source);
+      if (ask && !confirm(ask)) { btn.disabled = false; btn.textContent = "Publish"; return; }
     }
     const sha = await api.editor.commit(edits, `Rulebook: ${title}`);
     const chapters = api.book.chapters.filter(c => c !== ch).map(({ ast: _a, text: _t, ...c }) => c);
@@ -1232,7 +1252,9 @@ function drawBans(focus = "") {
     return `<div class="bans-row"><input data-g="${g}" data-k="${k}" data-f="name" value="${esc(e.name)}" list="bans-cards" placeholder="Card" class="${known ? "" : "unknown"}" title="${known ? "" : "No card by this name: it is listed as written"}">
       <input data-g="${g}" data-k="${k}" data-f="reason" value="${esc(e.reason)}" list="bans-reasons" placeholder="Reason">
       <button type="button" class="ghost icon" data-del="${g}:${k}" aria-label="Remove ${esc(e.name)}" title="Remove">✕</button></div>`; };
-  B.api.modal.querySelector(".bans").innerHTML = `<header class="rbe-top"><h2>Constructed ban list</h2><span class="rbe-state muted">${B.dirty ? "Not published yet." : ""}</span>
+  const box = B.api.modal.querySelector(".bans");
+  box.dataset.dirty = B.dirty ? "1" : "";                // app.js close and edit.js beforeunload ask
+  box.innerHTML = `<header class="rbe-top"><h2>Constructed ban list</h2><span class="rbe-state muted">${B.dirty ? "Not published yet." : ""}</span>
       <button type="button" class="primary" data-bans="publish">Publish</button><button type="button" class="ghost icon" data-bans="close" aria-label="Close">✕</button></header>
     <label class="bans-notes">The notes above the list (one per line)<textarea data-f="notes" rows="4">${esc(B.notes)}</textarea></label>
     ${groups.map((g, i) => `<section class="bans-group"><div class="bans-head"><input data-g="${i}" data-f="title" value="${esc(g.title)}" placeholder="Group (e.g. 5 star creatures)">
@@ -1245,7 +1267,7 @@ function drawBans(focus = "") {
 function banInput(e) {
   const t = e.target, f = t.dataset.f;
   if (!f) return;
-  B.dirty = true;
+  B.dirty = true; e.currentTarget.dataset.dirty = "1";
   if (f === "notes") B.notes = t.value;
   else if (f === "title") B.groups[+t.dataset.g].title = t.value.replace(/:\s*$/, "");
   else {
@@ -1266,7 +1288,7 @@ function banClick(e) {
   if (d.bans === "publish") return publishBans(t);
 }
 async function publishBans(btn) {
-  const { api } = B;
+  const { api, find } = B;                               // B goes when it is closed meanwhile
   const groups = B.groups.map(g => ({ title: g.title.trim(), entries: g.entries.map(e => ({ name: e.name.trim(), reason: e.reason.trim() })).filter(e => e.name) }))
     .filter(g => g.title || g.entries.length);
   if (groups.some(g => !g.title)) { api.toast("Every group needs a name"); return; }
@@ -1275,7 +1297,7 @@ async function publishBans(btn) {
   btn.disabled = true; btn.textContent = "Publishing…";
   try {
     const sha = await api.editor.commit({ [api.path]: text }, "Website edit: constructed ban list");
-    api.published({ notes, groups: groups.map(g => ({ title: g.title, entries: g.entries.map(e => ({ ...e, id: B.find(e.name)?.id || null })) })) });
+    api.published({ notes, groups: groups.map(g => ({ title: g.title, entries: g.entries.map(e => ({ ...e, id: find(e.name)?.id || null })) })) });
     B = null; api.closeModal();
     api.toast(sha ? "Published: the deck builder and the site follow after the rebuild (about a minute)" : "Nothing changed");
   } catch (err) { btn.disabled = false; btn.textContent = "Publish"; api.toast(`Couldn't publish (${err.message})`); }
