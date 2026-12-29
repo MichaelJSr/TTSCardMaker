@@ -219,8 +219,8 @@ export function printSheet(deck, byId, raw, thumbs, root) {   // the card view's
   const w = window.open("", "_blank");
   if (!w) return false;
   w.document.write(`<!doctype html><title>${esc(deck.name)}</title><style>
-    body{margin:8mm;font:12px system-ui} .sheet{display:flex;flex-wrap:wrap;gap:2mm} img{width:63mm;height:auto;break-inside:avoid}
-    @media print{.hint{display:none}}</style><p class="hint">${cards.length} cards — use your browser's Print (⌘/Ctrl+P).</p>
+    body{margin:8mm;font:12px system-ui} .sheet{display:flex;flex-wrap:wrap;align-items:flex-start;gap:2mm} img{width:63mm;height:auto;break-inside:avoid}
+    @page{margin:8mm} @media print{body{margin:0} .hint{display:none}}</style><p class="hint">${cards.length} cards — use your browser's Print (⌘/Ctrl+P).</p>
     <div class="sheet">${cards.map(c => `<img src="${esc(src(c))}" alt="${esc(c.name)}">`).join("")}</div>`);
   w.document.close();
   return true;
