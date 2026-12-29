@@ -1,16 +1,16 @@
 {
  "builder": {
-  "commit": "53c53f122cfb770ca777228d5cb09dbdd2e4b045",
+  "commit": "11645cf17402fe0105cb8f64b977c5f8dbe2dd68",
   "details_version": 15,
   "parser_version": 7
  },
- "built_at": "2026-12-29T06:32:07Z",
- "card_commit": "b303c57e7b7c70a0f153a6b6e14eaaea7cf8ce18",
+ "built_at": "2026-12-29T09:14:28Z",
+ "card_commit": "779d5655a91b2e412fb497b0ea628d845c815dee",
  "card_repo": "MichaelJSr/TTSCardMaker",
  "files": {
   "old_stats.json": "f8de13b9abca36665ad11e6ad44035a371306ee9bf3878b46e6fb66d07815cd5",
   "psd_details.json": "67293b26abb586a241c98e837bd312c0e5b4b6ce6d8d2123bf23085ee3e3c941",
-  "rulebook.json": "a312ff84afa725032e4a8e1bebd6ea5b5fc89e53cf25a0f4286085811219778b",
+  "rulebook.json": "fd89bd3f16c2f4b6decbc70396d34ca68a8858441c6ab7e69cf27d71b1350bb2",
   "stats.json": "ebd914e2967314e2cf4c278c60154a6a5bcd98db6ea2e91993cd7845e2b3c31f"
  },
  "fonts": {
@@ -36,6 +36,6 @@
  },
  "problems": [],
  "restored_from": null,
- "run": "https://github.com/MichaelJSr/TTSCardMaker/actions/runs/52464924666",
+ "run": "https://github.com/MichaelJSr/TTSCardMaker/actions/runs/52488965053",
  "schema": 1
 }
