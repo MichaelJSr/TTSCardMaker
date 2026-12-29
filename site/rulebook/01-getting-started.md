@@ -8,7 +8,7 @@ This handy little book will run through the rules to get you started with our li
 :::
 
 ## TO WIN:
-Defeat all of your opponent's creatures, while making sure they don't defeat all of yours!
+Defeat all of your opponent's creatures, the ones in their hand too, while making sure they don't defeat all of yours! If both teams lose their last creature at the same moment, it's a draw.
 Players accomplish this by using their own CREATURES and ITEMS to attack and protect.
 
 ---

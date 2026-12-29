@@ -31,7 +31,7 @@ Each team starts with:
 :::
 
 ::: stack
-> [!sonic top] Each team starts with 2 points, and 7 SP.
+> [!sonic top] Each team starts with 2 points, 7 SP and 0 BRICKS. There is no limit to how many cards a team can hold in its hand.
 
 ::: box
 Refer to [“SHOPS”](#/rules/shops) for setting up the shops!

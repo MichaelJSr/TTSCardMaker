@@ -11,7 +11,7 @@ Turns are taken in *pair turns*: a slot from one team, then a slot from the oppo
 - Then the next fastest creature, then the opposing team's next fastest creature.
 - Then the fastest remaining creature, then the opposing team's fastest remaining creature.
 
-Only the PRIMARY FIELD counts. A slot's speed is its fastest creature's.
+Only the PRIMARY FIELD counts. A slot's speed is its fastest creature's. That creature's HEALTH LOST and STAR LEVEL count for ties too.
 
 If the speed is tied, then the slot with the least HEALTH LOST (MAX HEALTH - CURRENT HEALTH) goes first.
 If the HEALTH LOST is tied, then the creature with the highest STAR LEVEL goes first.

@@ -9,7 +9,7 @@
 - If a creature cannot be targeted, then you are not able to declare that creature as a target for anything that requires targeting a creature. It can still be hit by something that hits everything or all enemies. (Ex: [[Shooting Star]])
 
 ## COMBO DAMAGE
-If an attacking creature has TWICE THE SPEED VALUE of the creature being attacked, then the final damage is multiplied by 1.5. If an attacking creature has TRIPLE THE SPEED VALUE, then the final damage is doubled.
+If an attacking creature has TWICE THE SPEED VALUE of the creature being attacked, then the final damage is multiplied by 1.5. If an attacking creature has TRIPLE THE SPEED VALUE, then the final damage is doubled. This applies to all attack actions, sneak attacks too, but not to damage from abilities or items.
 
 ---
 
