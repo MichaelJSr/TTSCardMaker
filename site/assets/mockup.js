@@ -506,7 +506,10 @@ export function bakeInk(was, list, now, statuses = null, heads = null, title = f
       continue;
     }
     const c = commonest(a0, a1, letter), bare = !was.slice(a0, a1).split("").some((x, k) => !/\s/.test(x) && !status[a0 + k]);
-    if (!c && bare && a0 && was[a0 - 1] === now[b0 - 1] && letter(a0 - 1) && !quiet[a0 - 1] && /[\p{L}\p{N}]/u.test(was[a0 - 1]) && TYPED_ON.test(now.slice(b0, b1))) { out.fill(col[a0 - 1], b0, b1); continue; }   // onto a word: its colour
+    if (!c && bare && a0 && was[a0 - 1] === now[b0 - 1] && letter(a0 - 1) && !quiet[a0 - 1] && /[\p{L}\p{N}]/u.test(was[a0 - 1]) && TYPED_ON.test(now.slice(b0, b1))) {   // onto a word: its colour, up to a blank
+      const cut = b0 + (k => (k < 0 ? b1 - b0 : k))(now.slice(b0, b1).search(/\s/));
+      out.fill(col[a0 - 1], b0, cut); out.fill(near(a0, a1), cut, b1); continue;
+    }
     out.fill(c ? c[0] : bare ? near(a0, a1) : null, b0, b1);   // replacing only blanks and status words: as typed
   }
   for (const [[s0, e0], [t0, t1], kl] of title ? [] : taMoves(was, now)) {   // a moved paragraph: its own colours

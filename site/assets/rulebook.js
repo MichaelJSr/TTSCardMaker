@@ -199,7 +199,7 @@ export function plainText(src, titles = true) {          // titles: false leaves
     for (const b of list) {
       if (b.t === "p" || b.t === "h3") out.push(inl(b.text));
       else if (b.t === "section") { if (titles) out.push(inl(b.title)); walk(b.children); }
-      else if (b.t === "fence") { if (b.arg && (titles || b.kind !== "panel")) out.push(inl(b.arg)); walk(b.children); }
+      else if (b.t === "fence") { if (b.arg && b.kind !== "row" && (titles || b.kind !== "panel")) out.push(inl(b.arg)); walk(b.children); }   // a row's: its widths
       else if (b.t === "say") walk(b.children);
       else if (b.t === "cards") out.push(b.names.map(n => (n.arrow ? "->" : n.label || n.name)).join(" "));
       else if (b.t === "list") b.items.forEach(it => { out.push(`${marker(b, it)} ${inl(it.text)}`); walk(it.children); });

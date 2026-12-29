@@ -26,6 +26,11 @@ export function keepDraft({ key, ch, source, num, base, from }) {
   writeDraft(key, same ? null : { source, num, base: from });
   return same;
 }
+/** A chapter's draft once source was published as number num: gone, unless it was typed on meanwhile (then started from that) */
+export function draftDone(key, source, num) {
+  const d = readDrafts()[key];
+  writeDraft(key, d && (tidy(d.source) !== source || d.num != null && Number(d.num) !== Number(num)) ? { ...d, base: source } : null);
+}
 /** The state line's words when the chapter isn't the text its draft was started from */
 export const movedNote = (from, published) => (from == null ? " The chapter may have changed since you started it: History shows how."
   : tidy(from) === tidy(published) ? "" : " The chapter changed since you started it: History shows how.");
@@ -1187,7 +1192,7 @@ async function publish() {
   if (!slug) { api.toast("The title needs a letter or a digit"); return; }
   if (!ch && api.book.chapters.some(c => c.id === slug)) { api.toast(`A chapter named ${slug} exists: change the title`); return; }
   const file = `${num}-${slug}.md`, source = M.source.replace(/\r\n?/g, "\n").replace(/\s*$/, "\n");
-  const twin = api.book.chapters.find(c => c !== ch && c.num === num);
+  const twin = api.book.chapters.find(c => c.file !== ch?.file && c.num === num);   // by file: a publish makes the chapters again
   if (twin && !confirm(`Number ${Number(num)} is “${twin.title}” too: both will show as ${Number(num)}. Publish anyway?`)) return;
   const missing = [...source.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)].map(m => m[1]).filter(f => !api.book.images[f] && !M.uploads.has(f));
   if (missing.length && !confirm(`No picture named ${[...new Set(missing)].join(", ")}. Publish anyway?`)) return;
@@ -1203,10 +1208,10 @@ async function publish() {
       if (ask && !confirm(ask)) { btn.disabled = false; btn.textContent = "Publish"; return; }
     }
     const sha = await api.editor.commit(edits, `Rulebook: ${title}`);
-    const chapters = api.book.chapters.filter(c => c !== ch).map(({ ast: _a, text: _t, ...c }) => c);
+    const chapters = api.book.chapters.filter(c => c.file !== ch?.file).map(({ ast: _a, text: _t, ...c }) => c);
     chapters.push({ id: slug, num, title, file, source });
     chapters.sort((a, b) => a.file.localeCompare(b.file));
-    writeDraft(m.key, null);
+    draftDone(m.key, source, num);
     api.published({ at: Date.now(), sha, chapters, images: [...m.uploads.keys()].filter(n => source.includes(n)) });
     if (M === m) close();                            // closed meanwhile: another chapter's editor stays, and its draft
     api.toast(sha ? "Published: the site rebuilds in about a minute, the TTS pages with the next save update" : "Nothing changed");
@@ -1223,7 +1228,7 @@ async function remove() {
   try {
     const sha = await api.editor.commit({ [DIR + ch.file]: false }, `Rulebook: delete ${ch.title}`);
     writeDraft(m.key, null);
-    api.published({ at: Date.now(), sha, chapters: api.book.chapters.filter(c => c !== ch).map(({ ast: _a, text: _t, ...c }) => c), images: [] });
+    api.published({ at: Date.now(), sha, chapters: api.book.chapters.filter(c => c.file !== ch?.file).map(({ ast: _a, text: _t, ...c }) => c), images: [] });
     if (M === m) close();
     api.toast("Deleted: the site rebuilds in about a minute");
   } catch (err) { api.toast(`Couldn't delete (${err.message})`); }
