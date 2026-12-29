@@ -26,7 +26,7 @@ If an attack is negated it does not happen. No damage is dealt, no on-hit effect
 - If an item is negated or destroyed during use, the SP expended to use it are not regained.
 - Items that are currently negated cannot be sold, or used for any other purpose until the negation ends.
 - Equip, Active, and Deploy items can be negated after their activation while they are still in effect; this sends them back to where they were before being played (the facedown slot if played from there, otherwise the hand), requiring SP to be used again to reactivate them.
-- A fragile equip that is negated while equipped stays on the creature, but does not give its effects. If it was facedown (not in play), it goes back.
+- Fragile equips are the exception: if one is negated while equipped, it stays on the creature, but its effects stop until the negation ends. If it isn't in play yet, it goes back like any other item.
 
 ## FIELD CARDS
 - At the beginning of the global turn (before its (BOGT) effects), or on your turn, you may spend 1x the star level of a field card in BRICKS to negate it until the end of the global turn (field card stays on the field and can be swapped out, but loses its effect temporarily).
