@@ -2275,6 +2275,29 @@
    }
   ]
  },
+ "Auxiliary/Minions/Dead_Tainted_Lazarus.psd": {
+  "blob": "2a87ff7d1d8f8533e1c2a23747461a2683901dd9",
+  "links": [
+   {
+    "drawn": null,
+    "name": "Star of beth.png",
+    "path": "Types/Stars/Star of beth.png",
+    "size": 2247
+   },
+   {
+    "drawn": null,
+    "name": "light.png",
+    "path": "Types/light.png",
+    "size": 474151
+   },
+   {
+    "drawn": null,
+    "name": "undead.png",
+    "path": "Types/undead.png",
+    "size": 195840
+   }
+  ]
+ },
  "Auxiliary/Minions/Delta.psd": {
   "blob": "693af061bffb2f5b40c143abd11180e0e26c4356",
   "links": [
@@ -8120,29 +8143,6 @@
     "name": "Tainted_Eden - F4YxFTxXQAABzaz.jpg",
     "path": "MDW/Linked/Tainted_Eden - F4YxFTxXQAABzaz.jpg",
     "size": 140451
-   }
-  ]
- },
- "Creatures/Isaac/3 Stars/Dead_Tainted_Lazarus.psd": {
-  "blob": "2a87ff7d1d8f8533e1c2a23747461a2683901dd9",
-  "links": [
-   {
-    "drawn": null,
-    "name": "Star of beth.png",
-    "path": "Types/Stars/Star of beth.png",
-    "size": 2247
-   },
-   {
-    "drawn": null,
-    "name": "light.png",
-    "path": "Types/light.png",
-    "size": 474151
-   },
-   {
-    "drawn": null,
-    "name": "undead.png",
-    "path": "Types/undead.png",
-    "size": 195840
    }
   ]
  },

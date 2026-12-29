@@ -1,17 +1,17 @@
 {
  "builder": {
-  "commit": "e8832708644edb1f0fffeeccfbdbb16adb606fe0",
+  "commit": "53c53f122cfb770ca777228d5cb09dbdd2e4b045",
   "details_version": 15,
   "parser_version": 7
  },
- "built_at": "2026-12-29T04:46:21Z",
- "card_commit": "d3085b241b6722cb46e827349b986dd2f1334dbf",
+ "built_at": "2026-12-29T06:30:40Z",
+ "card_commit": "e71684e3dd219a19e3b5b33eb20a25a11b0ee0a1",
  "card_repo": "MichaelJSr/TTSCardMaker",
  "files": {
-  "old_stats.json": "ba2831591c09f533fd4086f28dfa30be266b95f0894a24425853197aea5471a2",
-  "psd_details.json": "f72e92282ec6ac7a7ca0a0a9693fa94bdb7c7a6ea72150747094d85bd4092d54",
-  "rulebook.json": "15c8e091476926db2bb77f060d7a8d490a0cd5f47c99444322d5e0df7d5c776f",
-  "stats.json": "2a26ec2d6daf40fe7533e63fa7dfafef0f0c6ee12b10b0432421a110e5f0cc60"
+  "old_stats.json": "f8de13b9abca36665ad11e6ad44035a371306ee9bf3878b46e6fb66d07815cd5",
+  "psd_details.json": "fcd25f04263ed60b80bcaba41c487617e1d609a9ef9a5da22fa195d335dc9b2a",
+  "rulebook.json": "a312ff84afa725032e4a8e1bebd6ea5b5fc89e53cf25a0f4286085811219778b",
+  "stats.json": "6ae6e3d662905957ca9f571cf9f446a69559e8df6f56fde5a43b8c8e5eaffa36"
  },
  "fonts": {
   "checked": 772,
@@ -36,6 +36,6 @@
  },
  "problems": [],
  "restored_from": null,
- "run": "https://github.com/MichaelJSr/TTSCardMaker/actions/runs/52450817712",
+ "run": "https://github.com/MichaelJSr/TTSCardMaker/actions/runs/52464871948",
  "schema": 1
 }
