@@ -1,4 +1,5 @@
-"""decks.json vs the save (C1-C3): card_list (an add_new_since deck may hold more), and no rule matching a non-card PNG.
+"""decks.json vs the save (C1-C3): card_list, one version's decks (`where`) together (add_new_since decks may hold more),
+and no rule matching a non-card PNG.
 Usage: verify_rules_snapshot.py [save.json] [decks.json]."""
 import json
 import os
@@ -30,23 +31,26 @@ def main():
     site = {c.get("png") for c in site_cards()}
     decks = {o.get("GUID"): o for o, _ in walk(save.get("ObjectStates")) if o.get("Name") == "Deck"}
     fails = []
+    versions = {}               # where -> its hand-picked decks' (GUID, entry)
     for g, e in rules.get("decks", {}).items():
-        d = decks.get(g)
-        if d is None:
+        if g not in decks:
             fails.append(f"{g}: rule for a deck not in the save")
             continue
-        cards = d.get("ContainedObjects") or []
         if "card_list" in e:
-            have, listed = {face(c) for c in cards}, set(e["card_list"])
-            if have != listed and ((e.get("rule") or {}).get("add_new_since") and listed <= have):
-                print(f"NOTE {g} card_list: new cards since add_new_since, not listed yet {sorted(have - listed)}")
-            elif have != listed:
-                fails.append(f"{g} card_list: only listed {sorted(listed - have)}, only in deck {sorted(have - listed)}")
+            versions.setdefault(e.get("where") or g, []).append((g, e))
         r = e.get("rule")
         if r:
             for p in rule_cards(r, pngs):
                 if p not in site and (p[:-4] + ".psd") not in fileset:
                     fails.append(f"{g} rule matches {p}: not a card (no PSD, not on the website)")
+    for where, group in versions.items():                   # together: a star move changes a card's deck
+        have = {face(c) for g, _ in group for c in decks[g].get("ContainedObjects") or []}
+        listed = {p for _, e in group for p in e["card_list"]}
+        label = f"{where} ({', '.join(g for g, _ in group)}) card_list"
+        if listed < have and all((e.get("rule") or {}).get("add_new_since") for _, e in group):
+            print(f"NOTE {label}: new cards since add_new_since, not listed yet {sorted(have - listed)}")
+        elif have != listed:
+            fails.append(f"{label}: only listed {sorted(listed - have)}, only in the decks {sorted(have - listed)}")
     for f in fails:
         print("FAIL", f)
     print(f"{len(fails)} failure(s)")
