@@ -1599,10 +1599,12 @@ end
 
 -- the card finder: every word must be in a card's name, kind, types (or their keys: "food"), timing tags or aliases (a plural: or
 -- its singular; a word without punctuation: or there with punctuation dropped, "moms"), or start a word of its series
--- ("undertale"); a word no card holds there: the cards whose ability holds it ("piercing", as on the website); a digit
--- 1-9 or "5★" (a "star(s)" after it dropped) is the card's stars; the typed name itself first (punctuation aside), then
--- names that start with it, then with its first word, then cards where every word starts one of theirs ("buff", not
--- "debuff"); a click spawns the card where the table was right-clicked (several: side by side)
+-- ("undertale"); a word that starts none of those: also the cards whose ability holds it ("piercing", as on the website; "pf",
+-- not only "Helpful") or prints its term ("primary field": PF); a digit 1-9 or "5★" (a "star(s)" after it dropped) is the
+-- card's stars; the typed name itself first (punctuation aside), then names that start with it, then with its first word,
+-- then cards where every word starts one of theirs ("buff"), then those holding it inside a longer one ("debuff"), then by the
+-- ability alone, the words side by side ("max hp"); none at all: each word anywhere ("inflict burning"); a click spawns the
+-- card where the table was right-clicked (several: side by side)
 local fcOpen, fcFound, searchList = {}, {}, nil
 local function startKey(word)                          -- " od " for "(od)": the start of a word in a card's spaced text
     local sp = unpunct(word, " ")
@@ -1628,9 +1630,11 @@ local function listCards(color, query)
             end
             local flat, spaced = unpunct(all, "", true, " ")
             local ab = ((c.a or ""):lower():gsub("\n", " "))   -- a line break: a space, as on the website
+            local terms = {}                               -- the terms it prints, by their full names ("PF": "primary field")
+            for _, t in ipairs(c.w or {}) do table.insert(terms, t[2]) end
             table.insert(searchList, {path = path, name = name, all = all, flat = flat, flatName = unpunct(name, ""),
                 starts = " " .. spaced .. " | " .. flat .. " |" .. seen[se],   -- a word starts after a space: " buff"
-                series = seen[se], st = c.st and math.floor(c.st), ab = ab,
+                series = seen[se], st = c.st and math.floor(c.st), ab = ab, terms = table.concat(terms, " | "):lower(),
                 abFlat = (ab:gsub("'", ""))})                  -- "cant": can't; "use/equip" stays two words
         end
         table.sort(searchList, function(a, b) return a.name < b.name end)
@@ -1652,7 +1656,7 @@ local function listCards(color, query)
             table.remove(words, i)
         end
     end
-    local tiers, one, bare, lead, leadOne, key, keyOne, split = {{}, {}, {}, {}, {}}, {}, {}, {}, {}, {}, {}, false
+    local tiers, one, bare, lead, leadOne, key, keyOne = {{}, {}, {}, {}, {}, {}}, {}, {}, {}, {}, {}, {}
     for i, word in ipairs(words) do
         one[i] = #word > 4 and word:sub(-1) == "s" and word:sub(1, -2)    -- "5 stars", "creatures": the singular too
         local letters = unpunct(word, "")
@@ -1661,7 +1665,6 @@ local function listCards(color, query)
         leadOne[i] = one[i] and " " .. unpunct(one[i], " ")
         key[i] = #letters > 1 and startKey(word)               -- a lone letter: in too many words to test
         keyOne[i] = key[i] and one[i] and startKey(one[i])
-        split = split or key[i]
     end
     local whole = unpunct(table.concat(words), "")
     local function named(w, i, word)                   -- in its name, kind, stars, types, tags, aliases or series
@@ -1669,41 +1672,49 @@ local function listCards(color, query)
             or bare[i] and w.flat:find(word, 1, true) or w.series:find(lead[i], 1, true)
             or leadOne[i] and w.series:find(leadOne[i], 1, true)
     end
-    local inAbility = {}                               -- a word no card is named by: the abilities that hold it
-    for i, word in ipairs(words) do
-        inAbility[i] = true
-        for _, w in ipairs(searchList) do if named(w, i, word) then inAbility[i] = false break end end
+    local function begins(w, i)                        -- not only inside a longer word ("debuff", "food")
+        return not key[i] or w.starts:find(key[i], 1, true) or keyOne[i] and w.starts:find(keyOne[i], 1, true)
     end
-    if #words > 0 or stars then
+    local text = {}                                    -- a word looked for in the abilities: "only" there, or "too"
+    for i, word in ipairs(words) do
+        text[i] = "only"
         for _, w in ipairs(searchList) do
-            local ok = not stars or w.st == stars
-            for i, word in ipairs(ok and words or {}) do
-                local hit
-                if inAbility[i] then
-                    hit = w.ab:find(word, 1, true) or one[i] and w.ab:find(one[i], 1, true)
-                        or bare[i] and w.abFlat:find(word, 1, true)
-                else hit = named(w, i, word) end
-                if not hit then ok = false break end
-            end
-            if ok then
-                local tier = 4
-                if whole ~= "" and w.flatName == whole then tier = 1
-                elseif whole ~= "" and w.flatName:find(whole, 1, true) == 1 then tier = 2
-                elseif words[1] and w.name:find(words[1], 1, true) == 1 then tier = 3
-                elseif split and #tiers[4] < RESULTS then     -- (past the rows shown: as found)
-                    for i, k in ipairs(key) do                 -- a word only inside a longer one ("debuff", "food"): last
-                        if k and not (w.starts:find(k, 1, true) or keyOne[i] and w.starts:find(keyOne[i], 1, true)) then
-                            tier = 5
-                            break
-                        end
-                    end
-                end
-                table.insert(tiers[tier], w.path)
+            if named(w, i, word) then
+                text[i] = not begins(w, i) and "too"
+                if not text[i] then break end
             end
         end
     end
+    local phrase = #words > 1 and table.concat(words, " ")
+    local function tierOf(w)
+        local tier = 4
+        for i, word in ipairs(words) do
+            local name = named(w, i, word)
+            local held = not name and text[i] and (w.ab:find(word, 1, true) or one[i] and w.ab:find(one[i], 1, true)
+                or bare[i] and w.abFlat:find(word, 1, true))
+            if name or held and text[i] == "only" then
+                if tier == 4 and #tiers[4] < RESULTS and not begins(w, i) then tier = 5 end   -- (past the rows shown: as found)
+            elseif held or text[i] and w.terms:find(word, 1, true) then tier = 6
+            else return phrase and (w.ab:find(phrase, 1, true) or w.terms:find(phrase, 1, true)) and 6 end
+        end
+        if whole ~= "" and w.flatName == whole then return 1 end
+        if whole ~= "" and w.flatName:find(whole, 1, true) == 1 then return 2 end
+        return tier < 6 and words[1] and w.name:find(words[1], 1, true) == 1 and 3 or tier
+    end
+    local some = false
+    local function gather()
+        for _, w in ipairs(searchList) do
+            local tier = (not stars or w.st == stars) and tierOf(w)
+            if tier then table.insert(tiers[tier], w.path) some = true end
+        end
+    end
+    if #words > 0 or stars then gather() end
+    if phrase and not some then                        -- none: every word in the names or the ability
+        for i = 1, #words do text[i] = text[i] or "too" end
+        gather()
+    end
     local first = tiers[1]
-    for t = 2, 5 do for _, p in ipairs(tiers[t]) do table.insert(first, p) end end
+    for t = 2, 6 do for _, p in ipairs(tiers[t]) do table.insert(first, p) end end
     fcFound[color] = first
     for i = 1, RESULTS do
         local path = first[i]

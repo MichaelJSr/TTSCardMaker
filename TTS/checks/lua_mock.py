@@ -15,8 +15,8 @@ rulebook panel (a search lists the pages its words name first, then those with a
 without punctuation also in the text without it: "nme" finds N.M.E.; a timing tag as typed: "(-1/1CD)" finds the book's
 −1/1CD, a numbered one no page holds its X row: "(3CD)" XCD) and the card finder (aliases, plurals, "status effects", "1 star" the 1★ cards only, "food", a series
 word's start, every name typed with or without its punctuation listed first, cards where a word starts one of theirs before
-those holding it inside a longer word: "buff" before "debuff"; a word no card's name, kind, type, tag or series holds: the
-cards whose ability holds it, "piercing", never a word only across a line break; "burn" names only) on the
+those holding it inside a longer word: "buff" before "debuff"; a word that starts no card's name, kind, type, tag or series: also the cards whose ability
+holds it, "piercing", or its term, "life steal", never a word only across a line break; "burn" names only) on the
 website's data/tts.json and the repo's TTS/Rulebook/pages.json (fetched at the commit of the rulebook PDF's link, the
 PDF on the table before the Rulebooks bag's, else at main; one refused or failed: the host told once, a click that needs
 it why nothing opens; the seated
@@ -1452,8 +1452,11 @@ def main():
     w.call("finderSearch", red, "food")
     check(foods and ui.values.get("Red_fc_title").split()[0] == str(foods), f"'food' finds every food-typed card ({ui.values.get('Red_fc_title')!r}, {foods})")
     w.call("finderSearch", red, "status effects")
-    statuses, title = sum(c.get("k") in ("Buff", "Debuff") for c in details["cards"].values()), ui.values.get("Red_fc_title")
-    check(statuses and title.split()[0] == str(statuses), f"'status effects' finds every buff and debuff ({title!r}, {statuses})")
+    kinds = [c.get("k") in ("Buff", "Debuff") for c in details["cards"].values()]
+    says = sum("status effects" in (c.get("a") or "").lower().replace("\n", " ") for c, k in zip(details["cards"].values(), kinds) if not k)
+    title, rows = finder_rows()
+    check(any(kinds) and title.split()[0] == str(sum(kinds) + says) and all(re.search(r"   (Buff|Debuff)\b", r) for r in rows),
+          f"'status effects' finds every buff and debuff, then the cards that print it ({title!r}, {sum(kinds)} + {says})")
     named, series = {}, details.get("series") or []
     for c in details["cards"].values():
         named.setdefault(plain(c["n"]), []).append(c)
@@ -1478,6 +1481,14 @@ def main():
     check(q and held and all(held) and title.split()[0] == str(sum(q in ability(c) for c in every)) and burn and all(burn),
           f"a word no card's name, kind, type, tag or series holds: the cards whose ability holds it ({q!r}: {title!r}); "
           f"'burn', in names: those only {burn}")
+    seen, line = {}, lambda c: ability(c).replace("\n", " ")
+    for q, holds in (("pf", lambda c: "pf" in line(c)), ("life steal", lambda c: "lifesteal" in line(c)), ("max hp", lambda c: "max hp" in line(c)),
+                     ("inflict burning", lambda c: all(x in told(c) + line(c) for x in ("inflict", "burning")))):
+        w.call("finderSearch", red, q)
+        title, rows = finder_rows()
+        seen[q] = (title, sum(map(holds, every)), [any(map(holds, named.get(r.split("   ")[0], []))) for r in rows])
+    check(all(top and top[-1] and top == sorted(top) and int(t.split()[0]) >= n for t, n, top in seen.values()),
+          f"a word that starts no name: the cards named by it, then those whose ability prints it, its term, or the words side by side or apart {seen}")
     held_by = lambda c: [told(c), re.sub(r"[^ a-z0-9\x80-\U0010ffff]", "", told(c)), ability(c).replace("\n", " ").replace("'", "")]
     hay = " | ".join(t for c in every for t in held_by(c))
     lines = lambda c: ability(c).split("\n")            # a line's last letters and the next line's first, held by no card
