@@ -2,11 +2,12 @@
 # commits are GITHUB_TOKEN pushes: they start no push run), as the very file TTS uploads (.github/scripts/workshop.py)
 # by TTS's own legacy update (.github/workshop/steam.mjs), with the card changelog's changes as the note. Main's save
 # always wins (owner 2026-11-26): the item is checked at least once a day, so a hand upload from TTS is replaced too.
-# A run waits 10 minutes and a newer run cancels a waiting one: a burst of pushes uploads once, main's head after the
-# wait. Environment `workshop` (main only): STEAM_REFRESH_TOKEN (mint.mjs on the Mac) and, to renew it unattended,
-# WORKSHOP_SECRETS_TOKEN (a GitHub token that may write this environment's secrets). Failures and token warnings ping
-# the owner in the standards channel, each distinct alert once a day. The cache workshop-<item>-last-* holds the last
-# file the item was seen serving; workshop-alerted-* the last ping.
+# A run waits a minute, then until no Card sync or Card guards run on main is unfinished (10 minutes at most), and a
+# newer run cancels a waiting one: a burst of pushes uploads once, main's head after the wait. Environment `workshop`
+# (main only): STEAM_REFRESH_TOKEN (mint.mjs on the Mac) and, to renew it unattended, WORKSHOP_SECRETS_TOKEN (a GitHub
+# token that may write this environment's secrets). Failures and token warnings ping the owner in the standards channel,
+# each distinct alert once a day. The cache workshop-<item>-last-* holds the last file the item was seen serving;
+# workshop-alerted-* the last ping.
 name: Workshop
 run-name: ${{ github.event_name == 'workflow_dispatch' && format('Workshop ({0})', inputs.mode) || 'Workshop' }}
 
@@ -91,11 +92,30 @@ jobs:
     if: github.event_name == 'workflow_run' && needs.build.outputs.seen != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: read
     concurrency:
       group: workshop-wait
       cancel-in-progress: true
     steps:
-      - run: sleep 600
+      # A failed read counts as an unfinished run
+      - name: Wait for a quiet main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 60
+          for ((waited = 60; waited < 600; waited += 15)); do
+            busy=0
+            for w in card-sync card-guards; do
+              n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$w.yml/runs?branch=main&per_page=20" \
+                --jq '[.workflow_runs[] | select(.status != "completed")] | length') || n=1
+              busy=$((busy + n))
+            done
+            if [ "$busy" = 0 ]; then break; fi
+            echo "$waited s: main is busy"
+            sleep 15
+          done
 
   steam:
     needs: [build, wait]
