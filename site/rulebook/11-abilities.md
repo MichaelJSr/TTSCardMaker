@@ -44,7 +44,7 @@ Although (OYT) and (AAT) do not often appear on their own, they are the basis of
 :::
 
 These abilities are non-optional and assumed to happen automatically.
-1. (BOGT) “Beginning of Global turn” abilities happen before anything else in the global turn. This creature gains SPD, which will likely effect turn order.
+1. (BOGT) “Beginning of Global turn” abilities happen before anything else in the global turn, right after SP are set to 7. This creature gains SPD, which will likely effect turn order.
 2. (BOT) “Beginning of Turn: abilities happen when a creature begins taking it's turn, before it does anything else. Here, gains an ATK, so it's strengthened right before every turn it takes.
 3. (ENDT) “End of Turn” Effects happen when a creature finishes its turn, after everything else it can do. Here, this effect lasts until “End of Global Turn”, meaning once the global turn finishes, the gained DEF goes away. The SPD from the earlier ability means it'll get this ability earlier and earlier into the global turn, meaning it'll have it's defense for longer and longer.
 

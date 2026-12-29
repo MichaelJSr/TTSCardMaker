@@ -31,7 +31,7 @@ Each coloured strip is a player's hand.
 
 ::: panel
 1. The Global Turn counter. Starts at 1, and ticks up by 1 once every filled slot on the field has taken a turn. (See: [“THE GLOBAL TURN”](#/rules/the-global-turn))
-2. SP (star points) counter. At the beginning of each global turn, this is set to 7. These are spent in order to play items. Items cost their star value in SP in order to play them. (See: [“ITEMS”](#/rules/items))
+2. SP (star points) counter. At the beginning of each global turn, this is set to 7, even from below 0, before any (BOGT) abilities. These are spent in order to play items. Items cost their star value in SP in order to play them. (See: [“ITEMS”](#/rules/items))
 3. BRICKS counter. BRICKS are used to buy Field cards. Field cards cost 2x their star level in BRICKS. BRICKS are obtained when creatures spend an action to mine, gaining BRICKS equal to their star level. 1 BRICK is awarded to each team at the end of every global turn. (See: [“FIELD CARDS”](#/rules/field-cards))
 4. Points counter. Each team starts the game with 2 points. You gain points equal to your creature's star level when it is defeated. Points are spent on abilities, and buying items from the item shop for 4x cost their star level.
 5. The Item shop. (See: [“SHOPS”](#/rules/shops))

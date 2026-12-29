@@ -272,7 +272,7 @@ export const COST = /(?<![\w.])\(((?:\d{1,2}(?:\.5)?|[Xx]) (?:points?|bricks?|SP
 export const COST_NUMBERS = new Set([...range(0, 50), ...range(0, 9).map(n => `${n}.5`), "X"]);
 const COST_KIND = { point: "points", brick: "bricks", sp: "sp", "star point": "sp", soul: "souls", counter: "counters" };
 const COST_WORD = { points: ["Point", "Points"], bricks: ["Brick", "Bricks"], sp: ["SP", "SP"], souls: ["Soul", "Souls"], counters: ["Counter", "Counters"] };
-const COST_TIP = { points: "your team's points (earned when enemy prime creatures are defeated, spent on abilities and the item shop)",
+const COST_TIP = { points: "your team's points (gained when your prime creatures are defeated, spent on abilities and the item shop)",
   bricks: "your team's BRICKS (mined by creatures, spent on field cards)",
   sp: "your team's SP, star points (set to 7 each global turn, spent to play items)", souls: "a currency of this card's own",
   counters: "a currency of this card's own" };

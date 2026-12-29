@@ -5,7 +5,7 @@ Every type has a unique function, typically an immunity to a debuff.
 :::
 
 ## MACHINE {icon=machine}
-Can eat food, but only get half the healing from it (its other effects are unchanged)
+Can eat food, but only get half the healing from it (its other effects are unchanged). Food that names [machine] heals in full (See: [“ITEM TYPES”](#/rules/item-types))
 Immune to [[Sickness]], [[Plague]], [[Poison]]
 
 ## WIND {icon=wind}
