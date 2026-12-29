@@ -45,6 +45,15 @@ export const changed = (now, start) => Object.fromEntries(Object.entries(now).fi
 /** The draft's fields that `current` (the values the card shows now) doesn't hold yet: what Restore brings back. A field
  *  `current` doesn't know (the ban row on the card page) counts as one to bring back. */
 export const restorable = (fields, current) => Object.fromEntries(Object.entries(fields || {}).filter(([f, v]) => !(f in current) || !sameRaw(v, current[f])));
+/** The batch changed under an open form (another tab, a publish): the fields to fill, those not typed in here (now as at
+ *  start) that fresh shows otherwise. box: {part:<layer id>: "name" | "ability"}. A field typed here keeps its Website only
+ *  tick too; the ban row, a flag and its reason, and several creatures' stats go as one. */
+export function following(start, now, fresh, box = {}) {
+  const typed = Object.keys(now).filter(f => JSON.stringify(now[f]) !== JSON.stringify(start[f])), stats = [...STATS, "creatures"];
+  const kept = new Set(typed.flatMap(f => (f.startsWith("ban") ? ["banned", "ban-group", "ban-reason"] : f.startsWith("flag") ? [`flag-${f.slice(5)}`, `flag:${f.slice(5)}`]
+    : (now.creatures || fresh.creatures) && stats.includes(f) ? stats : [f, `site-${box[f] || f}`])));
+  return Object.fromEntries(Object.entries(fresh).filter(([f, v]) => f in now && !kept.has(f) && !sameRaw(v, now[f])));
+}
 /** The offer's words for the fields: "Ability, HP" (each name once). */
 export const fieldNames = fields => { const at = Object.keys(NAMES), rank = f => (at.includes(f) ? at.indexOf(f) : at.length);
   return [...new Set(Object.keys(fields).sort((a, b) => rank(a) - rank(b)).map(f => NAMES[f] || (f.startsWith("part:") ? "Text boxes" : /^art:\d+$/.test(f) ? artLabel(+f.slice(4)) : f)))].join(", "); };   // the form's order; part:<layer id>: a box of the parts editor

@@ -759,7 +759,7 @@ export function createPreviews(app) {
     if (!app.editor.me) return;
     const iv = form.closest(".dialog")?.querySelector(".lp-pane .iv");
     if (!iv) return;
-    const getV = () => formV(c, read(), base);
+    const getV = () => formV(c, read(), base());
     const paint = viewer(iv, c, getV, "form");
     let t = null, last = getV().hash;
     const later = () => { clearTimeout(t); t = setTimeout(() => {      // the mock-up follows the inputs; the rest repaints when the edit changed
@@ -770,6 +770,7 @@ export function createPreviews(app) {
     }, 120); };
     form.addEventListener("input", later); form.addEventListener("change", later);
     form.addEventListener("click", e => { if (e.target.closest("[data-type], [data-reset], [data-creature], [data-insert]")) later(); });
+    return later;                                     // the batch changed under the form (edit.js follow)
   }
   const recs = new Map();                             // card id -> details record (or null)
   const plates = new Map();                           // PSD blob -> its plates file, null, or the fetch (card_plates' branch)

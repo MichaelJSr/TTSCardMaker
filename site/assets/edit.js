@@ -246,6 +246,25 @@ export function barItems(stage, describe) {
   for (const [key, f] of Object.entries(stage.decks || {})) out.push({ kind: "deck", key, text: f ? `Deck: ${deckName(stage, key, f)} (${f.private ? "private" : "public"})` : `Deck removed: ${key}` });
   return out;
 }
+/** What stays of the batch once took, a copy of it, is published: what was added or changed since; of a card, its fields. */
+export function leftOver(stage, took) {
+  const rest = (now, sent) => Object.fromEntries(Object.entries(now || {}).filter(([k, v]) => !(k in (sent || {})) || !same(v, sent[k])));
+  const card = (op, sent) => {
+    if (!sent) return op;
+    const { partsBase, ...out } = op, parts = rest(op.set.parts, sent.set.parts), site = rest(op.site, sent.site);
+    out.set = rest(op.set, sent.set); out.unset = (op.unset || []).filter(f => !(sent.unset || []).includes(f));
+    if (Object.keys(parts).length) out.set.parts = parts; else delete out.set.parts;
+    if (Object.keys(site).length) out.site = site; else delete out.site;
+    for (const f of ["author", "ban", "rename"]) if (f in sent && same(op[f], sent[f])) delete out[f];
+    const keys = [...Object.keys(parts), ...out.unset.filter(f => f.startsWith(P.PART)).map(f => f.slice(P.PART.length))];
+    if (keys.length) out.partsBase = Object.fromEntries(keys.map(k => [k, sent.set.parts?.[k] ?? (sent.unset?.includes(P.PART + k) ? null : partsBase?.[k] ?? null)]));   // the file's boxes now
+    return out;
+  };
+  const decks = rest(stage.decks, took.decks);
+  return { cards: Object.fromEntries(Object.entries(stage.cards).map(([id, op]) => [id, card(op, took.cards[id])]).filter(([, op]) => !opEmpty(op))),
+    people: rest(stage.people, took.people), admins: same(stage.admins, took.admins) ? null : stage.admins, profiles: rest(stage.profiles, took.profiles),
+    decks, deckNames: Object.fromEntries(Object.entries(stage.deckNames).filter(([k]) => k in decks)), terms: rest(stage.terms, took.terms) };
+}
 /** A staged deck's name: the file's for a public one; a private file keeps it only in stage.deckNames (local, never published). */
 export const deckName = (stage, key, f) => (f && !f.private && f.name) || (stage.deckNames || {})[key] || key.split("/")[1] || key;
 export const sentence = x => (x.name ? `${x.name}: ${x.text}` : x.text);
@@ -310,7 +329,7 @@ export function createEditor(app) {
   let buckets = readBuckets(sessionStorage.getItem(K.buckets));
   // what the Edit dialog and the inline editors hold before it goes into the batch, per card id (drafts.js)
   const cardDrafts = draft.draftStore(localStorage, K.drafts);
-  let formDraft = null;                           // the open form's draft: {flush (now, when the tab closes), discard (Cancel)}
+  let formDraft = null;                           // the open form's draft: {flush (now, when the tab closes), discard (Cancel), follow (the batch changed)}
   let colorMenu = null;                            // the open form's text colour menu (textcolor.js attach)
   window.addEventListener("pagehide", () => formDraft?.flush());
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") formDraft?.flush(); });
@@ -595,10 +614,12 @@ export function createEditor(app) {
     renderBar();
   }
   const save = () => { localStorage.setItem(K.stage, JSON.stringify(stage)); preview(); };
-  addEventListener("storage", e => {                   // another tab's batch: never saved over; the view drawn again, unless a form is open
+  // the batch changed, not by this page's hand: an open form follows it, else the view is drawn again (never under a text box in place)
+  const redraw = () => { formDraft?.follow(); if (!document.querySelector("#edit-form, #rename-form, #people-form, #admins-form, .detail .editing, .detail [data-inline] :is(input, textarea)")) app.rerender(); };
+  addEventListener("storage", e => {                   // another tab's batch: never saved over
     if (e.key !== K.stage) return;
     stage = { ...emptyStage(), ...load(K.stage, {}) };
-    if (S.ready) { preview(); if (!document.querySelector("#edit-form, #rename-form, #people-form, #admins-form")) app.rerender(); }
+    if (S.ready) { preview(); redraw(); }
   });
   const count = () => Object.keys(stage.cards).length + Object.keys(stage.people).length + (stage.admins ? 1 : 0) + Object.keys(stage.profiles).length + Object.keys(stage.decks).length + Object.keys(stage.terms).length;
 
@@ -1180,7 +1201,7 @@ export function createEditor(app) {
     if (!c) return;
     if (!me) { openHub(`Sign in to edit ${c.name}.`, () => openForm(id, { draft: restored, focus })); return; }
     if (!skipRecs && [c, ...groupOf(c)].some(x => x.details && !recs.has(x.id))) { withRecs(c, failed => openForm(id, { draft: restored, focus, skipRecs: !!failed })); return; }
-    const view = partsView(c);
+    let view = partsView(c);
     colorMenu?.destroy(); colorMenu = null;
     partForm = view ? { c, view, deleted: new Set(view.list.filter(x => x.deleted).map(x => x.key)), drops: new Set(), added: !!view.added, last: null } : null;
     app.modal.innerHTML = formHtml(c);
@@ -1228,7 +1249,7 @@ export function createEditor(app) {
     };
     // drafts: the inputs that differ from how the form opened, a moment after each key; an older one is offered first
     const start = draft.readValues(form), setCreatures = rows => {
-      if (!rows) { if (!document.getElementById("ef-creatures-box").hidden) creatureAction("remove", c); return; }
+      if (!rows) { while (!document.getElementById("ef-creatures-box").hidden) creatureAction("remove", c); return; }
       document.getElementById("ef-creatures").innerHTML = rows.map((r, i) => creatureRow(Object.fromEntries(STATS.map((k, j) => [k, r[j] === "" ? null : r[j]])), i, c)).join("");
       if (document.getElementById("ef-creatures-box").hidden) { document.getElementById("ef-creatures-box").hidden = false; document.getElementById("ef-single").hidden = true;
         for (const b of document.querySelectorAll("[data-creature]")) b.hidden = b.dataset.creature === "split"; }
@@ -1250,7 +1271,25 @@ export function createEditor(app) {
     else if (offered && Object.keys(offered).length) { form.insertAdjacentHTML("afterbegin", draft.offerHtml(offered, older.at, Date.now(), draft.movedSince(older, start))); keepOld = older; }
     else if (older) cardDrafts.drop(c.id);                                 // the batch has it already
     let found = cardDrafts.snap(c.id);              // the draft as the dialog found it: Cancel puts it back (only Discard, a save or a publish lose it)
-    formDraft = { flush: () => autosave.flush(), discard: () => { autosave.cancel(); cardDrafts.back(c.id, found); } };
+    let repaint = null;                             // the image previews (preview.js)
+    const follow = () => {                         // the inputs not typed in here, as the batch has them now
+      if (!form.isConnected) return;
+      const now = draft.readValues(form), next = partForm && partsView(c), box = k => P.PART + k;
+      for (const b of partForm ? view.list : []) if (partForm.deleted.has(b.key) !== b.deleted) now[box(b.key)] = null;   // deleted or put back here: typed
+      const fresh = draft.readValues(new DOMParser().parseFromString(formHtml(c), "text/html").getElementById("edit-form"));
+      const { creatures, ...rest } = draft.following(start, now, fresh, Object.fromEntries((partForm ? view.list : []).map(b => [box(b.key), b.field])));
+      if (next) {
+        const typed = k => now[box(k)] !== start[box(k)];
+        for (const b of next.list) if (!typed(b.key)) partForm.deleted[b.deleted ? "add" : "delete"](b.key);
+        if (!typed(P.ADD) && partForm.added === !!view.added) partForm.added = !!next.added;
+        view = partForm.view = next;
+      }
+      if (creatures !== undefined) { setCreatures(creatures); start.creatures = creatures; }
+      draft.fillValues(form, rest, { art: setArt }); Object.assign(start, rest);
+      update(); repaint?.();
+      if (Object.keys(draft.changed(draft.readValues(form), start)).length) typing();   // a publish drops the fields' drafts
+    };
+    formDraft = { flush: () => autosave.flush(), discard: () => { autosave.cancel(); cardDrafts.back(c.id, found); }, follow };
     form.addEventListener("input", e => {
       if (!e.isComposing && e.target.matches?.("[data-part], [data-flag-why], #ef-name, #ef-ability, #ef-note")) P.straighten(e.target);   // straight apostrophes as typed or pasted (owner 10-25)
       if (e.target.dataset?.flagWhy && e.target.value.trim()) document.getElementById(`ef-flag-${e.target.dataset.flagWhy}`).checked = true;   // a reason sets its flag
@@ -1331,7 +1370,7 @@ export function createEditor(app) {
       swatches: () => S.data.swatches, statuses: () => S.statuses, base: (f, text) => TC.inkOf(c, f, text),
     });
     update();
-    app.formOpened({ form, card: c, read: () => readForm(c), base: baseOf(c) });   // the image previews (preview.js)
+    repaint = app.formOpened({ form, card: c, read: () => readForm(c), base: () => baseOf(c) });
     if (partForm) paintBoxes();
     first()?.focus();
     if (restored) autosave.run();
@@ -1663,8 +1702,8 @@ export function createEditor(app) {
   const opFields = op => [...Object.keys(op.set || {}), ...Object.keys(op.set?.parts || {}).map(k => P.PART + k), ...(op.unset || []), ...(op.author !== undefined ? ["author"] : []),
     ...(op.ban ? ["banned", "ban-group", "ban-reason"] : []), ...(op.rename !== undefined ? ["rename"] : [])];
   const dropDrafts = ops => { for (const op of ops) cardDrafts.drop(op.id, opFields(op)); };
-  async function publish(message) {
-    const ops = Object.values(stage.cards), people = stage.people, F = files();
+  async function publish(message) {                 // -> {sha, note (someone else's boxes replaced)}
+    const took = structuredClone(stage), ops = Object.values(took.cards), people = took.people, F = files();   // what is staged meanwhile stays
     const at = new Date().toISOString().replace(/\.\d+Z$/, "Z");
     const edits = {};
     const clashes = new Map();                     // boxes someone else edited since they were staged: "op name: layer"
@@ -1672,31 +1711,31 @@ export function createEditor(app) {
     if (ops.some(o => Object.keys(o.set).length || o.unset.length || o.rename !== undefined)) edits[F.edits] = t => editsFile(t, ops, at, me.login, F.edits, clash);
     if (ops.some(o => o.author !== undefined) || Object.keys(people).length) edits[F.authors] = t => authorsFile(t, ops, people);
     if (ops.some(o => o.ban)) edits[F.banlist] = t => banFile(t, ops);
-    if (stage.admins) edits[F.admins] = t => [...(t ?? "").split("\n").filter(l => l.trim().startsWith("#")), ...stage.admins].join("\n") + "\n";
-    const foreign = Object.keys(stage.profiles).filter(l => !mine(l));
+    if (took.admins) edits[F.admins] = t => [...(t ?? "").split("\n").filter(l => l.trim().startsWith("#")), ...took.admins].join("\n") + "\n";
+    const foreign = Object.keys(took.profiles).filter(l => !mine(l));
     if (foreign.length && !me.admin) throw new Error(`Only admins can publish someone else's profile (${foreign.join(", ")}): discard it from the batch.`);
-    const profiles = Object.fromEntries(Object.entries(stage.profiles).map(([l, p]) => [l, p && { ...p, updated: at }]));
+    const profiles = Object.fromEntries(Object.entries(took.profiles).map(([l, p]) => [l, p && { ...p, updated: at }]));
     for (const [login, p] of Object.entries(profiles)) edits[`${F.profiles}/${login}.json`] = t => (p ? profileFile(p) : t == null ? null : false);   // new, replaced or deleted
-    const others = Object.keys(stage.decks).filter(k => !mine(k.split("/")[0]));
+    const others = Object.keys(took.decks).filter(k => !mine(k.split("/")[0]));
     if (others.length && !me.admin) throw new Error(`Only admins can publish someone else's deck (${others.join(", ")}): discard it from the batch.`);
-    const decksOut = Object.fromEntries(Object.entries(stage.decks).map(([k, f]) => [k, f && { ...f, updated: at }]));
+    const decksOut = Object.fromEntries(Object.entries(took.decks).map(([k, f]) => [k, f && { ...f, updated: at }]));
     for (const [key, f] of Object.entries(decksOut)) edits[`${F.decks}/${key}.json`] = t => (f ? decks.fileText(f) : t == null ? null : false);   // site/decks/<owner>/<slug>.json
-    const termsOut = stage.terms;
+    const termsOut = took.terms;
     if (Object.keys(termsOut).length) edits[F.terms] = t => terms.termsFile(t, termsOut, { ...S.data.terms, ...sentTerms() }, (n, theirs) => clashes.set(`term ${n}`, theirs?.text || theirs?.see || "(deleted)"));
     const names = ops.map(o => o.name);
-    const what = [...names, ...Object.entries(termsOut).map(([n, t]) => `term ${n}${t ? "" : " removed"}`), ...(Object.keys(people).length ? ["people"] : []), ...(stage.admins ? ["admins"] : []), ...Object.keys(profiles).map(l => `${l}'s profile`),
+    const what = [...names, ...Object.entries(termsOut).map(([n, t]) => `term ${n}${t ? "" : " removed"}`), ...(Object.keys(people).length ? ["people"] : []), ...(took.admins ? ["admins"] : []), ...Object.keys(profiles).map(l => `${l}'s profile`),
       ...Object.entries(decksOut).map(([k, f]) => (f ? (f.private ? `private deck ${k}` : `deck ${f.name || k}`) : `deck ${k} removed`))];   // a private deck's name stays out of the public commit message
     const got = {}, sha = await commitFiles(edits, message || (what.length > 3 ? `Website edits: ${what.length} changes` : `Website edit: ${what.join(", ")}`), got);
-    if (sha && clashes.size) app.toast(`Someone else edited ${clashes.size === 1 ? "this" : "these"} meanwhile; yours replaced theirs: ${[...clashes].map(([w, t]) => `${w} (theirs: “${t.length > 40 ? `${t.slice(0, 38)}…` : t}”)`).join(" · ")}`);
+    const note = sha && clashes.size ? `Someone else edited ${clashes.size === 1 ? "this" : "these"} meanwhile; yours replaced theirs: ${[...clashes].map(([w, t]) => `${w} (theirs: “${t.length > 40 ? `${t.slice(0, 38)}…` : t}”)`).join(" · ")}` : "";
     const sent = sentRecord() || {};
     if (sha) localStorage.setItem(K.sent, JSON.stringify({ at, committed: got.date, ops: [...sentOps(), ...ops], profiles: { ...sentProfiles(), ...profiles },
-      decks: { ...sentDecks(), ...decksOut }, people: { ...sentPeople(), ...people }, terms: { ...sentTerms(), ...termsOut }, deckNames: { ...(sent.deckNames || {}), ...stage.deckNames } }));   // no commit: no rebuild to wait for (the site already has it)
+      decks: { ...sentDecks(), ...decksOut }, people: { ...sentPeople(), ...people }, terms: { ...sentTerms(), ...termsOut }, deckNames: { ...(sent.deckNames || {}), ...took.deckNames } }));   // no commit: no rebuild to wait for (the site already has it)
     if (sha) soon();                                   // reloads when its build is live (fresh.js)
-    if (stage.admins) S.data.admins = stage.admins;
+    if (took.admins) S.data.admins = took.admins;
     dropDrafts(ops);                                     // published: their fields' drafts are done with
-    stage = emptyStage();
+    stage = leftOver(stage, took);
     save();
-    return sha;
+    return { sha, note };
   }
 
   // ---- revert (app.js "card-revert": a History or Image versions "Revert to this version"): a card's files as they were
@@ -1980,14 +2019,16 @@ export function createEditor(app) {
     "edit-dismiss-sent": () => { localStorage.removeItem(K.sent); preview(); app.rerender(); },
     "edit-publish": async el => {
       if (!me) { openHub("Sign in to publish."); return; }
-      const status = document.getElementById("edit-status"), msg = document.getElementById("edit-msg")?.value.trim();
-      el.disabled = true; status.textContent = "Publishing…";
+      const status = () => document.getElementById("edit-status"), msg = document.getElementById("edit-msg")?.value.trim();   // null: the review dialog was closed
+      el.disabled = true; status().textContent = "Publishing…";
       try {
-        const sha = await publish(msg);
+        const { sha, note } = await publish(msg);
+        if (!status()) { app.toast([sha ? "Published: the website shows it in about a minute" : "Nothing to publish: GitHub already has these edits", note].filter(Boolean).join(". ")); redraw(); return; }
         app.showDialog((sha ? `<h3>Published</h3><p>Commit <a href="https://github.com/${esc(S.data.repo)}/commit/${sha}" target="_blank" rel="noopener">${sha.slice(0, 7)}</a>. The website shows it in about a minute, the new card picture a minute or two after; the bot has it within minutes.</p>`
           : "<h3>Nothing to publish</h3><p>GitHub already has these edits: nothing changed.</p>"));
+        if (note) app.toast(note);
         app.rerender();
-      } catch (err) { el.disabled = false; status.textContent = `Not published: ${err.message}`; }
+      } catch (err) { const s = status(), t = `Not published: ${err.message}`; el.disabled = false; if (s) s.textContent = t; else app.toast(t); }
     },
     "edit-signout": () => { signOut(); app.closeModal(); app.toast("Signed out"); app.rerender(); },
     "pw-set": () => openPassword("set", { next: () => openHub() }),
