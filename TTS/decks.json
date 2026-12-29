@@ -20,9 +20,11 @@
       "card_list": [
         "Creatures/Cuphead/5 Stars/Chef_Saltbaker.png",
         "Creatures/Fnaf/5 Stars/The_Man_Behind_The_Slaughter.png",
+        "Creatures/Isaac/5 Stars/Tainted_Cain.png",
         "Creatures/Kirby/5 Stars/Butterfly.png",
         "Creatures/Kirby/5 Stars/Marx.png",
         "Creatures/Kirby/5 Stars/Star_Dream.png",
+        "Creatures/Other/5 Stars/Beholster.png",
         "Creatures/Other/5 Stars/Leshy.png",
         "Creatures/Other/5 Stars/Michael.png",
         "Creatures/Other/5 Stars/The_Forbidden_One.png",
@@ -55,12 +57,14 @@
         "Creatures/Everhood/4 Stars/Green_Mage.png",
         "Creatures/FTL/4 Stars/The_Kestrel.png",
         "Creatures/Hollow Knight Silksong/4 Stars/Shakra.png",
+        "Creatures/Isaac/4 Stars/Tainted_Forgotten.png",
         "Creatures/Kirby/4 Stars/Grand_Doomer.png",
         "Creatures/Monkey D Folder/4 Stars/Funky_D_Luffy.png",
         "Creatures/Monkey D Folder/4 Stars/Monkey_D_Goofy.png",
         "Creatures/Monkey D Folder/4 Stars/Monkey_D_Vour.png",
         "Creatures/Omori/4 Stars/Acrophobia.png",
         "Creatures/Other/4 Stars/Astr_Meiana.png",
+        "Creatures/Other/4 Stars/John_Ward.png",
         "Creatures/Other/4 Stars/Quote.png",
         "Creatures/Other/4 Stars/Sonic.png",
         "Creatures/Pandas/4 Stars/Pandevourer.png",
@@ -89,6 +93,7 @@
         "Creatures/In Sound Mind/3 Stars/The_Shade.png",
         "Creatures/Isaac/3 Stars/Tainted_Jacob.png",
         "Creatures/Isaac/3 Stars/Tainted_Lazarus.png",
+        "Creatures/Isaac/3 Stars/Tainted_Lilith.png",
         "Creatures/Kirby/3 Stars/Retro_Kirby.png",
         "Creatures/Mario/3 Stars/Bobbery.png",
         "Creatures/Mario/3 Stars/Flurrie.png",
@@ -100,7 +105,6 @@
         "Creatures/Other/3 Stars/Elmadan.png",
         "Creatures/Other/3 Stars/Empress_Bulblax.png",
         "Creatures/Other/3 Stars/Grimora.png",
-        "Creatures/Other/3 Stars/John_Ward.png",
         "Creatures/Other/3 Stars/Niko.png",
         "Creatures/Other/3 Stars/Puzzled_Cat.png",
         "Creatures/Other/3 Stars/The_Last_Cabbage_Merchant.png",
@@ -333,7 +337,6 @@
         "Items/Equip/1 Stars/Lazy_Worm.png": 1,
         "Items/Equip/1 Stars/Leaf_Shield.png": 1,
         "Items/Equip/1 Stars/Pillow.png": 1,
-        "Items/Equip/1 Stars/Steady_Body.png": 1,
         "Items/Heal/1 Stars/Ingredient_Desert_Limes.png": 1
       }
     },
@@ -832,7 +835,6 @@
         "Items/Equip/1 Stars/Lazy_Worm.png": 1,
         "Items/Equip/1 Stars/Leaf_Shield.png": 1,
         "Items/Equip/1 Stars/Pillow.png": 1,
-        "Items/Equip/1 Stars/Steady_Body.png": 1,
         "Items/Heal/1 Stars/Ingredient_Desert_Limes.png": 1
       }
     },
@@ -955,7 +957,6 @@
         "Items/Equip/1 Stars/Leaf_Shield.png",
         "Items/Equip/1 Stars/Pillow.png",
         "Items/Equip/1 Stars/Shellphone.png",
-        "Items/Equip/1 Stars/Steady_Body.png",
         "Items/Heal/1 Stars/Bolts_and_Screws.png",
         "Items/Heal/1 Stars/Candy_Corn.png",
         "Items/Heal/1 Stars/Monster_Meat.png",
@@ -970,8 +971,7 @@
         "Items/Equip/1 Stars/Grubsong.png": 1,
         "Items/Equip/1 Stars/Leaf_Shield.png": 1,
         "Items/Equip/1 Stars/Pillow.png": 1,
-        "Items/Equip/1 Stars/Shellphone.png": 1,
-        "Items/Equip/1 Stars/Steady_Body.png": 1
+        "Items/Equip/1 Stars/Shellphone.png": 1
       }
     },
     "c86c21": {
@@ -1005,6 +1005,7 @@
         "Items/Equip/2 Stars/Iron_Sword.png",
         "Items/Equip/2 Stars/Man-Serpent's_Shield.png",
         "Items/Equip/2 Stars/Spiralhorn_Shield.png",
+        "Items/Equip/2 Stars/Steady_Body.png",
         "Items/Equip/2 Stars/Thorns_of_Agony.png",
         "Items/Equip/2 Stars/Tomorrow_I'll.png",
         "Items/Heal/2 Stars/A_Snack.png",
@@ -1012,6 +1013,7 @@
         "Items/Heal/2 Stars/A_Snack3.png",
         "Items/Heal/2 Stars/All-Purpose_Medical_Kit.png",
         "Items/Heal/2 Stars/All-Purpose_Medical_Kit2.png",
+        "Items/Heal/2 Stars/Chicken.png",
         "Items/Heal/2 Stars/Grapes.png",
         "Items/Heal/2 Stars/Ingredient_Gnome_Berries.png",
         "Items/Heal/2 Stars/Ingredient_Icy_Sugar_Cubes.png",
@@ -1023,7 +1025,6 @@
         "Items/Heal/2 Stars/Regeneration_Potion2.png",
         "Items/Heal/2 Stars/Snow_Bunny.png",
         "Items/Heal/2 Stars/Strawberry_Shortcake.png",
-        "Items/Heal/2 Stars/Chicken.png",
         "Items/Heal/2 Stars/Thunder_Thighs.png",
         "Items/Heal/2 Stars/Watermelon.png",
         "Items/Infliction/2 Stars/Bag_of_Evil.png",
