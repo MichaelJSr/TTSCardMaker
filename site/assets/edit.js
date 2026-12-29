@@ -683,7 +683,6 @@ export function createEditor(app) {
     const add = partEl(P.ADD), added = f.added && add ? add.value : null;
     return { values, deleted: f.deleted, added, drops: f.drops };
   }
-  const rowsOf = t => Math.min(10, Math.max(1, String(t ?? "").split("\n").length));
   function boxHtml(b, view, many) {
     const fx = b.kind === "ability" ? P.fxOf(view.rec, b.part) : [], k = esc(b.key);
     const warn = b.state === "stale" && b.edit ? `<div class="part-warn">⚠ Photoshop changed this layer after your edit: it will be skipped. Photoshop now: “${esc(b.part.text)}” Yours: “${esc(b.edit.delete ? "(delete the layer)" : b.edit.text)}”
@@ -693,7 +692,7 @@ export function createEditor(app) {
     const follow = P.followHtml(b.part);
     return `<div class="part-box${b.deleted ? " deleted" : ""}" data-part-box="${k}" data-kind="${b.kind}">
       <div class="part-head"><label for="ef-part:${k}">${esc(b.label)}</label>${P.sharedHtml(b.part, view.picture)}${many ? `<button type="button" class="ghost part-del" data-part-del="${k}">Delete layer</button>` : ""}</div>
-      <textarea id="ef-part:${k}" class="part-text" rows="${rowsOf(b.start)}" spellcheck="true"${b.kind === "title" ? "" : " data-tokens"} data-part="${k}" aria-label="${esc(b.label)}">${esc(b.start)}</textarea>
+      <textarea id="ef-part:${k}" class="part-text" rows="1" spellcheck="true"${b.kind === "title" ? "" : " data-tokens"} data-part="${k}" aria-label="${esc(b.label)}">${esc(b.start)}</textarea>
       <p class="part-gone">Will be DELETED from the PSD${fx.length ? `, with ${esc(fx.map(x => `‘${x.split("/").pop()}’`).join(", "))}` : ""}. <button type="button" class="ghost" data-part-undo="${k}">Undo</button></p>
       ${warn}${follow ? `<p class="muted part-note">${follow}</p>` : ""}</div>`;
   }
@@ -1203,6 +1202,7 @@ export function createEditor(app) {
         if (join) join.textContent = `These boxes make: “${made}”${made && made !== c.name ? " (the name on the site once a title edit is published)" : ""}`;
         paintBoxes();
       }
+      for (const el of form.querySelectorAll("textarea[data-part], #ef-ability")) P.fitBox(el);
       const notes = lastRead?.notes || [];
       document.getElementById("ef-summary").innerHTML = (op.error ? `<span class="err">${esc(op.error)}.</span> ` : "") + (lines.length ? `<b>${lines.length} change${lines.length > 1 ? "s" : ""}:</b> ${lines.map(esc).join(" · ")}` : "No changes yet.")
         + (notes.length ? ` <span class="part-warn">${notes.map(esc).join(" · ")}</span>` : "");
@@ -1237,10 +1237,8 @@ export function createEditor(app) {
     let found = cardDrafts.snap(c.id);              // the draft as the dialog found it: Cancel puts it back (only Discard, a save or a publish lose it)
     formDraft = { flush: () => autosave.flush(), discard: () => { autosave.cancel(); cardDrafts.back(c.id, found); } };
     form.addEventListener("input", e => {
-      const box = e.target.closest?.("[data-part]");
       if (!e.isComposing && e.target.matches?.("[data-part], [data-flag-why], #ef-name, #ef-ability, #ef-note")) P.straighten(e.target);   // straight apostrophes as typed or pasted (owner 10-25)
       if (e.target.dataset?.flagWhy && e.target.value.trim()) document.getElementById(`ef-flag-${e.target.dataset.flagWhy}`).checked = true;   // a reason sets its flag
-      if (box) box.rows = rowsOf(box.value);      // the box grows with its lines
       const k = e.target.dataset?.ck;              // a shared bar: every creature's cell
       if (c.creatureBars?.shared?.includes(k)) for (const i of form.querySelectorAll(`#ef-creatures [data-ck="${k}"]`)) i.value = e.target.value;
       update(); typing();
@@ -1269,7 +1267,7 @@ export function createEditor(app) {
       if (artBtn) { artAction(artBtn.hasAttribute("data-art-remove") ? artBtn : null); update(); typing(); return; }
       const pb = partForm && e.target.closest("[data-part-del], [data-part-undo], [data-part-ps], [data-part-redo], [data-part-skipped], [data-part-add], [data-part-add-remove], [data-part-drop], [data-part-pic]");
       if (pb) {
-        const d = pb.dataset, box = k => view.list.find(x => x.key === k), set = (k, t) => { const el = partEl(k); if (el) { el.value = t; el.rows = rowsOf(t); el.focus(); } };
+        const d = pb.dataset, box = k => view.list.find(x => x.key === k), set = (k, t) => { const el = partEl(k); if (el) { el.value = t; el.focus(); } };
         if (d.partPic) { if (d.partPic !== c.id) { autosave.flush(); openForm(d.partPic); } return; }
         if (d.partDel) partForm.deleted.add(d.partDel);
         else if (d.partUndo) { partForm.deleted.delete(d.partUndo); partEl(d.partUndo)?.focus(); }

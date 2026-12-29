@@ -17,6 +17,28 @@ export function straighten(box) {
   if (a != null) box.setSelectionRange(a, b);
   return true;
 }
+const sized = new WeakMap();                       // a fitted box -> {text, w, h: as last sized, own: the height dragged to}
+let widths = null;                                 // a ResizeObserver, made on first use (node imports these helpers)
+/** A text box as tall as its text at its own width, at most `most` px (60% of the window), then it scrolls; never under
+ *  its rows or the height its editor dragged it to. Sized again when its width changes. */
+export function fitBox(box, most = innerHeight * 0.6) {
+  const was = sized.get(box) || { own: 0 }, text = box.value, w = box.offsetWidth;
+  if (was.text === undefined && globalThis.ResizeObserver) {
+    widths ??= new ResizeObserver(list => requestAnimationFrame(() => {
+      for (const { target } of list) if (target.isConnected) fitBox(target); else widths.unobserve(target);
+    }));
+    widths.observe(box);
+  }
+  if (!w || (was.text === text && was.w === w)) { sized.set(box, { ...was, text, w }); return; }   // no width: hidden
+  const own = was.h && box.style.height !== was.h ? box.offsetHeight : was.own, tops = [];
+  for (let p = box; p; p = p.parentElement) if (p.scrollTop) tops.push([p, p.scrollTop]);
+  Object.assign(box.style, { height: "auto", overflowY: "hidden" });   // hidden: no scroll bar narrows the lines
+  const rows = box.offsetHeight, need = box.scrollHeight + rows - box.clientHeight;
+  Object.assign(box.style, { height: `${Math.max(rows, own, Math.min(need, Math.round(most)))}px`, overflowY: "" });
+  for (const [p, y] of tops) if (p.scrollTop !== y) p.scrollTop = y;   // the page stays where it was
+  sized.set(box, { text, w, h: box.style.height, own });
+  if (was.h && was.h !== box.style.height) box.dispatchEvent(new Event("scroll"));   // the token list and the colour chip follow
+}
 
 /** The record's parts when it has boxes ({title, ability}), else null (the editor works as before). */
 export function partsOf(d) {

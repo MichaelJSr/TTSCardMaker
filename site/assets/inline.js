@@ -9,7 +9,7 @@ import { starsHtml, paintStars, stepValue } from "./stars.js";
 import { typeVocab, mountPalette, rowHtml } from "./palette.js";
 import { rawOf, restorable, offerHtml, later, movedSince } from "./drafts.js";
 import { renameButton, creaturesWith, statCap } from "./edit.js";
-import { straighten } from "./parts.js";
+import { fitBox, straighten } from "./parts.js";
 import { artList, artLabel } from "./art.js";
 import * as TC from "./textcolor.js";
 
@@ -172,8 +172,9 @@ function open(el, f, text = null) {               // text: a restored draft
   host.innerHTML = control(f, text ?? v);
   cur.ctl = host.querySelector("input, textarea");
   const save = cur.save, words = f === "name" || f === "ability" || f === "note";
-  cur.ctl.addEventListener("input", e => { if (words && !e.isComposing) straighten(e.target); save.run(); });   // straight apostrophes (owner 10-25)
+  cur.ctl.addEventListener("input", e => { if (words && !e.isComposing) straighten(e.target); if (f === "ability") fitBox(e.target); save.run(); });   // straight apostrophes (owner 10-25)
   if (text != null) save.run();
+  if (f === "ability") fitBox(cur.ctl);
   cur.ctl.focus(); if (f !== "ability" && text == null) cur.ctl.select();
 }
 function cancel(refocus) {                        // Esc, or nothing changed: what was typed goes, an older draft stays as it was
