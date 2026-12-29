@@ -2868,7 +2868,7 @@ function staysDown(R, sps, fits, now, measure, z) {
 }
 /** geoPlan's gone lines wrapped as the bake wraps them (psd_tools compose._greedy, not justified) over the card's own
  *  pens: kept words (word LCS) are the card's ink moved (moveInk), typed ones drawn at the card's letter steps.
- *  {dy, moves, paints}, or null: justified, blank or mixed-alignment lines, an FX word, a typed badge or icon, a pen
+ *  {dy, moves, paints}, or null: justified, blank or mixed-alignment lines, a word of fx, a typed badge or icon, a pen
  *  missing, a font far off, the card's own text not landing on its own lines, or a close break. */
 export function ownWrap(R, plan, now, paras, { measure, z, fx, icons, step, B, x0, x1 }) {
   const { was, lines: L, x: X, ink: I } = R, G = plan.gone, [qa, qb] = plan.paras;
@@ -3049,8 +3049,9 @@ export function geoDraw(ctx, { R, plan, card, box, fx, bare = null, cover = null
   const H = ctx.canvas.height, L = R.lines, now = String(text ?? "").replace(/\r/g, ""), B = bands(L, box);
   const step = lineStep(L, pitch);
   const runOf = sp => { const j = sp.b > sp.a ? sp.a : Math.max(0, sp.a - 1); return R.fr?.find(([s, e, , m]) => m && s <= j && j < e) || null; };   // the bake: the replaced text's font, an insertion the one before's
+  const fxs = fxSpans(R.was, fx), moving = j => fxs.some(([s, e]) => L[j].s < e && s < L[j].e);   // a line with an FX layer's word
   let fit = plan.splice && spliceFit(R, plan.splice, { measure, z, icons, fx, W, font: runOf(plan.splice) }), useBare = false;
-  if (!fit && plan.splice && bare && fx?.length && !fxSpans(R.was, fx).some(([s, e]) => s < plan.splice.b && plan.splice.a < e)) {   // FX words shift, unedited
+  if (!fit && plan.splice && bare && fxs.length && !fxs.some(([s, e]) => s < plan.splice.b && plan.splice.a < e)) {   // FX words shift, unedited
     fit = spliceFit(R, plan.splice, { measure, z, icons, fx: [], W, font: runOf(plan.splice) }); useBare = !!fit; }
   const pill = fit?.tag && pillAt(paras, now, fit.tag.at, fit.tag);   // a badge's new pill alone, or an icon
   if (pill && !pill.length) fit = null;
@@ -3064,6 +3065,11 @@ export function geoDraw(ctx, { R, plan, card, box, fx, bare = null, cover = null
   }
   if (!sps && only) return "";
   let drawn = null, ow = null, x0 = box[0], x1 = box[2];
+  if (!sps) {                                         // the bake's wrap: the card's own words moved, FX words too, unedited
+    const loose = bare && fxs.length && fx.every(w => count(now, w) === count(R.was, w));
+    ow = ownWrap(R, plan, now, paras, { measure, z, fx: loose ? [] : fx, icons, step, B, x0, x1 });
+    useBare = !!ow && [...plan.gone, ...(ow.dy ? plan.after : [])].some(moving);
+  }
   if (sps) {
     const pad = Math.max(...fits.map(f => Math.abs(f.dp) + Math.abs(f.ds))), own = new Set(sps.map(sp => sp.i));
     x0 -= pad; x1 += pad;
@@ -3071,14 +3077,13 @@ export function geoDraw(ctx, { R, plan, card, box, fx, bare = null, cover = null
         return [pills[n] ? [{ pieces: pills[n] }] : f.segs ? (run ? [{ pieces: segPieces(f, at, o) }] : []) : run ? [{ pieces: runPieces(paras, now, at, at + run.length, o?.[3] || measure, f.z, f.hx).map(p => (o ? { ...p, fam: o[2] } : p)) }] : [], { at: () => f.xa + f.dp, base: L[i].base, hx: look.hx * f.hx, z: f.z }]; }),
       moves: [...L.flatMap((_, j) => (own.has(j) ? [] : [[[x0, B[j][0], x1, B[j][1]], 0, 0]])),
         ...sps.flatMap(({ i }, n) => [[[x0, B[i][0], fits[n].cutA, B[i][1]], fits[n].dp, 0], [[fits[n].cutB, B[i][0], x1, B[i][1]], fits[n].ds, 0]])] };
-  } else if ((ow = ownWrap(R, plan, now, paras, { measure, z, fx, icons, step, B, x0, x1 }))) {   // the bake's wrap: the card's own words moved
+  } else if (ow) {
     if (ow.dy > 0 && !grow) return "";
     drawn = { paints: ow.paints.map(([lines, o]) => [lines, { ...o, hx: look.hx * o.hx }]),
       moves: [...plan.keep.map(j => [[x0, B[j][0], x1, B[j][1]], 0, 0]), ...ow.moves, ...plan.after.map(j => [[x0, B[j][0], x1, B[j][1]], 0, ow.dy])] };
   } else {
     const { lines, ref, base, dy } = geoLines(R, plan, paras, now, z, measure, step), G = plan.gone, at = justAt(ref);
     if (dy > 0 && !grow) return "";                 // more lines where the bake would shrink the text
-    const fxs = fxSpans(R.was, fx), moving = j => fxs.some(([s, e]) => L[j].s < e && s < L[j].e);   // a line with an FX layer's word
     if (dy && !bare && plan.after.some(moving)) return "";   // that word would move: no plate without its layer
     const flat = s => s.replace(/\s+/g, " ").trim(), was = G.map(j => flat(R.was.slice(L[j].s, L[j].e))), got = lines.map(l => flat(l.pieces.map(p => p.text ?? p.src ?? "").join("")));
     let h = 0; while (h < G.length && h < lines.length && was[h] && got[h] === was[h]) h++;   // wrapped as the card's: its own lines

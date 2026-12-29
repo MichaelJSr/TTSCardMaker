@@ -654,6 +654,8 @@ Paths relative to /Users/michaelsrouji/Desktop/TTSCardMaker/site. Plain ES modul
   over a title or Ability layer, a PNG per layer: Papyrus's spaghetti, Warcraftian Druid's form icons, Leshy's antlers)
   go back over the new letters as the bake leaves them (`putCover`), and moved words never take them along (`moveInk`);
   new letters under one past the old lines' ink say "runs past its place on the card".
+  Status words drawn by effect layers (2026-12-28, 42 cards): an Ability edit that re-wraps their lines moves each with its
+  glow, as the bake does (`geoDraw`, `ownWrap`), onto the plate's crop without those layers; an edited one is retyped plain.
   A title in the picture (parts.js `titleInPicture`, the dialog's note) isn't drawn either. Stars and types: section 23.
   An added ability ("+ Add an ability", 2026-11-13): the details' `addRoom` (build_site from AutoCroissant card_checks'
   `room`, ability_place's room rule on a card with no ability) is the box the bake puts it in (`partJobs` draws it
