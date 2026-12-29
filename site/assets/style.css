@@ -871,7 +871,8 @@ button.reset { font-size: 12px; padding: 2px 8px; color: var(--muted); }
 .site-plain { flex: 1 1 100%; display: flex; flex-direction: column; gap: 4px; } .site-plain[hidden] { display: none; }
 .site-plain input, .site-plain textarea { width: 100%; }
 @media (max-width: 640px) { .erow { grid-template-columns: 1fr; } }
-.review-item .actions { align-self: flex-start; flex-wrap: nowrap; margin: 0; }
+.review-item .actions { flex: none; align-self: flex-start; flex-wrap: nowrap; margin: 0; }
+@media (max-width: 640px) { .review-item { flex-direction: column; gap: 4px; } }
 /* sign in: Password | Token, and the password dialog (login.js) */
 .signin-modes { margin: 4px 0 10px; }
 .signin-form label:not(.check), .pw-form label:not(.check) { display: block; font-size: 13px; color: var(--ink-2); margin-top: 6px; }

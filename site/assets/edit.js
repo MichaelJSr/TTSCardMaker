@@ -1,5 +1,5 @@
 // Editing: staged in a batch, published as one commit to the card repo.
-import { esc } from "./text.js";
+import { esc, diffWords } from "./text.js";
 import { iconSet } from "./grid.js";
 import { decode as decodeDeck, encode as encodeDeck } from "./deck.js";
 import { validateProfile, profileFile, sameProfile, deckCode, profileHtml, LIMITS, PICKS, ITEM_KINDS, LOGIN_RE } from "./profile.js";
@@ -73,6 +73,14 @@ const FROM = { name: "PSD", stars: "PSD", types: "PSD", hp: "PSD", def: "PSD", a
 const show = v => (v == null || v === "" ? "—" : Array.isArray(v) ? (v.length ? v.map(x => (typeof x === "object" ? STATS.map(k => x[k] ?? "—").join("/") : x)).join(", ") : "—")
   : typeof v === "boolean" ? (v ? "yes" : "no") : typeof v === "object" ? flagsText(v) : String(v));
 const clip = s => (s.length > 48 ? `${s.slice(0, 45).trimEnd()}…` : s);
+/** A change's two sides clipped; a change past the clip: both from a word or two before it. */
+function clipPair(a, b) {
+  let p = 0; while (p < a.length && a[p] === b[p]) p++;
+  if (p < 44 || Math.max(a.length, b.length) <= 48) return [clip(a), clip(b)];
+  let q = p - 14; while (q > p - 30 && /\S/.test(a[q - 1])) q--;     // a word's start
+  return [a, b].map(s => `…${clip(s.slice(q))}`);
+}
+const DIFFED = ["name", "ability", "note"];        // Review marks their changed words
 /** A duplicate whose author is its original's; a variant picture keeps its own. */
 const follows = c => !!c.dup && !c.variantOf;
 const tidy = (f, v) => (FIELDS[f] === "bool" ? !!v : FIELDS[f] === "list" ? v || [] : FIELDS[f] === "flags" ? cleanFlags(v) : FIELDS[f] === "colors" ? TC.tidyColors(v) : FIELDS[f] === "sources" ? (artList({ art: v }).length ? artList({ art: v }) : null) : f === "dup_of" ? v || ""
@@ -176,6 +184,9 @@ export function mergeAuthor(op, v, published) {
   if (v === (published || "")) delete o.author; else o.author = v || null;
   return o;
 }
+/** An op's changed text boxes: [layer key, the field it is part of (undefined: not known)]. */
+const boxFields = op => [...Object.entries(op.set.parts || {}).map(([k, p]) => [k, p.field]),
+  ...(op.unset || []).filter(k => k.startsWith(P.PART)).map(k => k.slice(P.PART.length)).map(k => [k, k === P.ADD ? "ability" : op.partsBase?.[k]?.field])];
 /** op without one item: a field, "author" or "ban" (a reverted name goes back to the published one).
  *  "parts": the boxes, and the name/ability derived from them (fields: theirs, else the staged boxes' own). */
 export function withoutItem(op, item, name, fields = null) {
@@ -192,24 +203,28 @@ export function withoutItem(op, item, name, fields = null) {
     for (const f of derived) { delete o.set[f]; if (f === "name") o.name = name; }
   } else {
     delete o.set[item]; if (item === "name") o.name = name;
-    if ((item === "name" || item === "ability") && o.set.parts) {     // the boxes behind a derived field go with it
-      const keep = Object.fromEntries(Object.entries(o.set.parts).filter(([, p]) => p.field !== item));
+    if (item === "name" || item === "ability") {   // the boxes behind a derived field go with it
+      const mine = new Set(boxFields(op).filter(([, f]) => f === item).map(([k]) => k));
+      const keep = Object.fromEntries(Object.entries(o.set.parts || {}).filter(([k]) => !mine.has(k)));
       if (Object.keys(keep).length) o.set.parts = keep; else delete o.set.parts;
+      o.unset = o.unset.filter(k => !k.startsWith(P.PART) || !mine.has(k.slice(P.PART.length)));
     }
   }
   return o;
 }
-/** The review lines of an op against its published base b: [{item, text, short, psd}]; text is the review dialog's line,
- *  short the batch bar's ("SPD 4 → 5"), psd marks fields printed on the card image. */
-export function describeItems(op, b = {}, { byId } = {}) {
+/** The review lines of an op against its published base b: [{item, text, short, psd, sides}]; text is the review dialog's
+ *  line, short the batch bar's ("SPD 4 → 5"), psd marks fields printed on the card image, sides a text's [before, after].
+ *  shared: a PSD with several pictures keeps its "Text boxes" line (its revert takes every picture's text). */
+export function describeItems(op, b = {}, { byId, shared = false } = {}) {
   const src = k => (FROM[k] ? `the ${FROM[k]}` : "the default");
   const flagged = t => ({ item: "flags", text: `${LABEL.flags}: ${t}`, short: `${LABEL.flags}: ${clip(t)}` });
   const coloured = (a, v) => { const t = TC.colorsChange(a, v).join("; ") || `${LABEL.colors}: unchanged`;     // "Ability: 'Burning' coloured #ff7a1a"
     return { item: "colors", text: t, short: clip(t), printed: JSON.stringify(TC.colorsOf(a)) !== JSON.stringify(TC.colorsOf(v)) }; };
-  const items = Object.entries(op.set).filter(([k]) => k !== "parts").map(([k, v]) => { const from = show(value(b, k, byId)), to = show(v);
-    return k === "flags" ? flagged(flagsChange(value(b, k), v)) : k === "colors" ? coloured(value(b, k), v) : { item: k, text: `${LABEL[k]}: ${from} → ${to}`, short: `${LABEL[k]} ${clip(from)} → ${clip(to)}` }; });
+  const items = Object.entries(op.set).filter(([k]) => k !== "parts").map(([k, v]) => { const from = show(value(b, k, byId)), to = show(v), [x, y] = clipPair(from, to);
+    return k === "flags" ? flagged(flagsChange(value(b, k), v)) : k === "colors" ? coloured(value(b, k), v) : { item: k, text: `${LABEL[k]}: ${from} → ${to}`, short: `${LABEL[k]} ${x} → ${y}`, ...(DIFFED.includes(k) && { sides: [value(b, k) ?? "", v ?? ""] }) }; });
   const boxes = Object.keys(op.set.parts || {}).length, back = (op.unset || []).filter(k => k.startsWith(P.PART)).length;
-  if (boxes || back) { const t = `Text boxes: ${[boxes && `${boxes} changed`, back && `${back} back to the PSD`].filter(Boolean).join(", ")}`; items.push({ item: "parts", text: t, short: t }); }
+  const lined = f => f in op.set || (op.unset || []).includes(f);      // the field's own line says it
+  if (shared ? boxes || back : boxFields(op).some(([, f]) => !lined(f))) { const t = `Text boxes: ${[boxes && `${boxes} changed`, back && `${back} back to the PSD`].filter(Boolean).join(", ")}`; items.push({ item: "parts", text: t, short: t }); }
   for (const k of (op.unset || []).filter(k => !k.startsWith(P.PART))) { const p = show(psdValue(b, k, byId)); items.push(k === "flags" ? flagged(flagsChange(value(b, k), null)) : k === "colors" ? coloured(value(b, k), null) : { item: k, text: `${LABEL[k]}: back to ${src(k)} (${p})`, short: `${LABEL[k]} back to ${src(k)} (${clip(p)})` }); }
   if (op.author !== undefined) { const t = `Author → ${op.author || "(from git)"}`; items.push({ item: "author", text: t, short: t }); }
   if (op.ban) { const t = op.ban.banned ? `Banned: ${op.ban.group}, ${op.ban.reason || "no reason"}` : "Unbanned"; items.push({ item: "ban", text: t, short: t }); }
@@ -974,7 +989,7 @@ export function createEditor(app) {
     return op;
   }
   let lastRead = null;                             // readForm's parts reading (texts, derived), for routeOps
-  const items = op => { const c = find(op.id); return describeItems(op, c ? baseOf(c) : {}, { byId: S.byId }); };
+  const items = op => { const c = find(op.id); return describeItems(op, c ? baseOf(c) : {}, { byId: S.byId, shared: !!c && groupOf(c).length > 1 }); };
   const describe = op => items(op).map(x => x.text);
   // ---- single fields, staged in place (inline.js): merged into the card's op, so the form and the bar see one batch
   const opFor = c => (stage.cards[c.id] ? structuredClone(stage.cards[c.id]) : { id: c.id, key: c.key, name: baseOf(c).name, set: {}, unset: [] });
@@ -1785,7 +1800,7 @@ export function createEditor(app) {
   function reviewHtml(note = "") {
     const ops = Object.values(stage.cards), people = Object.entries(stage.people);
     return `<h3>Unpublished changes</h3>
-      ${ops.map(op => `<div class="review-item"><div><a href="#/card/${op.id}"><b>${esc(op.name)}</b></a><ul>${describe(op).map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>
+      ${ops.map(op => `<div class="review-item"><div><a href="#/card/${op.id}"><b>${esc(op.name)}</b></a><ul>${items(op).map(x => `<li>${x.sides ? `${LABEL[x.item]}: ${diffWords(...x.sides)}` : esc(x.text)}</li>`).join("")}</ul></div>
         <div class="actions"><button type="button" class="ghost" data-action="edit-card" data-id="${op.id}">Edit</button><button type="button" class="ghost" data-action="edit-discard" data-id="${op.id}">Discard</button></div></div>`).join("")}
       ${stage.admins ? `<div class="review-item"><div><b>Admins</b><ul><li>${esc(stage.admins.join(", "))}</li></ul></div><div class="actions"><button type="button" class="ghost" data-action="edit-discard-admins">Discard</button></div></div>` : ""}
       ${people.length ? `<div class="review-item"><div><b>People</b><ul>${people.map(([g, d]) => `<li>${esc(g)} shown as ${esc(d)}</li>`).join("")}</ul></div><div class="actions"><button type="button" class="ghost" data-action="edit-discard-people">Discard</button></div></div>` : ""}
