@@ -1,8 +1,8 @@
 {
  "about": "The rulebook's TTS PDF, printed from the website's #/rules/print by AutoCroissant commands/rulebook_pages.py (Card sync); the chapters are site/rulebook. sha: each page's pixels (the PDF is printed again when one changes). tts_save puts the PDF in the save's Rulebooks bag.",
  "pdf": "Rulebook.pdf",
- "key": "69f5f1af976b00936cb3017ff1ac910c9b839ff1527cbcf923be599182479a27",
- "pre": "4c8822e2ab8371ccf0f593cdc42f620bf95c8975967dc1402785f70fe42252e2",
+ "key": "9d7aabb091cdbdbdd633acf06bef34f743967d1f456ef8915a5b273e25083b59",
+ "pre": "a3c7652726db376a365a948b6851b94dd1749624ba4faabf61defdbe88eb6c51",
  "pages": [
   {
    "name": "Cover",
@@ -18,7 +18,7 @@
   {
    "name": "Getting Started",
    "num": "1",
-   "sha": "5379214a0f78397a76f78a1082e85e257f4787c7ab72ec3190bbbcddd9a21a3e",
+   "sha": "9b5aa17ea7e4fcdb028424c4769910cbef106dc90882a90fa607002fb49f3282",
    "t": "GETTING STARTED WELCOME TO IMPOSSIBILITY SIM! Thank you so much for playing! We're very happy to have you with us today. This handy little book will run through the rules to get you started with our little card game. We hope you have fun! TO WIN: Defeat all of your opponent's creatures, while making sure they don't defeat all of yours! Players accomplish this by using their own CREATURES and ITEMS to attack and protect. Computer Virus Grey Prince Zote OMORI CREATURES: This game lives and breathes by them. Defeat your opponent's while protecting your own. Above all else, make sure to follow the “Don't be stupid” rule! While reading is helpful, this card game can often seem like it gets complicated, fast. Rather than trying to memorize all of the mechanics and concepts before your first game, it is both encouraged and expected to jump straight into a test match against an experienced player. Make sure to ask questions about mechanics and interactions that are unclear. This game is still in beta and is always being tested, so your feedback is highly appreciated! 1",
    "h": [
     "TO WIN:"
@@ -385,7 +385,7 @@
   {
    "name": "Status Effects 2",
    "num": "19.2",
-   "sha": "db9cce11827b0bc13f44e08a4c3b11da84bcf93144c93ed0094de2eb2c86dfea",
+   "sha": "4a8b6bd3f56232f390eee9b518ecbc30cc105d158db8dc0ea5afe2d86c316681",
    "t": "STATUS EFFECTS 2 SYNTAX Statuses are formatted like \"[X]T[Y] [Status]\", where X is duration and Y is stacks. For example, \"5T1 Poison\" means 5 turns of 1 stack of Poison. TYPES Standard status effects can only have one instance of themselves applied to a single creature. [buff] [debuff] Stacking status effects can have any number of themselves applied. [buffstack] [debuffstack] Peppy This buff can be applied many times, stacking up to gain a lot of speed. 10 stacks = +10 SPD. Withering This debuff cannot be stacked. Applying it again only sets its duration to the longest one. DURATION When a status effect is stacked/upgraded/reapplied, set the duration to the longest lasting of the applications. Frozen made by an upgrade always lasts 1 turn. UPGRADABLE [DEBUFFUPGRADE] Certain status effects upgrade themselves when applied, Ex: Smoldering + Smoldering -> Burning Smoldering/Burning + Burning -> Blazing Chilled + Chilled -> Frostbite Chilled/Frostbite + Frostbite -> 1 turn of Frozen Sickness + Sickness -> Plague A creature already inflicted with Frozen/Blazing/Plague can't have the prior debuffs reapplied onto them, except to refresh the duration (need to upgrade to refresh duration). Smoldering → Burning → Blazing Chilled → Frostbite → Frozen Sickness → Plague 19.2",
    "h": [
     "SYNTAX",
