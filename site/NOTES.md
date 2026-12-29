@@ -2037,4 +2037,5 @@ reloaded"), on with or without the first screen (§31). Not the first screen: ed
 - A Rulebook search that is a term or one of its spellings (terms.js `termNamed`) shows its words and section's link above the
   chapters (app.js `bookTerm`); the bot's /query and /query_rulebook read the same from cards.json `terms` (`term_words`).
 - TTS: Global.lua `abilitySpots` merges a card's `w` into its coloured pieces; when the hover rows are too few the last terms go without, never a
-  status, tag or type.
+  status, tag or type. The rulebook panel's search (`listPages`) shows a term's words first, on its section's page (tts.json
+  `spellings`, `sections`).

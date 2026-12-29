@@ -4934,7 +4934,8 @@ def tts_details(cards, chapters, icons, tag_table, palette=None, terms=None):
     Find a card's words too) and its ability's word colours (ac: tts_words, palette: text_palette's, the site's); with
     the types', tags' and statuses' meanings (a status's path: p, its colour: c, the rule its Card details line shows,
     its words' colours too (xc), and on hover: x), a type's own colour (ic: its icon's in dist, icon_ink, or TYPE_INK's,
-    in tts_seen's shade), the terms the abilities print (terms: read_terms'; a card's places: w, tts_terms) and the
+    in tts_seen's shade), the terms (read_terms'; a card's places: w, tts_terms), what a rulebook search takes as one
+    (spellings: term_index's words), the section each stands on (sections: its chapter, its heading's words) and the
     chapters (their numbers find the PDF's pages). Hidden cards left out."""
     shown = [c for c in cards if not c.get("hidden")]
     palette = palette or text_palette(cards)
@@ -4944,7 +4945,8 @@ def tts_details(cards, chapters, icons, tag_table, palette=None, terms=None):
         if (f := icons[k].get("file")) and os.path.isfile(path := os.path.join(DIST, f)) and (ink := tts_seen(TYPE_INK.get(k) or icon_ink(path))):
             t["ic"] = ink
     links = name_links(shown, icons, tag_table)       # the cards a text names, as the site links them
-    index, used_terms = term_index(terms or {}), {}
+    terms = {n: t for n, t in (terms or {}).items() if t["x"]}
+    index = term_index(terms)
     typed = {w for k, t in types.items() if t["c"] in ("creature-types", "minions") for w in (k, t["n"].lower())}
     typed = re.compile(rf"(?<![A-Za-z])(?:{'|'.join(map(re.escape, sorted(typed, key=len, reverse=True)))})(?![A-Za-z])") if typed else None
     for c in shown:
@@ -4987,7 +4989,6 @@ def tts_details(cards, chapters, icons, tag_table, palette=None, terms=None):
             warn(f"{c['png']}: no TTS colours ({type(error).__name__}: {error})")
             colours = []
         said = tts_terms(text, index, icons, links, typed) if index else []
-        used_terms.update((w[1], game_words(terms[w[1]]["x"], icons)) for w in said)
         own = {(types.get(t) or {}).get("c") for t in map(norm, c.get("types") or [])}   # its types' chapters
         name = str(c["name"]).lower()
         aliases = {a.lower(): a for a in (c.get("aliases") or []) + (c.get("webAliases") or []) + (c.get("was") or []) if a.strip() and a.lower() not in name}
@@ -5001,7 +5002,10 @@ def tts_details(cards, chapters, icons, tag_table, palette=None, terms=None):
                                      cid == "minions" and any(o.get("type") == "minion" for _, o in refs))])) or None,
             "al": list(aliases.values()), "se": place.get(series_of(c)), "by": c.get("author"), "ac": colours, "w": said}.items() if v}
     return {"chapters": {c["id"]: {"num": c["num"], "title": c["title"]} for c in chapters}, "types": types,
-            "tags": dict(sorted(used_tags.items())), "statuses": dict(sorted(statuses.items())), "terms": dict(sorted(used_terms.items())), "cards": out_cards, "series": series}
+            "tags": dict(sorted(used_tags.items())), "statuses": dict(sorted(statuses.items())), "terms": {n: game_words(t["x"], icons) for n, t in terms.items()},
+            "spellings": {w.replace("\u2019", "'"): n for w, (n, _) in index[1].items()} if index else {},
+            "sections": {n: [cid, words.replace("-", " ")] for n, t in terms.items() for cid, _, words in [t.get("see", "").partition("/")] if words},
+            "cards": out_cards, "series": series}
 
 
 # ---- main ------------------------------------------------------------------------------------------

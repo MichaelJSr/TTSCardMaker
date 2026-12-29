@@ -11,7 +11,8 @@ teammate and come back when someone sits there, kept through a save and load; ot
 creature's or auxiliary creature's card (by its picture's folder) scaled 3,1,3 three frames after leaving a container, no
 other; turn markers cycle on a flip only; card details, the
 rulebook panel (a search lists the pages its words name first, then those with a section heading as typed (pages.json "h":
-"item shop" Shops), then those with them as whole words, then the rest; a word
+"item shop" Shops), then those with them as whole words, then the rest; a terms-index word (tts.json spellings) its words
+first, on its section's page; a word
 without punctuation also in the text without it: "nme" finds N.M.E.; a timing tag as typed: "(-1/1CD)" finds the book's
 −1/1CD, a numbered one no page holds its X row: "(3CD)" XCD; each row's lines within its button) and the card finder (aliases, plurals, "status effects", "1 star" the 1★ cards only, "food", a series
 word's start, every name typed with or without its punctuation listed first, cards where a word starts one of theirs before
@@ -1361,7 +1362,11 @@ def main():
     def keys(t):                                                             # headKeys: "N.M.E SHOP" -> "n.m.e shop", "nme shop", "n m e shop"
         low = t.replace("\u2212", "-").lower()
         return {" ".join(w for w in x.split(" ") if w) for x in (low, *(re.sub(r"[^a-z0-9 \x80-\U0010ffff]", g, low) for g in ("", " ")))}
-    def search(query):
+    def own_page(typed, d=details):                                          # the page of a term's section, or None
+        cid, section = (d.get("sections") or {}).get((d.get("spellings") or {}).get(typed.lower().replace("-", " "))) or ("", "")
+        num = str(int((d["chapters"].get(cid) or {}).get("num") or 0))       # "21", "21.2": its chapter's pages
+        return next((i for i, p in enumerate(pages) if p.get("num", "").split(".")[0] == num and any(section in keys(h) for h in p.get("h") or [])), None)
+    def search(query, d=details):
         words = query.replace("\u2212", "-").lower().replace("(", " ").replace(")", " ").split()   # "(1CD)" finds the drawn 1CD
         typed = " ".join(words)
         headed = lambda i: any(typed in keys(h) for h in pages[i].get("h") or [])   # a heading as typed
@@ -1373,7 +1378,12 @@ def main():
         text = lambda x, t: t if x in t or flat(x) != x else flat(t)            # a word without punctuation not in t: t flat
         hits = [i for i, t in enumerate(low) if words and (all(x in text(x, t) for x in words) or headed(i))]
         named = lambda i: all(re.search(rf"(?<![a-z0-9]){re.escape(x)}", (pages[i].get("name") or "").lower()) for x in words)
-        return sorted(hits, key=lambda i: (not named(i), not headed(i), not all(whole(x, text(x, low[i])) for x in words)))
+        own = own_page(typed, d)                                                # a term's page, with its words, first
+        return sorted({*hits, *([own] if own is not None else [])},
+                      key=lambda i: (i != own, not named(i), not headed(i), not all(whole(x, text(x, low[i])) for x in words), i))
+    def listing(ui=ui):                                                      # the pages listed: "p. 3  Name: ...", a term's "Term:  words  p. 3"
+        rows = [ui.text(f"Red_rb_g{i}") for i in range(1, slots + 1) if ui.on(f"Red_rb_g{i}")]
+        return [int(m[1] or m[2]) - 1 for r in rows if (m := re.search(r"\Ap\. (\d+)  |\sp\.\s(\d+)\Z", r))]
     w.call("rulebookSearch", red, " (P)")                    # the tag alone reads as its word, not a lone p
     alone = [ui.text(f"Red_rb_g{i}") for i in range(1, slots + 1) if ui.on(f"Red_rb_g{i}")]
     w.call("rulebookSearch", red, "perpetual")
@@ -1390,7 +1400,7 @@ def main():
                   "nme shop", "(-1/1CD)", "(3CD)"):
         w.call("rulebookSearch", red, query)
         hits = search(query)
-        listed = [int(ui.text(f"Red_rb_g{i}").split()[1]) - 1 for i in range(1, slots + 1) if ui.on(f"Red_rb_g{i}")]
+        listed = listing()
         title = ui.values.get("Red_rb_title")
         check(listed == hits[:slots] and (title == "Nothing found") == (not hits) and ("+" in (title or "")) == (len(hits) >= slots),
               f"search {query!r}: pages {[i + 1 for i in listed]} ({title})")
@@ -1413,9 +1423,9 @@ def main():
     wrong = []
     for h in heads:                                                          # each lists a page with it first, else its chapter's
         w.call("rulebookSearch", red, h)
-        listed = [int(ui.text(f"Red_rb_g{i}").split()[1]) - 1 for i in range(1, slots + 1) if ui.on(f"Red_rb_g{i}")]
+        listed = listing()
         words = h.lower().split()
-        top = listed and (h in (pages[listed[0]].get("h") or []) or all(re.search(rf"(?<![a-z0-9]){re.escape(x)}", pages[listed[0]]["name"].lower()) for x in words))
+        top = listed and (h in (pages[listed[0]].get("h") or []) or listed[0] == own_page(h) or all(re.search(rf"(?<![a-z0-9]){re.escape(x)}", pages[listed[0]]["name"].lower()) for x in words))
         if listed != search(h)[:slots] or not top:
             wrong.append((h, [i + 1 for i in listed[:3]]))
     if heads:
@@ -1423,9 +1433,26 @@ def main():
     syntax = next(i for i, p in enumerate(pages) if p.get("name") == "Status Effects 2")   # its "[X]T[Y]" row
     for query in ("2T1", "2T", "5T1", "1T1 Restrained", "2T1 Poison", "5T", "5t", "5T Poison"):   # as cards print it; "5T" starts "5T1"
         w.call("rulebookSearch", red, query)
-        listed = [int(ui.text(f"Red_rb_g{i}").split()[1]) - 1 for i in range(1, slots + 1) if ui.on(f"Red_rb_g{i}")]
+        listed = listing()
         others = [i for i in search(query.partition(" ")[2]) if i != syntax] if " " in query else []
         check(listed == [syntax] + others[:slots - 1], f"search {query!r}: Status Effects 2 first, then its other words' pages {[i + 1 for i in listed]}")
+    known = {**details, "terms": {"Life steal": "Heals <i>.", "Status effect": "A buff or debuff."}, "sections": {"Life steal": ["damage-types", "life steal"]},
+             "spellings": {"life steal": "Life steal", "lifesteal": "Life steal", "de buff": "Status effect", "status effect": "Status effect"}}
+    w9 = World(script, {"ObjectStates": [book("")]}, [])   # a term: its words first; the click: its section, else the first page found
+    w9.seat("Red")
+    w9.g.onLoad("")
+    w9.wait.flush()
+    w9.respond(json.dumps(known), pages_text)
+    w9.call("openRulebook", "Red")
+    life, effect = own_page("life steal", known), "Status effect:  A buff or debuff."
+    for query, words, to in (("Lifesteal", f"Life steal:  Heals <<b></b>i>.  p. {(life or 0) + 1}", life), ("status effect", effect, search("status effect", known)[0]),
+                             ("de-buff", effect, None), ("hand", None, search("hand", known)[0])):
+        w9.call("rulebookSearch", w9.players["Red"], query)
+        w9.log.clear()
+        w9.call("rulebookGo", w9.players["Red"], None, "Red_rb_g1")
+        top, turned = w9.ui.text("Red_rb_g1"), [e[1] for e in w9.log if e[0] == "page"]
+        check((top == words if words else top.startswith("p. ")) and listing(w9.ui) == search(query, known)[:slots] and turned == [to] * (to is not None),
+              f"search {query!r}: {'its words first, ' if words else ''}a click turns to {turned} ({top!r}, pages {[i + 1 for i in listing(w9.ui)]})")
     w.call("closeRulebook", red)
     check(not ui.on("Red_rb"), "X closes the rulebook panel")
 
@@ -1735,7 +1762,7 @@ def main():
     w8.run(w8.g.onLoad, "", what="onLoad (WebRequest.get fails)")
     check(len(w8.shout) == 1 and told_cards + told_pages in w8.shout[0], f"WebRequest.get itself failing: told the same {w8.shout}")
 
-    for world in (w, w2, w3, w4, w5):
+    for world in (w, w2, w3, w4, w5, w9):
         hits = list(world.lua.eval("PATTERN_HITS").values())
         check(not hits, f"no Lua patterns {hits[:3]}")
         check(not world.ui.unknown, f"every UI id set exists {world.ui.unknown[:3]}")

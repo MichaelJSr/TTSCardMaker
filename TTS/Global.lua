@@ -1441,6 +1441,8 @@ function spawnDeck(player, _, id)                      -- beside the card, clear
 end
 
 -- the rulebook panel: its chapters, or the pages holding every word searched (a snippet of each); a click turns the PDF there.
+-- A term's name or spelling (tts.json spellings): first its words, on its section's page (sections; none: the click goes
+-- to the first page found).
 -- pages.json "h": each page's section headings (AutoCroissant rulebook_pages)
 local found = {}                                       -- color -> the pages its buttons go to
 local function inWord(b)                               -- a-z or 0-9 (text lowercased)
@@ -1488,11 +1490,12 @@ local function headKeys(s)                             -- a heading as typed: as
     return spaced(low), spaced(a), spaced(b)
 end
 local function listPages(color, query)
-    local id, list, chars = color .. "_rb", {}, {}
+    local id, list, chars, folded = color .. "_rb", {}, {}, {}
     if spaced((query or ""):lower()) == "(p)" then query = "perpetual" end   -- the tag alone: a lone p is in every page
     for i = 1, #(query or "") do                       -- "(" and ")" count as spaces: "(1CD)" finds the drawn 1CD
         local ch = query:sub(i, i)
         chars[i] = (ch == "(" or ch == ")") and " " or ch
+        folded[i] = ch == "-" and " " or ch           -- terms.js termKey
     end
     local q = typedMinus(table.concat(chars)):lower()
     local typed = spaced(q)
@@ -1564,24 +1567,36 @@ local function listPages(color, query)
             end
         end
     end
+    local term = details and details.spellings and details.spellings[spaced(table.concat(folded):lower())]
+    local own, at = nil, term and details.sections[term]
+    local chapter = at and details.chapters[at[1]]
+    for _, p in ipairs(chapter and bookPages or {}) do     -- its section's page: the heading, in its chapter ("21", "21.2")
+        if not own and p.keys[at[2]] and math.floor(tonumber(p.num) or 0) == tonumber(chapter.num) then own = p.page end
+    end
+    if term then table.insert(list, {own, term .. ":  " .. details.terms[term] .. (own and "  p. " .. (own + 1) or "")}) end
     for _, tier in ipairs({first, named, headed, whole, rest}) do
-        for _, item in ipairs(tier) do table.insert(list, item) end
+        for _, item in ipairs(tier) do
+            if item[1] ~= own then table.insert(list, item) end
+        end
     end
     for i = #list, RESULTS + 1, -1 do list[i] = nil end
+    local count = #list - (term and not own and 1 or 0)    -- the pages
+    if term and not own then list[1][1] = (list[2] or {})[1] end
     found[color] = list
     local listH = 10
     for i = 1, RESULTS do
         if list[i] then                                -- 412: the row beside a scroll bar
             local text, n = tipText(list[i][2], 412, 14)
             local rowH = math.max(30, n * 16 + 10)
-            set(id .. "_g" .. i, {active = "true", text = text, preferredHeight = rowH})
+            set(id .. "_g" .. i, {active = "true", text = plain(text), preferredHeight = rowH})
             listH = listH + rowH + 3
         else
             set(id .. "_g" .. i, {active = "false"})
         end
     end
     set(id .. "_list", {height = math.max(40, listH)})
-    setValue(id .. "_title", #words == 0 and "Rulebook: contents" or (#list == 0 and "Nothing found" or ("Rulebook: " .. #list .. (#list >= RESULTS and "+" or "") .. (#list == 1 and " page" or " pages"))))
+    setValue(id .. "_title", #words == 0 and "Rulebook: contents" or (#list == 0 and "Nothing found" or count == 0 and "Rulebook"
+        or ("Rulebook: " .. count .. (#list >= RESULTS and "+" or "") .. (count == 1 and " page" or " pages"))))
 end
 
 function openRulebook(color)
@@ -1806,7 +1821,7 @@ function rulebookGo(player, _, id)
     local color = player.color
     local n = tonumber(id:sub(#color + 6))             -- "<color>_rb_g12": the 12th line
     local item = n and (found[color] or {})[n]
-    if not item then return end
+    if not (item and item[1]) then return end          -- a term no page has
     withRulebook(color, function(book) book.Book.setPage(item[1]) end)
 end
 
