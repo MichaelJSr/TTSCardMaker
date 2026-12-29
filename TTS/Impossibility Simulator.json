@@ -5738,7 +5738,7 @@
           "Type": 0
         },
         "559": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/4%20Stars/Frozen_In_Time.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/4%20Stars/Frozen_In_Time.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -5774,7 +5774,7 @@
           "Type": 0
         },
         "551": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/3%20Stars/Hexed.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/3%20Stars/Hexed.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -6215,7 +6215,7 @@
           "Type": 0
         },
         "1488": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/2%20Stars/Chilled.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/2%20Stars/Chilled.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -6621,7 +6621,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "559": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/4%20Stars/Frozen_In_Time.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/4%20Stars/Frozen_In_Time.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -6853,7 +6853,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "551": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/3%20Stars/Hexed.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/3%20Stars/Hexed.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -9695,7 +9695,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1488": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/2%20Stars/Chilled.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/2%20Stars/Chilled.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -19226,7 +19226,7 @@
           "HideWhenFaceDown": false,
           "Hands": false,
           "CustomPDF": {
-            "PDFUrl": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d10da7676ca76def09ec2e32061442c6efaed0d3/TTS/Rulebook/Rulebook.pdf",
+            "PDFUrl": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/TTS/Rulebook/Rulebook.pdf",
             "PDFPassword": "",
             "PDFPage": 0,
             "PDFPageOffset": 0
@@ -19336,7 +19336,7 @@
           "Type": 0
         },
         "879": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/4%20Stars/Godhead.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/4%20Stars/Godhead.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -19390,7 +19390,7 @@
           "Type": 0
         },
         "656": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/4%20Stars/Holy_Blade.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/4%20Stars/Holy_Blade.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -19734,7 +19734,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "879": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/4%20Stars/Godhead.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/4%20Stars/Godhead.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -20082,7 +20082,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "656": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/4%20Stars/Holy_Blade.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/4%20Stars/Holy_Blade.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -20721,7 +20721,7 @@
           "Type": 0
         },
         "261": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/4%20Stars/Drawcia_Soul.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/Drawcia_Soul.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -20730,7 +20730,7 @@
           "Type": 0
         },
         "260": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/4%20Stars/Dark_Nebula.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/Dark_Nebula.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -20820,7 +20820,7 @@
           "Type": 0
         },
         "264": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/57742e7bafd7e0f837aa57d1a19b76d6ffc28740/Creatures/Kirby/4%20Stars/HR-H.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/HR-H.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -21589,7 +21589,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "261": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/4%20Stars/Drawcia_Soul.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/Drawcia_Soul.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -21647,7 +21647,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "260": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/4%20Stars/Dark_Nebula.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/Dark_Nebula.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -22227,7 +22227,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "264": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/57742e7bafd7e0f837aa57d1a19b76d6ffc28740/Creatures/Kirby/4%20Stars/HR-H.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/HR-H.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -23586,7 +23586,7 @@
           "Type": 0
         },
         "196": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d26931ace71506ed2d7053fec7b3087a674998d7/Creatures/DST/5%20Stars/Ancient_Fuelweaver.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/DST/5%20Stars/Ancient_Fuelweaver.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -23595,7 +23595,7 @@
           "Type": 0
         },
         "202": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/dddef1976fb1257b16f006eaaa52f71d2ffed2fc/Creatures/Everhood/5%20Stars/Frog.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Everhood/5%20Stars/Frog.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -23730,7 +23730,7 @@
           "Type": 0
         },
         "272": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/57742e7bafd7e0f837aa57d1a19b76d6ffc28740/Creatures/Kirby/5%20Stars/Crowned_Magolor.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/5%20Stars/Crowned_Magolor.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -24163,7 +24163,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "196": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d26931ace71506ed2d7053fec7b3087a674998d7/Creatures/DST/5%20Stars/Ancient_Fuelweaver.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/DST/5%20Stars/Ancient_Fuelweaver.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -24221,7 +24221,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "202": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/dddef1976fb1257b16f006eaaa52f71d2ffed2fc/Creatures/Everhood/5%20Stars/Frog.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Everhood/5%20Stars/Frog.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -25091,7 +25091,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "272": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/57742e7bafd7e0f837aa57d1a19b76d6ffc28740/Creatures/Kirby/5%20Stars/Crowned_Magolor.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/5%20Stars/Crowned_Magolor.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -30480,7 +30480,7 @@
           "Type": 0
         },
         "869": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/bbafbc2892123939e48a2353440e170b69607cf0/Items/Equip/1%20Stars/Grubsong.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/1%20Stars/Grubsong.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -31752,7 +31752,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "869": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/bbafbc2892123939e48a2353440e170b69607cf0/Items/Equip/1%20Stars/Grubsong.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/1%20Stars/Grubsong.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -33652,7 +33652,7 @@
           "Type": 0
         },
         "559": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/4%20Stars/Frozen_In_Time.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/4%20Stars/Frozen_In_Time.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -33688,7 +33688,7 @@
           "Type": 0
         },
         "551": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/3%20Stars/Hexed.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/3%20Stars/Hexed.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -34129,7 +34129,7 @@
           "Type": 0
         },
         "1488": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/2%20Stars/Chilled.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/2%20Stars/Chilled.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -34535,7 +34535,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "559": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/4%20Stars/Frozen_In_Time.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/4%20Stars/Frozen_In_Time.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -34767,7 +34767,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "551": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/3%20Stars/Hexed.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/3%20Stars/Hexed.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -37609,7 +37609,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1488": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/2%20Stars/Chilled.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/2%20Stars/Chilled.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -38069,7 +38069,7 @@
           "Type": 0
         },
         "559": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/4%20Stars/Frozen_In_Time.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/4%20Stars/Frozen_In_Time.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -38105,7 +38105,7 @@
           "Type": 0
         },
         "551": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/3%20Stars/Hexed.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/3%20Stars/Hexed.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -38546,7 +38546,7 @@
           "Type": 0
         },
         "1488": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/2%20Stars/Chilled.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/2%20Stars/Chilled.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -38952,7 +38952,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "559": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/4%20Stars/Frozen_In_Time.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/4%20Stars/Frozen_In_Time.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -39184,7 +39184,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "551": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/3%20Stars/Hexed.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/3%20Stars/Hexed.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -42026,7 +42026,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1488": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e4aa8ff90cadf35ee0e5719417eae6ef93330be8/Auxiliary/Status%20Effects/Debuffs/2%20Stars/Chilled.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Status%20Effects/Debuffs/2%20Stars/Chilled.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_statuseffect.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -42880,7 +42880,7 @@
           "Type": 0
         },
         "1002": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/2330d7b0c5349c961a4e2b2817e7b86deb1dca08/Items/Equip/2%20Stars/Dead_Orchid_Children.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/2%20Stars/Dead_Orchid_Children.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -43078,7 +43078,7 @@
           "Type": 0
         },
         "1438": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/11dd8d0682fef7fbd46e09075fc97b62cd1396e1/Items/Support/2%20Stars/Erasure.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Support/2%20Stars/Erasure.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -43087,7 +43087,7 @@
           "Type": 0
         },
         "1502": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/30cb59a2f89a5a0293064a7527882c8a8ce3c7e2/Items/Equip/2%20Stars/Berserk!.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/2%20Stars/Berserk!.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -46322,7 +46322,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1002": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/2330d7b0c5349c961a4e2b2817e7b86deb1dca08/Items/Equip/2%20Stars/Dead_Orchid_Children.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/2%20Stars/Dead_Orchid_Children.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -48410,7 +48410,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1438": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/11dd8d0682fef7fbd46e09075fc97b62cd1396e1/Items/Support/2%20Stars/Erasure.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Support/2%20Stars/Erasure.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -48468,7 +48468,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1502": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/30cb59a2f89a5a0293064a7527882c8a8ce3c7e2/Items/Equip/2%20Stars/Berserk!.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/2%20Stars/Berserk!.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -48884,7 +48884,7 @@
           "Type": 0
         },
         "869": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/bbafbc2892123939e48a2353440e170b69607cf0/Items/Equip/1%20Stars/Grubsong.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/1%20Stars/Grubsong.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -49354,7 +49354,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "869": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/bbafbc2892123939e48a2353440e170b69607cf0/Items/Equip/1%20Stars/Grubsong.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/1%20Stars/Grubsong.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -51490,7 +51490,7 @@
           "Type": 0
         },
         "600": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/3b76c75e9ae3be242eaed34e850a545f8cd782a6/Items/Active/3%20Stars/Ancient_Altar.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Active/3%20Stars/Ancient_Altar.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -51580,7 +51580,7 @@
           "Type": 0
         },
         "709": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/a82e126f6906bb7a3ec3502f18bca962acb4e4ed/Items/Support/3%20Stars/Blood_Ritual.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Support/3%20Stars/Blood_Ritual.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -51670,7 +51670,7 @@
           "Type": 0
         },
         "642": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/3%20Stars/Dark_Sword.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/3%20Stars/Dark_Sword.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -53034,7 +53034,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "600": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/3b76c75e9ae3be242eaed34e850a545f8cd782a6/Items/Active/3%20Stars/Ancient_Altar.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Active/3%20Stars/Ancient_Altar.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -53962,7 +53962,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "709": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/a82e126f6906bb7a3ec3502f18bca962acb4e4ed/Items/Support/3%20Stars/Blood_Ritual.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Support/3%20Stars/Blood_Ritual.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -54600,7 +54600,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "642": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/3%20Stars/Dark_Sword.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/3%20Stars/Dark_Sword.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -57310,7 +57310,7 @@
           "Type": 0
         },
         "602": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/5ff4759829500cb20017f403f6bb0ff5f3874f53/Items/Active/4%20Stars/Blockade.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Active/4%20Stars/Blockade.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -57346,7 +57346,7 @@
           "Type": 0
         },
         "656": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/4%20Stars/Holy_Blade.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/4%20Stars/Holy_Blade.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -57454,7 +57454,7 @@
           "Type": 0
         },
         "879": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/4%20Stars/Godhead.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/4%20Stars/Godhead.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -57526,7 +57526,7 @@
           "Type": 0
         },
         "1045": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/3b76c75e9ae3be242eaed34e850a545f8cd782a6/Items/Equip/4%20Stars/Dark_Ritual.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/4%20Stars/Dark_Ritual.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -57678,7 +57678,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "602": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/5ff4759829500cb20017f403f6bb0ff5f3874f53/Items/Active/4%20Stars/Blockade.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Active/4%20Stars/Blockade.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -57910,7 +57910,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "656": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/4%20Stars/Holy_Blade.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/4%20Stars/Holy_Blade.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -58606,7 +58606,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "879": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/4%20Stars/Godhead.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/4%20Stars/Godhead.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -59070,7 +59070,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1045": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/3b76c75e9ae3be242eaed34e850a545f8cd782a6/Items/Equip/4%20Stars/Dark_Ritual.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/4%20Stars/Dark_Ritual.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -61202,7 +61202,7 @@
           "Type": 0
         },
         "915": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/bbafbc2892123939e48a2353440e170b69607cf0/Field/4%20Stars/Cave_of_the_Past.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/4%20Stars/Cave_of_the_Past.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -61211,7 +61211,7 @@
           "Type": 0
         },
         "943": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/ff054c8e1ad9e7a646ab95714bc01621b2186cde/Field/4%20Stars/Hot_Spring.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/4%20Stars/Hot_Spring.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -61220,7 +61220,7 @@
           "Type": 0
         },
         "949": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/9bb3a287848cf9b5c853b125ad12da987f1a3446/Field/4%20Stars/Error_Room.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/4%20Stars/Error_Room.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -61390,7 +61390,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "915": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/bbafbc2892123939e48a2353440e170b69607cf0/Field/4%20Stars/Cave_of_the_Past.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/4%20Stars/Cave_of_the_Past.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -61448,7 +61448,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "943": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/ff054c8e1ad9e7a646ab95714bc01621b2186cde/Field/4%20Stars/Hot_Spring.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/4%20Stars/Hot_Spring.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -61506,7 +61506,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "949": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/9bb3a287848cf9b5c853b125ad12da987f1a3446/Field/4%20Stars/Error_Room.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/4%20Stars/Error_Room.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -61972,7 +61972,7 @@
           "Type": 0
         },
         "937": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/3776c476f5df210146f6d86773c1ea6fafa55353/Field/3%20Stars/Colosseum_of_Fools.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/3%20Stars/Colosseum_of_Fools.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -62374,7 +62374,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "937": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/3776c476f5df210146f6d86773c1ea6fafa55353/Field/3%20Stars/Colosseum_of_Fools.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/3%20Stars/Colosseum_of_Fools.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -62801,7 +62801,7 @@
       ],
       "CustomDeck": {
         "756": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/955e780d782fe3c3055aabe3cb9b94d226bb9abe/Field/2%20Stars/Hooktail_Castle.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/2%20Stars/Hooktail_Castle.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -62891,7 +62891,7 @@
           "Type": 0
         },
         "1102": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/ab85122afbd2c2248d158eff339e3c69ad2ef809/Field/2%20Stars/Asteroid_Field.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/2%20Stars/Asteroid_Field.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -62918,7 +62918,7 @@
           "Type": 0
         },
         "1178": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d69381553fb1d6c1fddca3c9fafe0ab1c62b6460/Field/2%20Stars/Fahr_Outpost.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/2%20Stars/Fahr_Outpost.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -62927,7 +62927,7 @@
           "Type": 0
         },
         "1389": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d64fc8d4ec85e64c8ca0a837571ca9766085b4f2/Field/2%20Stars/Crystal_Peak.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/2%20Stars/Crystal_Peak.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -63012,7 +63012,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "756": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/955e780d782fe3c3055aabe3cb9b94d226bb9abe/Field/2%20Stars/Hooktail_Castle.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/2%20Stars/Hooktail_Castle.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -63592,7 +63592,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1102": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/ab85122afbd2c2248d158eff339e3c69ad2ef809/Field/2%20Stars/Asteroid_Field.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/2%20Stars/Asteroid_Field.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -63766,7 +63766,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1178": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d69381553fb1d6c1fddca3c9fafe0ab1c62b6460/Field/2%20Stars/Fahr_Outpost.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/2%20Stars/Fahr_Outpost.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -63824,7 +63824,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1389": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d64fc8d4ec85e64c8ca0a837571ca9766085b4f2/Field/2%20Stars/Crystal_Peak.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/2%20Stars/Crystal_Peak.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -64899,7 +64899,7 @@
           "Type": 0
         },
         "288": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/f4b2f5732c715fb4722d0a4c3928c0a4057cec0c/Creatures/Mario/2%20Stars/Hooktail.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Mario/2%20Stars/Hooktail.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -64926,7 +64926,7 @@
           "Type": 0
         },
         "322": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/fec57b2cfaf4126b87400e3d017d59adb16efdc3/Creatures/Other/2%20Stars/Barry_The_Barrel.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/2%20Stars/Barry_The_Barrel.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -65696,7 +65696,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "288": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/f4b2f5732c715fb4722d0a4c3928c0a4057cec0c/Creatures/Mario/2%20Stars/Hooktail.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Mario/2%20Stars/Hooktail.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -65870,7 +65870,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "322": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/fec57b2cfaf4126b87400e3d017d59adb16efdc3/Creatures/Other/2%20Stars/Barry_The_Barrel.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/2%20Stars/Barry_The_Barrel.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -69328,7 +69328,7 @@
           "Type": 0
         },
         "232": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/deeb1c532b57f85f166f8634217fca4dafb53a2c/Creatures/Kirby/3%20Stars/Computer_Virus.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/3%20Stars/Computer_Virus.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -69958,7 +69958,7 @@
           "Type": 0
         },
         "969": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/4557a03c440d29c0abf506df178b82d17e2861ba/Creatures/Other/3%20Stars/Grimora.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/3%20Stars/Grimora.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -70156,7 +70156,7 @@
           "Type": 0
         },
         "1512": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/3%20Stars/Holo_Defense_API.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/3%20Stars/Holo_Defense_API.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -70183,7 +70183,7 @@
           "Type": 0
         },
         "1563": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/8548a117ab7057096f446d3986f4b22f22fc5a6a/Creatures/Other/3%20Stars/Empress_Bulblax.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/3%20Stars/Empress_Bulblax.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -70558,7 +70558,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "232": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/deeb1c532b57f85f166f8634217fca4dafb53a2c/Creatures/Kirby/3%20Stars/Computer_Virus.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/3%20Stars/Computer_Virus.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -74618,7 +74618,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "969": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/4557a03c440d29c0abf506df178b82d17e2861ba/Creatures/Other/3%20Stars/Grimora.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/3%20Stars/Grimora.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -75894,7 +75894,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1512": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/3%20Stars/Holo_Defense_API.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/3%20Stars/Holo_Defense_API.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -76068,7 +76068,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1563": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/8548a117ab7057096f446d3986f4b22f22fc5a6a/Creatures/Other/3%20Stars/Empress_Bulblax.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/3%20Stars/Empress_Bulblax.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -76424,7 +76424,7 @@
           "Type": 0
         },
         "969": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/4557a03c440d29c0abf506df178b82d17e2861ba/Creatures/Other/3%20Stars/Grimora.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/3%20Stars/Grimora.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -76487,7 +76487,7 @@
           "Type": 0
         },
         "1563": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/8548a117ab7057096f446d3986f4b22f22fc5a6a/Creatures/Other/3%20Stars/Empress_Bulblax.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/3%20Stars/Empress_Bulblax.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -77210,7 +77210,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "969": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/4557a03c440d29c0abf506df178b82d17e2861ba/Creatures/Other/3%20Stars/Grimora.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/3%20Stars/Grimora.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -77616,7 +77616,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1563": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/8548a117ab7057096f446d3986f4b22f22fc5a6a/Creatures/Other/3%20Stars/Empress_Bulblax.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/3%20Stars/Empress_Bulblax.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -79575,7 +79575,7 @@
           "Type": 0
         },
         "264": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/57742e7bafd7e0f837aa57d1a19b76d6ffc28740/Creatures/Kirby/4%20Stars/HR-H.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/HR-H.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -79755,7 +79755,7 @@
           "Type": 0
         },
         "260": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/4%20Stars/Dark_Nebula.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/Dark_Nebula.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -79782,7 +79782,7 @@
           "Type": 0
         },
         "261": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/4%20Stars/Drawcia_Soul.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/Drawcia_Soul.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -79998,7 +79998,7 @@
           "Type": 0
         },
         "300": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/15698c7709744d882864605ac1a81c312745e673/Creatures/Mario/4%20Stars/Grodus.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Mario/4%20Stars/Grodus.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -80007,7 +80007,7 @@
           "Type": 0
         },
         "297": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/0e343d5dc031a27ccbb918b6c848254fb3a3310b/Creatures/Mario/4%20Stars/DooPliss.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Mario/4%20Stars/DooPliss.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -80920,7 +80920,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "264": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/57742e7bafd7e0f837aa57d1a19b76d6ffc28740/Creatures/Kirby/4%20Stars/HR-H.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/HR-H.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -82080,7 +82080,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "260": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/4%20Stars/Dark_Nebula.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/Dark_Nebula.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -82254,7 +82254,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "261": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/4%20Stars/Drawcia_Soul.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/Drawcia_Soul.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -83646,7 +83646,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "300": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/15698c7709744d882864605ac1a81c312745e673/Creatures/Mario/4%20Stars/Grodus.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Mario/4%20Stars/Grodus.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -83704,7 +83704,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "297": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/0e343d5dc031a27ccbb918b6c848254fb3a3310b/Creatures/Mario/4%20Stars/DooPliss.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Mario/4%20Stars/DooPliss.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -87130,7 +87130,7 @@
           "Type": 0
         },
         "297": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/0e343d5dc031a27ccbb918b6c848254fb3a3310b/Creatures/Mario/4%20Stars/DooPliss.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Mario/4%20Stars/DooPliss.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -87193,7 +87193,7 @@
           "Type": 0
         },
         "261": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/4%20Stars/Drawcia_Soul.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/Drawcia_Soul.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -87202,7 +87202,7 @@
           "Type": 0
         },
         "260": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/4%20Stars/Dark_Nebula.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/Dark_Nebula.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -87698,7 +87698,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "297": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/0e343d5dc031a27ccbb918b6c848254fb3a3310b/Creatures/Mario/4%20Stars/DooPliss.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Mario/4%20Stars/DooPliss.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -88104,7 +88104,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "261": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/4%20Stars/Drawcia_Soul.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/Drawcia_Soul.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -88162,7 +88162,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "260": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/4%20Stars/Dark_Nebula.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/Dark_Nebula.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -88861,7 +88861,7 @@
       ],
       "CustomDeck": {
         "785": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d65536ba5323f14552d47d1e7803be7e7959aa61/Creatures/Other/5%20Stars/Croissant.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/5%20Stars/Croissant.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -88996,7 +88996,7 @@
           "Type": 0
         },
         "272": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/57742e7bafd7e0f837aa57d1a19b76d6ffc28740/Creatures/Kirby/5%20Stars/Crowned_Magolor.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/5%20Stars/Crowned_Magolor.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -89050,7 +89050,7 @@
           "Type": 0
         },
         "202": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/dddef1976fb1257b16f006eaaa52f71d2ffed2fc/Creatures/Everhood/5%20Stars/Frog.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Everhood/5%20Stars/Frog.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -89059,7 +89059,7 @@
           "Type": 0
         },
         "196": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d26931ace71506ed2d7053fec7b3087a674998d7/Creatures/DST/5%20Stars/Ancient_Fuelweaver.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/DST/5%20Stars/Ancient_Fuelweaver.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -89158,7 +89158,7 @@
           "Type": 0
         },
         "799": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/23865bd80e7baeb7e9cd9f30393e126d84c6ec16/Creatures/ROTMG/5%20Stars/Azamoth_the_Forgotten_King.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/ROTMG/5%20Stars/Azamoth_the_Forgotten_King.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -89432,7 +89432,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "785": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d65536ba5323f14552d47d1e7803be7e7959aa61/Creatures/Other/5%20Stars/Croissant.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/5%20Stars/Croissant.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -90302,7 +90302,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "272": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/57742e7bafd7e0f837aa57d1a19b76d6ffc28740/Creatures/Kirby/5%20Stars/Crowned_Magolor.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/5%20Stars/Crowned_Magolor.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -90650,7 +90650,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "202": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/dddef1976fb1257b16f006eaaa52f71d2ffed2fc/Creatures/Everhood/5%20Stars/Frog.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Everhood/5%20Stars/Frog.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -90708,7 +90708,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "196": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d26931ace71506ed2d7053fec7b3087a674998d7/Creatures/DST/5%20Stars/Ancient_Fuelweaver.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/DST/5%20Stars/Ancient_Fuelweaver.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -91346,7 +91346,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "799": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/23865bd80e7baeb7e9cd9f30393e126d84c6ec16/Creatures/ROTMG/5%20Stars/Azamoth_the_Forgotten_King.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/ROTMG/5%20Stars/Azamoth_the_Forgotten_King.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -92905,7 +92905,7 @@
           "Type": 0
         },
         "799": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/23865bd80e7baeb7e9cd9f30393e126d84c6ec16/Creatures/ROTMG/5%20Stars/Azamoth_the_Forgotten_King.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/ROTMG/5%20Stars/Azamoth_the_Forgotten_King.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -93588,7 +93588,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "799": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/23865bd80e7baeb7e9cd9f30393e126d84c6ec16/Creatures/ROTMG/5%20Stars/Azamoth_the_Forgotten_King.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/ROTMG/5%20Stars/Azamoth_the_Forgotten_King.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -94047,7 +94047,7 @@
           "Type": 0
         },
         "288": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/f4b2f5732c715fb4722d0a4c3928c0a4057cec0c/Creatures/Mario/2%20Stars/Hooktail.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Mario/2%20Stars/Hooktail.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -94074,7 +94074,7 @@
           "Type": 0
         },
         "322": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/fec57b2cfaf4126b87400e3d017d59adb16efdc3/Creatures/Other/2%20Stars/Barry_The_Barrel.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/2%20Stars/Barry_The_Barrel.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -94844,7 +94844,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "288": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/f4b2f5732c715fb4722d0a4c3928c0a4057cec0c/Creatures/Mario/2%20Stars/Hooktail.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Mario/2%20Stars/Hooktail.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -95018,7 +95018,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "322": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/fec57b2cfaf4126b87400e3d017d59adb16efdc3/Creatures/Other/2%20Stars/Barry_The_Barrel.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/2%20Stars/Barry_The_Barrel.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -97200,7 +97200,7 @@
           "Type": 0
         },
         "232": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/deeb1c532b57f85f166f8634217fca4dafb53a2c/Creatures/Kirby/3%20Stars/Computer_Virus.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/3%20Stars/Computer_Virus.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -97830,7 +97830,7 @@
           "Type": 0
         },
         "969": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/4557a03c440d29c0abf506df178b82d17e2861ba/Creatures/Other/3%20Stars/Grimora.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/3%20Stars/Grimora.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -98028,7 +98028,7 @@
           "Type": 0
         },
         "1512": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/3%20Stars/Holo_Defense_API.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/3%20Stars/Holo_Defense_API.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -98055,7 +98055,7 @@
           "Type": 0
         },
         "1563": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/8548a117ab7057096f446d3986f4b22f22fc5a6a/Creatures/Other/3%20Stars/Empress_Bulblax.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/3%20Stars/Empress_Bulblax.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -98430,7 +98430,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "232": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/deeb1c532b57f85f166f8634217fca4dafb53a2c/Creatures/Kirby/3%20Stars/Computer_Virus.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/3%20Stars/Computer_Virus.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -102490,7 +102490,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "969": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/4557a03c440d29c0abf506df178b82d17e2861ba/Creatures/Other/3%20Stars/Grimora.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/3%20Stars/Grimora.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -103766,7 +103766,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1512": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/3%20Stars/Holo_Defense_API.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/3%20Stars/Holo_Defense_API.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -103940,7 +103940,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1563": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/8548a117ab7057096f446d3986f4b22f22fc5a6a/Creatures/Other/3%20Stars/Empress_Bulblax.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/3%20Stars/Empress_Bulblax.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -104351,7 +104351,7 @@
           "Type": 0
         },
         "264": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/57742e7bafd7e0f837aa57d1a19b76d6ffc28740/Creatures/Kirby/4%20Stars/HR-H.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/HR-H.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -104531,7 +104531,7 @@
           "Type": 0
         },
         "260": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/4%20Stars/Dark_Nebula.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/Dark_Nebula.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -104558,7 +104558,7 @@
           "Type": 0
         },
         "261": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/4%20Stars/Drawcia_Soul.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/Drawcia_Soul.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -104774,7 +104774,7 @@
           "Type": 0
         },
         "300": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/15698c7709744d882864605ac1a81c312745e673/Creatures/Mario/4%20Stars/Grodus.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Mario/4%20Stars/Grodus.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -104783,7 +104783,7 @@
           "Type": 0
         },
         "297": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/0e343d5dc031a27ccbb918b6c848254fb3a3310b/Creatures/Mario/4%20Stars/DooPliss.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Mario/4%20Stars/DooPliss.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -105696,7 +105696,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "264": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/57742e7bafd7e0f837aa57d1a19b76d6ffc28740/Creatures/Kirby/4%20Stars/HR-H.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/HR-H.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -106856,7 +106856,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "260": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/4%20Stars/Dark_Nebula.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/Dark_Nebula.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -107030,7 +107030,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "261": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/52d8c0ec560006b9983f367722ba7a6ef27b9564/Creatures/Kirby/4%20Stars/Drawcia_Soul.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/4%20Stars/Drawcia_Soul.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -108422,7 +108422,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "300": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/15698c7709744d882864605ac1a81c312745e673/Creatures/Mario/4%20Stars/Grodus.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Mario/4%20Stars/Grodus.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -108480,7 +108480,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "297": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/0e343d5dc031a27ccbb918b6c848254fb3a3310b/Creatures/Mario/4%20Stars/DooPliss.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Mario/4%20Stars/DooPliss.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -110745,7 +110745,7 @@
       ],
       "CustomDeck": {
         "785": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d65536ba5323f14552d47d1e7803be7e7959aa61/Creatures/Other/5%20Stars/Croissant.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/5%20Stars/Croissant.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -110880,7 +110880,7 @@
           "Type": 0
         },
         "272": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/57742e7bafd7e0f837aa57d1a19b76d6ffc28740/Creatures/Kirby/5%20Stars/Crowned_Magolor.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/5%20Stars/Crowned_Magolor.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -110934,7 +110934,7 @@
           "Type": 0
         },
         "202": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/dddef1976fb1257b16f006eaaa52f71d2ffed2fc/Creatures/Everhood/5%20Stars/Frog.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Everhood/5%20Stars/Frog.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -110943,7 +110943,7 @@
           "Type": 0
         },
         "196": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d26931ace71506ed2d7053fec7b3087a674998d7/Creatures/DST/5%20Stars/Ancient_Fuelweaver.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/DST/5%20Stars/Ancient_Fuelweaver.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -111042,7 +111042,7 @@
           "Type": 0
         },
         "799": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/23865bd80e7baeb7e9cd9f30393e126d84c6ec16/Creatures/ROTMG/5%20Stars/Azamoth_the_Forgotten_King.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/ROTMG/5%20Stars/Azamoth_the_Forgotten_King.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -111316,7 +111316,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "785": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d65536ba5323f14552d47d1e7803be7e7959aa61/Creatures/Other/5%20Stars/Croissant.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/5%20Stars/Croissant.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -112186,7 +112186,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "272": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/57742e7bafd7e0f837aa57d1a19b76d6ffc28740/Creatures/Kirby/5%20Stars/Crowned_Magolor.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Kirby/5%20Stars/Crowned_Magolor.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -112534,7 +112534,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "202": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/dddef1976fb1257b16f006eaaa52f71d2ffed2fc/Creatures/Everhood/5%20Stars/Frog.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Everhood/5%20Stars/Frog.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -112592,7 +112592,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "196": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d26931ace71506ed2d7053fec7b3087a674998d7/Creatures/DST/5%20Stars/Ancient_Fuelweaver.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/DST/5%20Stars/Ancient_Fuelweaver.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -113230,7 +113230,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "799": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/23865bd80e7baeb7e9cd9f30393e126d84c6ec16/Creatures/ROTMG/5%20Stars/Azamoth_the_Forgotten_King.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/ROTMG/5%20Stars/Azamoth_the_Forgotten_King.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -114748,7 +114748,7 @@
           "Type": 0
         },
         "869": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/bbafbc2892123939e48a2353440e170b69607cf0/Items/Equip/1%20Stars/Grubsong.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/1%20Stars/Grubsong.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -115218,7 +115218,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "869": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/bbafbc2892123939e48a2353440e170b69607cf0/Items/Equip/1%20Stars/Grubsong.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/1%20Stars/Grubsong.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -117641,7 +117641,7 @@
           "Type": 0
         },
         "1002": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/2330d7b0c5349c961a4e2b2817e7b86deb1dca08/Items/Equip/2%20Stars/Dead_Orchid_Children.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/2%20Stars/Dead_Orchid_Children.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -117839,7 +117839,7 @@
           "Type": 0
         },
         "1438": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/11dd8d0682fef7fbd46e09075fc97b62cd1396e1/Items/Support/2%20Stars/Erasure.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Support/2%20Stars/Erasure.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -117848,7 +117848,7 @@
           "Type": 0
         },
         "1502": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/30cb59a2f89a5a0293064a7527882c8a8ce3c7e2/Items/Equip/2%20Stars/Berserk!.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/2%20Stars/Berserk!.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -121083,7 +121083,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1002": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/2330d7b0c5349c961a4e2b2817e7b86deb1dca08/Items/Equip/2%20Stars/Dead_Orchid_Children.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/2%20Stars/Dead_Orchid_Children.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -123171,7 +123171,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1438": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/11dd8d0682fef7fbd46e09075fc97b62cd1396e1/Items/Support/2%20Stars/Erasure.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Support/2%20Stars/Erasure.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -123229,7 +123229,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1502": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/30cb59a2f89a5a0293064a7527882c8a8ce3c7e2/Items/Equip/2%20Stars/Berserk!.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/2%20Stars/Berserk!.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -123741,7 +123741,7 @@
           "Type": 0
         },
         "600": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/3b76c75e9ae3be242eaed34e850a545f8cd782a6/Items/Active/3%20Stars/Ancient_Altar.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Active/3%20Stars/Ancient_Altar.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -123831,7 +123831,7 @@
           "Type": 0
         },
         "709": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/a82e126f6906bb7a3ec3502f18bca962acb4e4ed/Items/Support/3%20Stars/Blood_Ritual.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Support/3%20Stars/Blood_Ritual.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -123921,7 +123921,7 @@
           "Type": 0
         },
         "642": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/3%20Stars/Dark_Sword.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/3%20Stars/Dark_Sword.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -125285,7 +125285,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "600": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/3b76c75e9ae3be242eaed34e850a545f8cd782a6/Items/Active/3%20Stars/Ancient_Altar.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Active/3%20Stars/Ancient_Altar.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -126213,7 +126213,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "709": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/a82e126f6906bb7a3ec3502f18bca962acb4e4ed/Items/Support/3%20Stars/Blood_Ritual.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Support/3%20Stars/Blood_Ritual.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -126851,7 +126851,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "642": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/3%20Stars/Dark_Sword.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/3%20Stars/Dark_Sword.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -129561,7 +129561,7 @@
           "Type": 0
         },
         "602": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/5ff4759829500cb20017f403f6bb0ff5f3874f53/Items/Active/4%20Stars/Blockade.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Active/4%20Stars/Blockade.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -129597,7 +129597,7 @@
           "Type": 0
         },
         "656": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/4%20Stars/Holy_Blade.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/4%20Stars/Holy_Blade.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -129705,7 +129705,7 @@
           "Type": 0
         },
         "879": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/4%20Stars/Godhead.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/4%20Stars/Godhead.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -129777,7 +129777,7 @@
           "Type": 0
         },
         "1045": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/3b76c75e9ae3be242eaed34e850a545f8cd782a6/Items/Equip/4%20Stars/Dark_Ritual.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/4%20Stars/Dark_Ritual.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -129929,7 +129929,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "602": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/5ff4759829500cb20017f403f6bb0ff5f3874f53/Items/Active/4%20Stars/Blockade.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Active/4%20Stars/Blockade.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -130161,7 +130161,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "656": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/4%20Stars/Holy_Blade.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/4%20Stars/Holy_Blade.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -130857,7 +130857,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "879": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/4%20Stars/Godhead.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/4%20Stars/Godhead.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -131321,7 +131321,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1045": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/3b76c75e9ae3be242eaed34e850a545f8cd782a6/Items/Equip/4%20Stars/Dark_Ritual.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/4%20Stars/Dark_Ritual.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -134184,7 +134184,7 @@
       ],
       "CustomDeck": {
         "756": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/955e780d782fe3c3055aabe3cb9b94d226bb9abe/Field/2%20Stars/Hooktail_Castle.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/2%20Stars/Hooktail_Castle.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -134274,7 +134274,7 @@
           "Type": 0
         },
         "1102": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/ab85122afbd2c2248d158eff339e3c69ad2ef809/Field/2%20Stars/Asteroid_Field.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/2%20Stars/Asteroid_Field.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -134301,7 +134301,7 @@
           "Type": 0
         },
         "1178": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d69381553fb1d6c1fddca3c9fafe0ab1c62b6460/Field/2%20Stars/Fahr_Outpost.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/2%20Stars/Fahr_Outpost.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -134310,7 +134310,7 @@
           "Type": 0
         },
         "1389": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d64fc8d4ec85e64c8ca0a837571ca9766085b4f2/Field/2%20Stars/Crystal_Peak.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/2%20Stars/Crystal_Peak.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -134395,7 +134395,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "756": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/955e780d782fe3c3055aabe3cb9b94d226bb9abe/Field/2%20Stars/Hooktail_Castle.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/2%20Stars/Hooktail_Castle.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -134975,7 +134975,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1102": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/ab85122afbd2c2248d158eff339e3c69ad2ef809/Field/2%20Stars/Asteroid_Field.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/2%20Stars/Asteroid_Field.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -135149,7 +135149,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1178": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d69381553fb1d6c1fddca3c9fafe0ab1c62b6460/Field/2%20Stars/Fahr_Outpost.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/2%20Stars/Fahr_Outpost.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -135207,7 +135207,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1389": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/d64fc8d4ec85e64c8ca0a837571ca9766085b4f2/Field/2%20Stars/Crystal_Peak.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/2%20Stars/Crystal_Peak.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -135499,7 +135499,7 @@
           "Type": 0
         },
         "937": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/3776c476f5df210146f6d86773c1ea6fafa55353/Field/3%20Stars/Colosseum_of_Fools.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/3%20Stars/Colosseum_of_Fools.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -135901,7 +135901,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "937": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/3776c476f5df210146f6d86773c1ea6fafa55353/Field/3%20Stars/Colosseum_of_Fools.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/3%20Stars/Colosseum_of_Fools.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -136329,7 +136329,7 @@
           "Type": 0
         },
         "915": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/bbafbc2892123939e48a2353440e170b69607cf0/Field/4%20Stars/Cave_of_the_Past.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/4%20Stars/Cave_of_the_Past.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -136338,7 +136338,7 @@
           "Type": 0
         },
         "943": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/ff054c8e1ad9e7a646ab95714bc01621b2186cde/Field/4%20Stars/Hot_Spring.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/4%20Stars/Hot_Spring.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -136347,7 +136347,7 @@
           "Type": 0
         },
         "949": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/9bb3a287848cf9b5c853b125ad12da987f1a3446/Field/4%20Stars/Error_Room.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/4%20Stars/Error_Room.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -136517,7 +136517,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "915": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/bbafbc2892123939e48a2353440e170b69607cf0/Field/4%20Stars/Cave_of_the_Past.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/4%20Stars/Cave_of_the_Past.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -136575,7 +136575,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "943": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/ff054c8e1ad9e7a646ab95714bc01621b2186cde/Field/4%20Stars/Hot_Spring.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/4%20Stars/Hot_Spring.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -136633,7 +136633,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "949": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/9bb3a287848cf9b5c853b125ad12da987f1a3446/Field/4%20Stars/Error_Room.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Field/4%20Stars/Error_Room.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -151443,7 +151443,7 @@
           "Type": 0
         },
         "749": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/c79cc4a251ab83b3e9a1d80b5e3f9ab3178d44d2/Auxiliary/Minions/Abigail.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Minions/Abigail.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -151677,7 +151677,7 @@
           "Type": 0
         },
         "1429": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/c79cc4a251ab83b3e9a1d80b5e3f9ab3178d44d2/Auxiliary/Minions/Delta.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Minions/Delta.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -154989,7 +154989,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "749": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/c79cc4a251ab83b3e9a1d80b5e3f9ab3178d44d2/Auxiliary/Minions/Abigail.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Minions/Abigail.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -156497,7 +156497,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1429": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/c79cc4a251ab83b3e9a1d80b5e3f9ab3178d44d2/Auxiliary/Minions/Delta.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Minions/Delta.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -158295,7 +158295,7 @@
           "Type": 0
         },
         "749": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/c79cc4a251ab83b3e9a1d80b5e3f9ab3178d44d2/Auxiliary/Minions/Abigail.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Minions/Abigail.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -158529,7 +158529,7 @@
           "Type": 0
         },
         "1429": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/c79cc4a251ab83b3e9a1d80b5e3f9ab3178d44d2/Auxiliary/Minions/Delta.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Minions/Delta.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -161841,7 +161841,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "749": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/c79cc4a251ab83b3e9a1d80b5e3f9ab3178d44d2/Auxiliary/Minions/Abigail.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Minions/Abigail.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -163349,7 +163349,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1429": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/c79cc4a251ab83b3e9a1d80b5e3f9ab3178d44d2/Auxiliary/Minions/Delta.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Minions/Delta.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -165147,7 +165147,7 @@
           "Type": 0
         },
         "749": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/c79cc4a251ab83b3e9a1d80b5e3f9ab3178d44d2/Auxiliary/Minions/Abigail.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Minions/Abigail.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -165381,7 +165381,7 @@
           "Type": 0
         },
         "1429": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/c79cc4a251ab83b3e9a1d80b5e3f9ab3178d44d2/Auxiliary/Minions/Delta.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Minions/Delta.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -168693,7 +168693,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "749": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/c79cc4a251ab83b3e9a1d80b5e3f9ab3178d44d2/Auxiliary/Minions/Abigail.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Minions/Abigail.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -170201,7 +170201,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "1429": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/c79cc4a251ab83b3e9a1d80b5e3f9ab3178d44d2/Auxiliary/Minions/Delta.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Auxiliary/Minions/Delta.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -171757,7 +171757,7 @@
           "Type": 0
         },
         "969": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/4557a03c440d29c0abf506df178b82d17e2861ba/Creatures/Other/3%20Stars/Grimora.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/3%20Stars/Grimora.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -173797,7 +173797,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "969": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/4557a03c440d29c0abf506df178b82d17e2861ba/Creatures/Other/3%20Stars/Grimora.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Creatures/Other/3%20Stars/Grimora.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -174927,7 +174927,7 @@
           "Type": 0
         },
         "642": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/3%20Stars/Dark_Sword.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/3%20Stars/Dark_Sword.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -174981,7 +174981,7 @@
           "Type": 0
         },
         "709": {
-          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/a82e126f6906bb7a3ec3502f18bca962acb4e4ed/Items/Support/3%20Stars/Blood_Ritual.png",
+          "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Support/3%20Stars/Blood_Ritual.png",
           "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
           "NumWidth": 1,
           "NumHeight": 1,
@@ -176629,7 +176629,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "642": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/105a2e9805a80174c5098fdf619a47beb3f5097d/Items/Equip/3%20Stars/Dark_Sword.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Equip/3%20Stars/Dark_Sword.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
@@ -177035,7 +177035,7 @@
           "SidewaysCard": false,
           "CustomDeck": {
             "709": {
-              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/a82e126f6906bb7a3ec3502f18bca962acb4e4ed/Items/Support/3%20Stars/Blood_Ritual.png",
+              "FaceURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/42172be9f889b594a4830ed0cab2c9d69345c2c3/Items/Support/3%20Stars/Blood_Ritual.png",
               "BackURL": "https://raw.githubusercontent.com/MichaelJSr/TTSCardMaker/e30c8c610c3729a51e194d527d93c9f77aa130c5/MDW/Assets/cardback_item.png",
               "NumWidth": 1,
               "NumHeight": 1,
