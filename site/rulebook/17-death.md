@@ -33,4 +33,4 @@
 :::
 :::
 
-> [!sonic top] *“If you die outside your game, you DON'T regenerate!"*
+> [!sonic top] *“If you die outside your game, you DON'T regenerate!”*

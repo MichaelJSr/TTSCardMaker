@@ -7,7 +7,7 @@ The item types displayed here are items that by default are discarded after bein
 :::
 
 ## [food] HEALING
-Also referred to as “food” these items heal creatures. [machine] can eat food, but only get half the healing from it. Only “Heal” amounts are halved: MAX HP, status effects and other effects are unchanged. Food that names [machine] heals them in full (such as [[Pep Drink]]).
+Also referred to as “food”, these items heal creatures. [machine] can eat food, but only get half the healing from it. Only “Heal” amounts are halved: MAX HP, status effects and other effects are unchanged. Food that names [machine] heals them in full (such as [[Pep Drink]]).
 
 ## [attack] ATTACK
 These items do damage, and count as an attack when used.  (See: [“ATTACKING”](#/rules/attacking))

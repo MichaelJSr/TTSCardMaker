@@ -29,4 +29,4 @@ These are cards that when on the playing field have a constant effect.
 
 ---
 
-> [!dryad top] *“I kissed a tree in the jungle and I liked it"*
+> [!dryad top] *“I kissed a tree in the jungle and I liked it”*

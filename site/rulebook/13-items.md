@@ -5,7 +5,7 @@
 ::: center
 Items are your main resource besides creatures. You start with only 10 of them, spend them well!
 :::
-- Items are what your **SP** are for. In order to play an item, you must spend SP equal to the star level of an item. The stars are in the top right of an item. For example, A 3 star item costs 3 SP to play.
+- Items are what your **SP** are for. In order to play an item, you must spend SP equal to the star level of an item. The stars are in the top right of an item. For example, a 3 star item costs 3 SP to play.
 - At the start of every global turn, before any (BOGT) abilities, you are set to 7 SP.
 - Once an item is played, the item is put into the discard pile after it resolves; unless it's a multi-use item, then it goes back facedown or to the hand, and each use costs its SP again.
 - An item you generate, draw, buy or steal goes to your hand, unless the card says otherwise. Playing it costs its SP as usual.
@@ -26,7 +26,7 @@ Some effects require you to draw a random item. In this case, draw from a copy o
 
 ![](kirby-sleepy.webp){.end width=16}
 
-> [!eggman top] *“I have come here to steal the flames of disaster from you! And to take the miracle gems that are the key to its' secret, The Chaos Emerald!”*
+> [!eggman top] *“I have come here to steal the flames of disaster from you! And to take the miracle gems that are the key to its secret, The Chaos Emerald!”*
 :::
 
 > [!kirby] Refer to [“ITEM TYPES”](#/rules/item-types) to understand how each type of item works.

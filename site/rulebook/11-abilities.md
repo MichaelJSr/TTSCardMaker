@@ -13,7 +13,7 @@
 
 Although (OYT) and (AAT) do not often appear on their own, they are the basis of when an ability can activate.
 1. This ability can activate “on your turn” (OYT). Meaning you have to wait until the creature with this ability's turn to use it. On an item or a field card, (OYT) means the turn of any of your slots.
-2. This ability can be used “at any time” meaning at any point you may use this. These can be used reactively (See: [REACTIONS](#/rules/reactions)). This ability can be used to heal a creature that is about to die from an attack reactively .
+2. This ability can be used “at any time” meaning at any point you may use this. These can be used reactively (See: [REACTIONS](#/rules/reactions)). This ability can be used to heal a creature that is about to die from an attack reactively.
 
 ![A fox pointing with its sword](fox-pointing.webp){.end width=20}
 
@@ -44,7 +44,7 @@ Although (OYT) and (AAT) do not often appear on their own, they are the basis of
 :::
 
 These abilities are non-optional and assumed to happen automatically.
-1. (BOGT) “Beginning of Global turn” abilities happen before anything else in the global turn, right after SP are set to 7. This creature gains SPD, which will likely affect turn order.
+1. (BOGT) “Beginning of Global turn” abilities happen before anything else in the global turn (except negating field cards), right after SP are set to 7. This creature gains SPD, which will likely affect turn order.
 2. (BOT) “Beginning of Turn” abilities happen when a creature begins taking its turn, before it does anything else. Here, it gains 1 ATK, so it's strengthened right before every turn it takes.
 3. (ENDT) “End of Turn” Effects happen when a creature finishes its turn, after everything else it can do. Here, this effect lasts until “End of Global Turn”, meaning once the global turn finishes, the gained DEF goes away. The SPD from the earlier ability means it'll get this ability earlier and earlier into the global turn, meaning it'll have its defense for longer and longer. “Until (ENDT)” lasts until the end of the affected creature's own turn.
 

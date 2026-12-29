@@ -16,10 +16,10 @@
 - Active items are on the primary field, so something that hits everything on the PF hits them too. Something that hits all enemy creatures on the PF does not. “All enemies on the PF” means enemy creatures and active items. (See: [“ITEM TYPES”](#/rules/item-types))
 
 ## SECONDARY FIELD
-- Behind the primary field is the secondary field. This is created by something pushing a creature back into it, either a protective minion or a protective active item designated by this symbol: [defensive_minion]
+- Behind the primary field is the secondary field. This is created by something pushing a creature back into it, either a protective minion, designated by this symbol: [defensive_minion], or an active item that says it protects a slot
 - By default this field cannot be targeted by opponents.
 - Once there are no protective minions or protective active items left in the primary field, anything in this field is brought back to the primary field.
-- A creature in this field, cannot use actions, but can use abilities.
+- A creature in this field cannot use actions, but can use abilities.
 - A parent creature can swap fields with its protective minions once during its turn, but only if no actions have been used in the slot yet.
 
 ---
